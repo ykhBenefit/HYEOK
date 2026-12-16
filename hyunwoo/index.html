@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="FIT5 현우"><meta name="description" content="현우의 맞춤 운동 추천, 자세 안내, 음성 코치, 세트 기록을 한 번에. 모든 기록은 기기에 저장됩니다."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../icon-192.png"><title>FIT5 현우 코치 · 운동 추천·기록</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#161e31;--panel2:#232f46;--line:#394760;--txt:#f5f8ff;--muted:#adbad0;--mint:#75ebc7;--blue:#99bbff;--yellow:#ffd38c}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.42 system-ui,-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35}.app{max-width:440px;margin:0 auto;padding:0 12px 126px;min-height:100vh}.head{position:sticky;top:0;z-index:9;background:#0b1020f0;backdrop-filter:blur(9px);padding:calc(env(safe-area-inset-top) + 10px) 1px 10px;border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.brand{font-weight:900;font-size:19px;letter-spacing:.015em}.brand span{color:var(--mint)}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.55}.panel{margin-top:11px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px}.title{font-size:17px;font-weight:800;margin:0 0 8px}.field{background:var(--panel2);border:1px solid #56647c;border-radius:11px;width:100%;min-width:0;height:47px;color:var(--txt);font-size:16px;padding:8px 10px;outline:none}.field:focus{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}.label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.dategrid{display:grid;grid-template-columns:1.2fr .8fr;gap:8px}.chips{display:flex;overflow:auto;gap:7px;padding:5px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;border-radius:100px;border:1px solid #526178;background:var(--panel2);color:var(--txt);font-weight:700;font-size:14px;padding:10px 13px;min-height:43px;white-space:nowrap}.chip.selected{background:var(--mint);border-color:var(--mint);color:#0d2b24}.progress{height:7px;background:#334259;border-radius:10px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:var(--mint);width:0%;transition:width .2s}.mini{font-size:12px;color:var(--muted)}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--panel2);padding:10px 4px;text-align:center;border-radius:12px}.stat strong{font-size:20px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.btn{background:var(--panel2);color:var(--txt);border:1px solid #4a5b76;border-radius:12px;padding:10px 13px;min-height:46px;font-weight:750}.btn.primary{background:var(--mint);border-color:var(--mint);color:#102a25}.btn.small{font-size:12px;padding:7px 9px;min-height:38px}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}.tabs .btn{padding:9px 2px;font-size:13px}.tabs .on{background:var(--mint);color:#122b22}.exchips{display:flex;gap:6px;overflow:auto;padding:4px 0 7px;scrollbar-width:none}.exchips::-webkit-scrollbar{display:none}.exchip{flex:0 0 auto;max-width:220px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;min-height:44px;font-size:13px;font-weight:700}.exchip.active{border-color:var(--mint);color:var(--mint)}.exchip .sub{font-size:10px;color:var(--muted);margin-left:3px}.exname{font-size:22px;font-weight:850;line-height:1.2;margin:8px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{border:1px solid #485d71;border-radius:100px;color:var(--muted);font-size:12px;padding:4px 8px}.shead,.set{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,.9fr) 66px;gap:5px;align-items:center}.shead{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 6px}.set{margin:7px 0}.set input{text-align:center;padding:6px 2px;height:55px;font-size:20px;font-weight:750}.setno{text-align:center;font-weight:800;color:var(--muted)}.done{border-radius:10px;border:1px solid #627086;background:var(--panel2);color:var(--txt);height:55px;font-size:12px;font-weight:800}.done.yes{background:var(--mint);border-color:var(--mint);color:#123128}.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.timer{font-size:46px;line-height:1.15;letter-spacing:1px;font-weight:850;text-align:center;margin:5px 0 9px;font-variant-numeric:tabular-nums}.times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.times button{padding:8px 1px;font-size:12px;min-height:40px}.times .on{border-color:var(--mint);color:var(--mint)}.feedback{display:flex;flex-wrap:wrap;gap:5px}.feedback button{flex:1;min-width:39px;min-height:43px;border-radius:10px;background:var(--panel2);color:var(--txt);border:1px solid #526078;font-weight:750}.feedback button.selected{background:var(--mint);color:#112a22}.notes{width:100%;min-height:66px;background:var(--panel2);color:var(--txt);border:1px solid #51617b;border-radius:12px;padding:9px;font-size:15px;resize:vertical}.foot{position:fixed;z-index:10;bottom:0;left:0;right:0;pointer-events:none}.footin{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:auto;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b102000,#0b1020 15%,#0b1020);pointer-events:auto}.foot .btn{min-height:54px}.listitems{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.machine{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:54px;padding:8px;font-size:13px;color:var(--txt);text-align:left}.machine small{display:block;color:var(--muted);font-size:10px}.history{border-bottom:1px solid var(--line);padding:10px 0}.hidden{display:none!important}.toast{position:fixed;bottom:99px;left:50%;transform:translateX(-50%);background:#265748;color:#eafff6;border-radius:100px;padding:9px 14px;font-size:13px;z-index:19;white-space:nowrap;box-shadow:0 3px 14px #0009}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.toggle input{width:20px;height:20px;accent-color:var(--mint)}details{margin-top:11px}summary{cursor:pointer;list-style:none;font-weight:750;color:var(--blue);padding:10px 0}summary::-webkit-details-marker{display:none}summary::before{content:'＋ ';font-size:18px}.drow{display:flex;gap:8px}.drow>*{flex:1}.eval{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;line-height:1.5;background:var(--panel2)}.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:360px){.app{padding-left:9px;padding-right:9px}.panel{padding:10px}.shead,.set{grid-template-columns:26px minmax(0,1fr) minmax(0,.88fr) 58px;gap:4px}.done{font-size:11px}.set input{font-size:18px}.footin{padding-left:9px;padding-right:9px}}
+
+.storage-banner{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#17352e;border:1px solid #2e806a;color:#aafadd;border-radius:12px;padding:9px 10px;font-size:12px}
+.storage-banner strong{font-size:12px}.storage-banner .dot{display:inline-block;width:7px;height:7px;background:#75ebc7;border-radius:50%;margin-right:6px}
+.storage-banner.warn{background:#3f3024;color:#ffe1ba;border-color:#98683a}.storage-banner.warn .dot{background:#ffbc71}
+#installApp{display:none}#installApp.show{display:block}.install-guide{padding:10px 0 0;line-height:1.6}
+.routine-edit{border:1px solid #4a627d;border-radius:12px;padding:0 10px 11px;margin:11px 0;background:#1b263c}.routine-edit summary{font-size:13px;min-height:48px;display:flex;align-items:center}.routine-edit summary::before{content:''}.routine-edit-list{display:grid;gap:7px;margin-top:10px}.routine-edit-item{display:grid;grid-template-columns:minmax(0,1fr) 43px 43px 43px;align-items:center;gap:5px;padding:7px;background:var(--panel2);border-radius:10px}.routine-edit-item .routine-edit-name{font-weight:700;font-size:13px;min-width:0;overflow-wrap:anywhere}.routine-edit-item .routine-edit-name small{display:block;font-size:11px;font-weight:400;color:var(--muted)}.routine-edit-item button{min-height:43px;min-width:0;border:1px solid #4d617b;background:#172234;color:var(--txt);border-radius:9px;font-size:18px;font-weight:800;padding:0}.routine-edit-item button.delete{color:#ffc9c9;border-color:#a35e63}.routine-edit-item button:disabled{opacity:.22}.update-banner{margin:10px 0 0;background:#253f38;border:1px solid #509b7d;border-radius:12px;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.routine-edit .twobtn .btn{font-size:12px;padding:8px 4px}@media(max-width:350px){.routine-edit-item{grid-template-columns:minmax(0,1fr) 39px 39px 39px;gap:3px;padding:5px}.routine-edit-item button{min-height:40px}}
+
+.coach-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.coach-tabs .btn{font-size:12px;min-height:44px;padding:8px 0}
+.coach-start{background:linear-gradient(145deg,#182c3d,#161e31 58%)}
+.coach-kicker{color:var(--mint);font-size:11px;letter-spacing:.075em;font-weight:850}
+.coach-h2{font-size:21px;margin:5px 0 0}.coach-block{margin-top:15px}.coach-label{font-size:12px;color:#c8d8f2;font-weight:750;margin-bottom:8px}
+.coach-choices{display:flex;gap:7px;flex-wrap:wrap}.coach-option{border-radius:11px;min-height:45px;background:var(--panel2);color:var(--txt);border:1px solid #4e6382;padding:10px 13px;font-size:13px;font-weight:750}
+.coach-option.active{background:var(--mint);color:#0d2922;border-color:var(--mint)}.coach-inline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.small-choices{gap:5px}.small-choices .coach-option{padding:8px 10px;min-height:42px;font-size:12px}
+.coach-audio{display:flex;align-items:center;gap:8px;margin-top:17px;font-size:13px;font-weight:750;flex-wrap:wrap;min-height:36px}.coach-audio input{width:22px;height:22px;accent-color:var(--mint)}.coach-audio small{color:var(--muted);font-weight:400;font-size:11px}
+.coach-rec-list{display:grid;gap:8px;margin-top:10px}.coach-rec{background:#212d42;border:1px solid #354862;padding:10px;border-radius:12px}.coach-rec-head{display:flex;gap:8px;align-items:center;justify-content:space-between}.coach-rec-head strong{font-size:15px}.coach-rec-head .coach-num{font-size:12px;color:var(--mint);font-weight:800}.coach-rec-desc{font-size:12px;color:#b9cee2;margin-top:5px}.coach-rec details{margin-top:0}.coach-rec summary{padding:7px 0 0;color:#a9cdff;font-size:12px;min-height:30px}.coach-rec summary::before{content:'▸ ';font-size:12px}.coach-rec .caution{color:#ffd5a4;font-size:12px;margin-top:5px;line-height:1.55}
+.coach-notice{background:#142636;color:#bdd8e0;border:1px solid #36576a;border-radius:11px;padding:10px;font-size:12px;line-height:1.65;margin:10px 0}.coach-wide{display:block;width:100%;min-height:57px;font-size:15px}.coach-footnote{padding:12px 3px 5px}
+.coach-clock{text-align:center;font-size:58px;font-variant-numeric:tabular-nums;font-weight:950;margin:8px 0}.coach-session-h2{font-size:20px;font-weight:850;margin:11px 0 6px}.coach-step-label{font-size:12px;color:#9cb9da;letter-spacing:.02em}.coach-main{font-size:13px;line-height:1.7;color:#d9e7f5}.coach-cue{background:#233a4c;border-left:3px solid var(--mint);padding:10px;margin-top:10px;border-radius:7px;font-size:13px}.coach-alert{color:#ffd0a4;padding:7px 0;font-size:12px}.coach-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.coach-actions .btn{min-height:53px}.coach-g-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.coach-g-inputs label{font-size:12px;color:var(--muted)}.coach-g-inputs .field{margin-top:5px;text-align:center;font-size:21px;font-weight:800;height:59px}.coach-done{width:100%;min-height:61px;font-size:16px}.coach-foot-inline{font-size:12px;color:var(--muted);line-height:1.65;margin-top:10px}.coach-voice-feedback{font-size:11px;color:#aecac6;margin-top:4px}
+@media(max-width:365px){.coach-tabs .btn{font-size:11px}.coach-inline{gap:8px}.coach-choices{gap:5px}.small-choices .coach-option{padding:7px 8px}.coach-h2{font-size:19px}}
+
+</style></head><body><div class="app">
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">현우 COACH · V1.0</span></div><div class="mini">추천 · 음성 안내 · 나만의 운동 기록</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
+<div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
+<section class="panel" id="dailyPanel"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
+<div class="tabs coach-tabs"><button class="btn on" data-view="coach">추천·코치</button><button class="btn" data-view="log">오늘 기록</button><button class="btn" data-view="report">리포트</button><button class="btn" data-view="settings">기구·백업</button></div>
+<div id="viewCoach">
+<section class="panel coach-start">
+  <div class="coach-kicker">YOUR PERSONAL TRAINER</div>
+  <h2 class="title coach-h2">현우님, 오늘 어디를 운동할까요?</h2>
+  <p class="hint" style="margin:4px 0 12px">부위와 난이도를 선택하면 추천 운동·세트·자세·주의사항을 바로 알려드려요.</p>
+  <div class="coach-block"><div class="coach-label">① 오늘의 목표 부위</div><div id="coachParts" class="coach-choices"></div></div>
+  <div class="coach-block"><div class="coach-label">② 운동 실력</div><div id="coachLevels" class="coach-choices"></div></div>
+  <div class="coach-inline"><div><div class="coach-label">③ 운동 장소</div><div id="coachPlaces" class="coach-choices small-choices"></div></div><div><div class="coach-label">운동 가능 시간</div><div id="coachTimes" class="coach-choices small-choices"></div></div></div>
+  <label class="coach-audio"><input type="checkbox" id="coachVoice"><span>🔊 음성 코치 사용</span><small>끄면 화면으로만 안내해요</small></label>
+</section>
+<section class="panel" id="coachRecPanel">
+  <div class="row between"><h2 class="title" style="margin:0">오늘의 추천 운동</h2><span class="mini" id="coachEst">약 30분</span></div>
+  <p class="hint" id="coachPlanDesc" style="margin:6px 0"></p>
+  <div id="coachRecommendation" class="coach-rec-list"></div>
+  <div class="coach-notice">시작 전 5분 정도 몸을 풀어 주세요. 중량은 처음부터 정하지 않고, 자세를 유지하며 2~3회 여유가 남는 수준으로 선택하세요. 통증이 있으면 중단하세요.</div>
+  <button id="coachApply" class="btn primary coach-wide">이 추천 운동으로 시작 · 준비 30초</button>
+</section>
+<section class="panel hidden" id="coachSessionPanel" aria-live="polite">
+  <div class="row between"><strong class="coach-kicker">운동 진행 중</strong><button class="btn small" id="coachStop">가이드 종료</button></div>
+  <div id="coachSessionBody"></div>
+</section>
+<div class="hint coach-footnote">세트 기록은 자동 저장됩니다. 휴대폰이 잠겨 있거나 다른 앱으로 이동하면 음성·타이머 알림이 제한될 수 있어요.</div>
+</div>
+<div id="viewLog" class="hidden"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 종목</h2><span id="exerciseCount" class="mini"></span></div><div id="exTabs" class="exchips"></div>
+<details id="routineEdit" class="routine-edit"><summary>✎ 오늘 운동 목록 편집 · 추가/삭제/순서</summary>
+<p class="hint">변경은 현재 날짜·운동 부위에만 적용됩니다. 다음에도 사용하려면 아래의 '기본 루틴에 저장'을 누르세요.</p>
+<div class="row between"><strong class="mini" id="routineEditStatus">오늘만 변경</strong><button id="quickAdd" class="btn small primary">＋ 운동 추가</button></div>
+<div id="routineEditList" class="routine-edit-list"></div>
+<div class="twobtn"><button id="saveDefaultRoutine" class="btn primary">기본 루틴에 저장</button><button id="resetDefaultRoutine" class="btn">기본 루틴 초기화</button></div>
+<button id="restoreTodayRoutine" class="btn" style="width:100%;margin-top:8px">오늘 목록을 기본 루틴으로 다시 채우기</button></details><div id="editor"></div></section>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">⏱ 휴식 타이머</h2><span class="mini">화면 열림 시 사용</span></div><div class="timer" id="timerClock">01:30</div><div id="timerPresets" class="times"></div><div class="twobtn"><button id="timerStart" class="btn primary">시작</button><button id="timerReset" class="btn">초기화</button></div><label class="toggle" style="margin-top:12px"><input type="checkbox" checked id="autoTimer">세트 완료 시 휴식 타이머 시작</label><div class="hint" style="margin-top:5px">화면을 닫거나 잠그면 알림·소리·진동을 보장하지 않습니다.</div></section>
+<section class="panel"><h2 class="title">운동 후 평가</h2><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><label class="label" style="margin-top:13px" for="memo">메모 · 근육통 · 기구 난도</label><textarea id="memo" class="notes" placeholder="예: 레그프레스 마지막 세트 2회 여유, 무릎 통증 없음"></textarea><div class="eval" id="evaluation" style="margin-top:10px">수행 횟수와 운동 강도를 입력하면 다음 운동의 조정 방향이 표시됩니다.</div><div class="twobtn"><button class="btn" id="copySummary">기록 텍스트 복사</button><button class="btn primary" id="downloadBackup">전체 기록 저장</button></div><p class="hint">ChatGPT에는 자동 전송되지 않습니다. 분석을 원할 때 기록 텍스트를 복사해 채팅에 붙여넣으세요.</p></section></div>
+<div id="viewReport" class="hidden"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 리포트</h2><div class="row"><button class="btn small" id="week">주간</button><button class="btn small" id="month">월간</button></div></div><p class="hint">선택한 날짜가 포함된 기간 · 실제 완료 세트만 집계합니다.</p><div id="stats" class="statgrid"></div><div id="reports"></div><p class="hint">아무 기록이 없는 날은 미기록이며 실패로 처리하지 않습니다.</p></section></div>
+<div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
+<section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">FIT5 기구 후보 목록입니다. 이용하는 헬스장에 있는지 먼저 확인해 주세요. 장비가 없다면 직접 다른 운동을 추가할 수 있습니다.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 현우 코치 데이터는 기존 FIT5와 분리되며, 다른 사용자의 기록을 자동으로 가져오지 않습니다.</p></section></div>
+</div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button></div></div><div class="toast hidden" id="toast"></div>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id);
+const E=(id,name,n,goal,rest,kind='weight')=>({id,name,n,goal,rest,kind});
+const routines={
+ chest:{name:'가슴·삼두',desc:'헬스장 · 가슴+삼두 · 필요 시 복근',ex:[E('bench','벤치프레스',3,'6~10회',150),E('incline','인클라인 덤벨/머신 프레스',3,'8~12회',120),E('pec','펙덱 플라이',2,'12~15회',75),E('pushdown','케이블 삼두 푸시다운',2,'10~15회',75),E('overtri','케이블 오버헤드 삼두 익스텐션',2,'10~15회',75),E('tread','트레드밀',1,'15~20분',0,'cardio')]},
+ legs:{name:'하체',desc:'헬스장 · 허벅지·햄스트링·종아리 + 코어',ex:[E('legpress','레그프레스',3,'8~12회',120),E('rdl','루마니안 데드리프트',3,'8~12회',120),E('extension','레그 익스텐션',2,'12~15회',75),E('legcurl','레그 컬',3,'10~15회',75),E('calf','카프 레이즈',2,'12~20회',60),E('deadbug','데드버그 (좌우 각)',2,'8~10회',45,'body'),E('bike','실내 자전거',1,'15~20분',0,'cardio')]},
+ back:{name:'등·이두',desc:'헬스장 · 광배·등 상부+이두',ex:[E('lat','랫풀다운',3,'8~12회',120),E('seated','시티드 로우',3,'8~12회',120),E('chestrow','체스트 서포티드 로우',2,'10~12회',90),E('rear','리버스 펙덱',2,'12~15회',75),E('curl','덤벨/머신 바이셉 컬',2,'10~12회',75),E('hammer','해머 컬',2,'10~15회',75),E('walk','트레드밀',1,'15~20분',0,'cardio')]},
+ arms:{name:'팔·어깨',desc:'보충용 · 기본 가슴·등 운동과 중복량 확인',ex:[E('shpress','숄더 프레스',2,'8~12회',90),E('lateral','레터럴 레이즈',2,'12~20회',60),E('biceps','바이셉 컬',2,'10~15회',75),E('triceps','삼두 푸시다운',2,'10~15회',75),E('facepull','밴드/케이블 페이스풀',2,'12~15회',60)]},
+ abs:{name:'복근',desc:'선택용 · 주 2~3회 가벼운 분할 권장',ex:[E('crunch','리버스 크런치',2,'10~15회',60,'body'),E('plank','플랭크',2,'30~45초',45,'seconds'),E('legraise','레그레이즈',2,'8~12회',60,'body'),E('sideplank','사이드 플랭크 (좌우 각)',2,'20~30초',45,'seconds')]},
+ homeupper:{name:'홈트 상체',desc:'화요일 · 가슴·등 보강 + 어깨·복근',ex:[E('pushup','푸시업',3,'8~15회',90,'body'),E('bandrow','밴드 로우',3,'10~15회',90,'weight'),E('bandlat','밴드 레터럴 레이즈',2,'12~20회',60,'weight'),E('bandcurl','밴드 컬',2,'10~15회',60,'weight'),E('revcrunch','리버스 크런치',2,'12~15회',60,'body')]},
+ homelower:{name:'홈트 코어',desc:'수요일 · 저피로 하체와 코어',ex:[E('squat','템포 스쿼트',2,'10~15회',90,'body'),E('bridge','글루트 브리지',2,'12~15회',75,'body'),E('calfb','카프 레이즈',2,'15~20회',60,'body'),E('deadbugh','데드버그 (좌우 각)',2,'10회',45,'body'),E('brisk','빠른 걷기',1,'15~20분',0,'cardio')]},
+ recover:{name:'회복·유산소',desc:'월요일 휴식, 일요일 회복 우선',ex:[E('walkslow','걷기 (선택)',1,'20~30분',0,'cardio'),E('stretch','스트레칭 (선택)',1,'5~10분',0,'cardio')]}
+};
+const machines=[['가슴','체스트 프레스'],['가슴','인클라인 체스트 프레스'],['가슴','펙덱 플라이'],['가슴','스미스 머신'],['가슴','인클라인 벤치 프레스'],['가슴','플레이트 로드 체스트 프레스'],['등','랫풀다운'],['등','프론트 랫풀다운'],['등','ISO 래터럴 로우'],['등','시티드 로우'],['등','로우 로우'],['등','하이 로우'],['등','체스트 서포티드 로우'],['등','풀오버'],['등','어시스트 친업'],['하체','레그프레스'],['하체','앵글 레그프레스'],['하체','레그 익스텐션'],['하체','시티드 레그 컬'],['하체','라잉 레그 컬'],['하체','핵 스쿼트'],['하체','V-스쿼트'],['하체','힙 어브덕션'],['하체','힙 어덕션'],['하체','힙 쓰러스트'],['하체','카프 레이즈'],['어깨','숄더 프레스'],['어깨','레터럴 레이즈'],['어깨','리버스 펙덱'],['팔','바이셉 컬 머신'],['팔','트라이셉스 익스텐션'],['팔','케이블 푸시다운'],['복근','앱 크런치 머신'],['복근','디클라인 복근 벤치'],['유산소','트레드밀'],['유산소','실내 자전거'],['유산소','스텝퍼'],['기타','케이블 머신']];
+const DBKEY='fit5_hyunwoo_local_v1';let idb=null, idbSerial=Promise.resolve(), storeMode='pending', persistOK=true;let db={sessions:{},templates:{},version:4};let state={date:'',plan:'back',idx:0,view:'coach',report:'week'};let rest={base:90,remaining:90,end:0,interval:null,running:false};const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const localDate=()=>{const x=new Date();return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};const localTime=()=>{let d=new Date();return [d.getHours(),d.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':')};
+const suggested=(d)=>({0:'recover',1:'recover',2:'homeupper',3:'homelower',4:'chest',5:'legs',6:'back'})[new Date(d+'T12:00:00').getDay()];
+const newEx=(x)=>({...x,sets:Array.from({length:Math.max(1,Math.min(30,Number(x.n)||3))},()=>({kg:'',reps:'',done:false}))});const newSession=(date,plan)=>({date,plan,time:'',exercises:(Array.isArray(db.templates?.[plan])?db.templates[plan]:routines[plan].ex).map(newEx),rpe:null,condition:null,pain:null,memo:'',updatedAt:null});
+function load(){try{const d=JSON.parse(localStorage.getItem(DBKEY));if(d&&d.sessions&&typeof d.sessions==='object')db=d}catch(e){}if(!db.templates||typeof db.templates!=='object')db.templates={};save();}
+function storageStatus(message, warning=false){
+ const wrap=$('saveStatus'),label=$('storageText');
+ if(!wrap||!label)return;
+ wrap.classList.toggle('warn',warning);label.textContent=message;
+ $('saveStamp').textContent=warning?'백업 권장':'자동 저장';
+}
+function save(){
+ // IndexedDB is the primary device-local persistent store; each write is serialized.
+ if(storeMode==='idb'&&idb){
+  const snapshot=JSON.parse(JSON.stringify(db));
+  idbSerial=idbSerial.then(()=>new Promise((resolve,reject)=>{
+    let tx=idb.transaction('state','readwrite');tx.objectStore('state').put(snapshot,'main');
+    tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||Error('저장 실패'));
+    tx.onabort=()=>reject(tx.error||Error('저장 중단'));
+  })).then(()=>{if($('saveStamp'))$('saveStamp').textContent='저장 완료';}).catch(err=>{
+    persistOK=false;storageStatus('내부 저장 실패 · 백업하세요',true);console.error(err);
+  });
+ }else if(storeMode==='local'){
+  try{localStorage.setItem(DBKEY,JSON.stringify(db))}catch(e){persistOK=false;storageStatus('저장소 접근 불가 · 백업하세요',true)}
+ }
+}
+async function openInternalStore(){
+ if(!window.indexedDB){storeMode='local';storageStatus('보조 저장 방식 · 백업 권장',true);return;}
+ try{
+  const req=indexedDB.open('fit5-hyunwoo-device-storage',1);
+  idb=await new Promise((resolve,reject)=>{
+   req.onupgradeneeded=()=>{const x=req.result;if(!x.objectStoreNames.contains('state'))x.createObjectStore('state')};
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('IndexedDB 열기 오류'));
+   req.onblocked=()=>reject(Error('IndexedDB가 다른 창에서 사용 중입니다'));
+  });
+  const stored=await new Promise((resolve,reject)=>{
+   const tx=idb.transaction('state','readonly');const req=tx.objectStore('state').get('main');
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  storeMode='idb';
+  if(stored && stored.sessions && typeof stored.sessions==='object')db=stored;
+  if(!db.templates || typeof db.templates!=='object' || Array.isArray(db.templates))db.templates={};
+  db.version=4;
+  save(); // Keep existing sessions and migrate old data without clearing records
+  storageStatus('내부 저장소 연결됨 · 세트별 자동 저장');
+  // A persistent storage grant reduces eviction risk, but user deletion still removes data.
+  if(navigator.storage?.persisted){navigator.storage.persisted().then(v=>{
+    if(v && $('saveStamp'))$('saveStamp').textContent='보관 우선';
+  }).catch(()=>{});}
+ }catch(err){
+  storeMode='local';persistOK=false;storageStatus('기기 저장소 제한 · 수동 백업 필요',true);
+  console.error('IndexedDB unavailable',err);
+ }
+}
+
+
+$('persistStorage').onclick=async()=>{if(!navigator.storage?.persist){$('storageHelp').textContent='현재 브라우저가 저장소 보관 우선 기능을 지원하지 않습니다.';return;}try{const granted=await navigator.storage.persist();$('storageHelp').textContent=granted?'보관 우선 권한이 적용됐습니다. 그래도 별도 백업이 필요합니다.':'브라우저가 보관 우선 권한을 허용하지 않았습니다. 자동 저장과 백업은 계속 사용할 수 있습니다.'}catch(e){$('storageHelp').textContent='보관 우선 요청을 완료하지 못했습니다. 백업을 이용하세요.'}};
+$('storageInfo').onclick=async()=>{let q=await navigator.storage?.estimate?.().catch(()=>null);$('storageHelp').textContent=`저장 방식: ${storeMode==='idb'?'IndexedDB (기기 내부)':storeMode==='local'?'보조 저장 방식':'연결 중'} / 기록 ${Object.keys(db.sessions).length}일·루틴 / 브라우저 할당량 ${q?.quota?Math.round(q.quota/1048576)+'MB':'확인 불가'}. 앱 데이터 삭제 시 기록도 사라질 수 있습니다.`};
+function key(){return state.date+'|'+state.plan}function session(){if(!db.sessions[key()]){db.sessions[key()]=newSession(state.date,state.plan);save()}return db.sessions[key()]};function commit(){let s=session();s.updatedAt=new Date().toISOString();save();progress()}
+function toast(t){let el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hidden'),1800)}
+function renderPlans(){$('plans').innerHTML=Object.entries(routines).map(([id,p])=>`<button class="chip ${state.plan===id?'selected':''}" data-plan="${id}">${escape(p.name)}</button>`).join('');$('planDesc').textContent=routines[state.plan].desc;progress()}
+function progress(){const ex=session().exercises;const all=ex.reduce((n,x)=>n+x.sets.length,0),done=ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);$('progressText').textContent=`${done}/${all}세트`;$('progressFill').style.width=all?`${done/all*100}%`:'0%'}
+function renderTabs(){let ex=session().exercises;if(state.idx>=ex.length)state.idx=Math.max(0,ex.length-1);$('exerciseCount').textContent=`${ex.length}종목`;$('exTabs').innerHTML=ex.map((x,i)=>`<button data-ex="${i}" class="exchip ${state.idx===i?'active':''}">${escape(x.name)} <span class="sub">${x.sets.filter(s=>s.done).length}/${x.sets.length}</span></button>`).join('')}
+function renderRoutineEditor(){
+ const list=$('routineEditList'),s=session(),arr=s.exercises;
+ $('routineEditStatus').textContent=db.templates?.[state.plan]?'사용자 기본 루틴 저장됨 · 오늘 변경은 별도':'오늘만 변경 · 기본 루틴 미수정';
+ list.innerHTML=arr.length?arr.map((x,i)=>`<div class="routine-edit-item"><div class="routine-edit-name">${escape(x.name)}<small>${x.sets.length}세트 · ${x.sets.filter(v=>v.done).length}세트 완료</small></div><button data-edit="up" data-index="${i}" aria-label="${escape(x.name)} 위로 이동" ${i===0?'disabled':''}>↑</button><button data-edit="down" data-index="${i}" aria-label="${escape(x.name)} 아래로 이동" ${i===arr.length-1?'disabled':''}>↓</button><button data-edit="remove" data-index="${i}" class="delete" aria-label="${escape(x.name)} 삭제">×</button></div>`).join(''):'<p class="hint">운동 목록이 비어 있습니다. 운동을 추가해 주세요.</p>';
+}
+function renderEditor(){let x=session().exercises[state.idx];$('prev').disabled=state.idx===0;$('next').disabled=state.idx>=session().exercises.length-1;if(!x){$('editor').innerHTML='<p class="hint">오늘 운동이 없습니다.</p>';return}let unit=x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회';let rows=x.sets.map((s,i)=>`<div class="set"><div class="setno">${i+1}</div>${x.kind==='cardio'?'<div class="mini" style="text-align:center">유산소</div>':`<input class="field" type="number" inputmode="decimal" min="0" step="0.5" data-kg="${i}" placeholder="kg" aria-label="${i+1}세트 중량" value="${escape(s.kg)}">`}<input class="field" type="number" inputmode="numeric" min="0" step="1" data-reps="${i}" placeholder="${unit}" aria-label="${i+1}세트 ${unit}" value="${escape(s.reps)}"><button data-done="${i}" class="done ${s.done?'yes':''}" aria-label="${i+1}세트 완료">${s.done?'✓ 완료':'완료'}</button></div>`).join('');$('editor').innerHTML=`<div class="exname">${escape(x.name)}</div><div class="tags"><span class="tag">${x.n}세트 × ${escape(x.goal)}</span><span class="tag">휴식 ${x.rest?x.rest+'초':'자율'}</span></div><div class="shead"><span>세트</span><span>${x.kind==='cardio'?'—':'중량 kg'}</span><span>${unit}</span><span>완료</span></div><div id="setArea">${rows}</div><div class="twobtn"><button class="btn" id="addSet">＋ 세트</button><button class="btn" id="dropSet" ${x.sets.length<=1?'disabled':''}>－ 마지막 세트</button></div><p class="hint">숫자 입력 → 완료만 누르세요. 맨몸 운동은 중량을 비워도 됩니다. 완료 후 기록이 자동 저장됩니다.</p>`;
+ $('setArea').oninput=e=>{let el=e.target;let idx=el.dataset.kg??el.dataset.reps;if(idx===undefined)return;const s=x.sets[Number(idx)];if(el.dataset.kg!==undefined)s.kg=el.value;if(el.dataset.reps!==undefined)s.reps=el.value;commit()};
+ $('setArea').onclick=e=>{let el=e.target.closest('[data-done]');if(!el)return;let i=Number(el.dataset.done),v=x.sets[i];if(!v.done&&(!v.reps||Number(v.reps)<=0)){toast('횟수 또는 시간을 입력해 주세요');return}v.done=!v.done;if(v.done&&i+1<x.sets.length&&!x.sets[i+1].kg&&v.kg!=='')x.sets[i+1].kg=v.kg;commit();renderTabs();renderEditor();if(v.done&&x.rest&&$('autoTimer').checked){setRest(x.rest);startRest();toast('완료 저장 · 휴식 타이머 시작')}else toast(v.done?'완료 저장':'완료 해제')};
+ $('addSet').onclick=()=>{let last=x.sets[x.sets.length-1];x.sets.push({kg:last?.kg||'',reps:'',done:false});commit();renderTabs();renderEditor()};$('dropSet').onclick=()=>{if(x.sets.length<=1)return;if(x.sets.at(-1).done&&!confirm('완료된 마지막 세트를 삭제할까요?'))return;x.sets.pop();commit();renderTabs();renderEditor()};
+}
+function renderFeedback(){let s=session();const setbuttons=(id,nums,field)=>{$(id).innerHTML=nums.map(n=>`<button data-val="${n}" class="${s[field]===n?'selected':''}">${n}</button>`).join('');$(id).onclick=e=>{let b=e.target.closest('[data-val]');if(!b)return;s[field]=Number(b.dataset.val);commit();renderFeedback();renderEvaluation()}};setbuttons('rpe',[1,2,3,4,5,6,7,8,9,10],'rpe');setbuttons('condition',[1,2,3,4,5],'condition');$('pain').innerHTML=[['none','없음'],['yes','있음']].map(([v,n])=>`<button class="${s.pain===v?'selected':''}" data-pain="${v}">${n}</button>`).join('');$('pain').onclick=e=>{let b=e.target.closest('[data-pain]');if(!b)return;s.pain=b.dataset.pain;commit();renderFeedback();renderEvaluation()};$('memo').value=s.memo||'';renderEvaluation()}
+function renderEvaluation(){let s=session(),done=s.exercises.flatMap(x=>x.sets).filter(x=>x.done).length;let t=done===0?'아직 완료된 세트가 없습니다.':s.pain==='yes'?'통증이 있었다면 해당 동작을 중단하고 원인을 확인하세요.':s.rpe>=10?'한계 수준입니다. 다음 운동은 세트·중량을 줄이거나 휴식하세요.':s.rpe>=8?'난이도는 일단 유지하고 다음 운동의 반복 횟수와 회복을 비교하세요.':s.rpe>=6?'좋은 강도입니다. 목표 상한 달성 여부와 자세까지 확인한 뒤 소폭 증량을 판단하세요.':'충분히 여유가 있다면 기록을 기준으로 다음번에 저항을 조금 높일 수 있습니다.';$('evaluation').textContent=`완료 ${done}세트 · ${t}`}
+function renderAll(){renderPlans();renderTabs();renderEditor();renderRoutineEditor();renderFeedback();let active=session();if(!active.time&&state.date===localDate()){active.time=localTime();save()}$('time').value=active.time||'';let x=session().exercises[state.idx];if(x&&x.rest&&!rest.running)setRest(x.rest)}
+$('date').onchange=e=>{if(!e.target.value)return;state.date=e.target.value;state.plan=suggested(state.date);state.idx=0;renderAll()};$('time').onchange=e=>{session().time=e.target.value;commit()};$('plans').onclick=e=>{let b=e.target.closest('[data-plan]');if(!b)return;state.plan=b.dataset.plan;state.idx=0;renderAll()};$('exTabs').onclick=e=>{let b=e.target.closest('[data-ex]');if(!b)return;state.idx=Number(b.dataset.ex);renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)};
+$('prev').onclick=()=>{if(state.idx>0){state.idx--;renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)}};$('next').onclick=()=>{if(state.idx<session().exercises.length-1){state.idx++;renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)}};
+function fmtTime(x){return `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}function renderRest(){$('timerClock').textContent=fmtTime(rest.remaining);$('timerStart').textContent=rest.running?'일시정지':'시작';$('timerPresets').innerHTML=[45,60,90,120].map(n=>`<button data-t="${n}" class="btn ${rest.base===n?'on':''}">${n}초</button>`).join('')}
+function stopRest(){if(rest.interval)clearInterval(rest.interval);rest.interval=null;rest.running=false}function setRest(n){stopRest();rest.base=n;rest.remaining=n;renderRest()}function tick(){rest.remaining=Math.max(0,Math.ceil((rest.end-Date.now())/1000));if(rest.remaining===0){stopRest();toast('휴식 완료 · 다음 세트를 준비하세요')}renderRest()}function startRest(){if(rest.running)return;if(rest.remaining<=0)rest.remaining=rest.base;rest.end=Date.now()+rest.remaining*1000;rest.running=true;rest.interval=setInterval(tick,250);tick()}
+$('timerPresets').onclick=e=>{let b=e.target.closest('[data-t]');if(b)setRest(Number(b.dataset.t))};$('timerStart').onclick=()=>{if(rest.running){tick();stopRest();renderRest()}else startRest()};$('timerReset').onclick=()=>setRest(rest.base);
+function renderMachines(){let q=$('search').value.trim().toLowerCase();let found=machines.filter(x=>!q||x.some(y=>y.toLowerCase().includes(q))).slice(0,q?50:14);$('machineList').innerHTML=found.map(([cat,name])=>`<button class="machine" data-machine="${escape(name)}">${escape(name)}<small>${escape(cat)} · 추가</small></button>`).join('')||'<p class="hint">검색 결과가 없습니다. 직접 추가해 주세요.</p>'}
+$('routineEditList').onclick=e=>{
+ const b=e.target.closest('[data-edit]');if(!b)return;
+ const s=session(),a=s.exercises,i=Number(b.dataset.index),action=b.dataset.edit;
+ if(!Number.isInteger(i)||i<0||i>=a.length)return;
+ if(action==='remove'){
+  const x=a[i],hasData=x.sets.some(v=>v.done||v.kg!==''||v.reps!=='');
+  if(!confirm(`'${x.name}' 종목을 오늘 목록에서 삭제할까요?${hasData?'\n입력한 세트 기록도 함께 삭제됩니다.':''}\n이전 날짜 및 기본 루틴은 변경되지 않습니다.`))return;
+  a.splice(i,1);if(state.idx>=a.length)state.idx=Math.max(0,a.length-1);else if(i<state.idx)state.idx--;
+ }else{
+  const j=action==='up'?i-1:i+1;if(j<0||j>=a.length)return;
+  [a[i],a[j]]=[a[j],a[i]];
+  if(state.idx===i)state.idx=j;else if(state.idx===j)state.idx=i;
+ }
+ commit();renderAll();toast(action==='remove'?'오늘 종목을 삭제했습니다':'운동 순서를 변경했습니다');
+};
+$('quickAdd').onclick=()=>{switchView('settings');$('search').scrollIntoView({block:'center',behavior:'smooth'});$('search').focus()};
+$('saveDefaultRoutine').onclick=()=>{
+ const s=session();if(!confirm(`현재 '${routines[state.plan].name}' 목록을 기본 루틴으로 저장할까요?\n이후 새 날짜의 해당 루틴에 적용되며, 기존 운동 기록은 유지됩니다.`))return;
+ db.templates[state.plan]=s.exercises.map(x=>({id:x.id,name:x.name,n:x.sets.length,goal:x.goal,rest:x.rest,kind:x.kind}));
+ db.version=4;commit();renderRoutineEditor();toast('기본 루틴 저장 완료');
+};
+$('resetDefaultRoutine').onclick=()=>{
+ if(!db.templates[state.plan]){toast('기본 루틴이 이미 초기 상태입니다');return;}
+ if(!confirm('사용자 기본 루틴을 초기화할까요? 이후 새 날짜에 제공 기본 루틴이 사용됩니다. 오늘 목록·이전 기록은 그대로 유지됩니다.'))return;
+ delete db.templates[state.plan];commit();renderRoutineEditor();toast('기본 루틴 초기화 완료');
+};
+$('restoreTodayRoutine').onclick=()=>{
+ if(!confirm('오늘의 운동 종목과 입력한 세트를 모두 지우고 저장된 기본 루틴으로 다시 채울까요?\n이전 날짜의 기록은 그대로 유지됩니다.'))return;
+ session().exercises=(db.templates[state.plan]||routines[state.plan].ex).map(newEx);state.idx=0;commit();renderAll();toast('오늘 목록을 다시 채웠습니다');
+};
+$('applyUpdate').onclick=()=>location.reload();
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{$('updateBanner').classList.remove('hidden')})}
+$('search').oninput=renderMachines;$('machineList').onclick=e=>{let b=e.target.closest('[data-machine]');if(!b)return;const name=b.dataset.machine;const cat=machines.find(x=>x[1]===name)?.[0];let kind=cat==='유산소'?'cardio':cat==='복근'?'weight':'weight';let x=E('user-'+Date.now(),name,kind==='cardio'?1:3,kind==='cardio'?'15~20분':'8~15회',kind==='cardio'?0:90,kind);session().exercises.push(newEx(x));state.idx=session().exercises.length-1;commit();switchView('log');renderAll();toast('운동 종목을 추가했습니다')};$('addCustom').onclick=()=>{let name=$('customName').value.trim();if(!name){toast('운동명을 입력하세요');return}let kind=$('customType').value;let x=E('custom-'+Date.now(),name,kind==='cardio'?1:3,kind==='cardio'?'분':kind==='seconds'?'초':'8~15회',kind==='cardio'?0:90,kind);session().exercises.push(newEx(x));state.idx=session().exercises.length-1;commit();$('customName').value='';switchView('log');renderAll();toast('직접 입력한 종목 추가 완료')};
+function dateFmt(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function report(){let d=new Date(state.date+'T12:00:00'),begin,end;if(state.report==='week'){begin=new Date(d);begin.setDate(d.getDate()-(d.getDay()+6)%7);end=new Date(begin);end.setDate(begin.getDate()+7)}else{begin=new Date(d.getFullYear(),d.getMonth(),1,12);end=new Date(d.getFullYear(),d.getMonth()+1,1,12)}let items=Object.values(db.sessions).filter(s=>s.date>=dateFmt(begin)&&s.date<dateFmt(end)&&s.exercises.some(x=>x.sets.some(t=>t.done))).sort((a,b)=>b.date.localeCompare(a.date));let total=items.reduce((n,s)=>n+s.exercises.reduce((m,x)=>m+x.sets.filter(t=>t.done).length,0),0);let rpes=items.map(s=>s.rpe).filter(x=>typeof x==='number');let avg=rpes.length?(rpes.reduce((a,b)=>a+b,0)/rpes.length).toFixed(1):'—';$('stats').innerHTML=`<div class="stat"><strong>${new Set(items.map(x=>x.date)).size}</strong><span>운동일</span></div><div class="stat"><strong>${total}</strong><span>완료 세트</span></div><div class="stat"><strong>${avg}</strong><span>평균 RPE</span></div>`;$('reports').innerHTML=items.length?items.map(s=>`<div class="history"><div class="row between"><div><strong>${escape(s.date)} · ${escape(routines[s.plan]?.name||s.plan)}</strong><div class="mini">완료 ${s.exercises.reduce((n,x)=>n+x.sets.filter(t=>t.done).length,0)}세트 · RPE ${s.rpe??'미기록'}</div></div><button class="btn small" data-load="${escape(s.date)}|${escape(s.plan)}">보기</button></div></div>`).join(''):'<p class="hint">해당 기간에 제출된 완료 기록이 없습니다.</p>';$('week').classList.toggle('primary',state.report==='week');$('month').classList.toggle('primary',state.report==='month')}
+$('week').onclick=()=>{state.report='week';report()};$('month').onclick=()=>{state.report='month';report()};$('reports').onclick=e=>{let b=e.target.closest('[data-load]');if(!b)return;let [d,p]=b.dataset.load.split('|');state.date=d;state.plan=p;state.idx=0;$('date').value=d;switchView('log');renderAll()};
+function switchView(v){state.view=v;$('dailyPanel').classList.toggle('hidden',v==='coach');for(let x of ['coach','log','report','settings'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));$('bottom').classList.toggle('hidden',v!=='log');if(v==='report')report();if(v==='settings')renderMachines();if(v==='coach')renderCoach();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+function exportFile(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_HYUNWOO_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
+$('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
+$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}db.version=4;save();renderAll();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
+function summary(){const s=session();let lines=[`FIT5 | ${s.date} | ${routines[s.plan]?.name||s.plan}`,`시작: ${s.time||'미기록'}`];s.exercises.forEach(x=>{let sets=x.sets.filter(t=>t.done);if(sets.length)lines.push(`${x.name}: ${sets.map(t=>`${t.kg?`${t.kg}kg×`:''}${t.reps}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ')}`)});lines.push(`RPE: ${s.rpe??'미기록'}/10 | 컨디션: ${s.condition??'미기록'}/5 | 통증: ${s.pain==='yes'?'있음':s.pain==='none'?'없음':'미기록'}`);if(s.memo)lines.push('메모: '+s.memo);return lines.join('\n')}
+$('copySummary').onclick=async()=>{let t=summary();try{await navigator.clipboard.writeText(t);toast('기록 복사 완료')}catch(e){window.prompt('아래 기록을 복사하세요',t)}};$('memo').oninput=e=>{session().memo=e.target.value;commit()};
+
+// ================== 현우 코치 (FIT5 원본과 분리된 기능) ==================
+const coachGuide = {
+ gym: {
+  lats:[
+   ['랫풀다운','바를 쇄골 앞쪽으로 당기며 팔꿈치를 아래로 내립니다.','목 뒤로 당기지 않고 허리를 심하게 젖히지 마세요.'],
+   ['시티드 케이블 로우','가슴을 열고 팔꿈치를 옆구리 방향으로 당깁니다.','몸통을 크게 흔들어 반동으로 당기지 마세요.'],
+   ['어시스트 풀업','견갑을 내리고 팔꿈치를 옆구리 쪽으로 당깁니다.','어깨 통증이 생기면 가동 범위를 줄이거나 중단하세요.'],
+   ['스트레이트 암 풀다운','팔꿈치를 약간 굽힌 채 어깨에서 팔을 아래로 보냅니다.','허리 힘으로 버티거나 무게를 과도하게 올리지 마세요.'],
+   ['원암 덤벨 로우','몸통을 고정하고 팔꿈치를 골반 쪽으로 당깁니다.','허리가 비틀어지지 않게 유지하세요.']
+  ],
+  back:[
+   ['랫풀다운','가슴을 세우고 팔꿈치를 아래로 당깁니다.','반동과 목 뒤 당기기를 피하세요.'],
+   ['시티드 케이블 로우','팔꿈치를 뒤로 보내며 등 근육을 수축합니다.','어깨를 으쓱하거나 허리를 과도하게 젖히지 마세요.'],
+   ['체스트 서포티드 로우','패드에 가슴을 붙이고 팔꿈치를 뒤로 당깁니다.','패드에서 몸을 들어 반동을 만들지 마세요.'],
+   ['리버스 펙덱','팔을 바깥으로 벌리며 어깨 뒤쪽을 사용합니다.','어깨가 아프면 가동 범위를 줄이세요.'],
+   ['백 익스텐션','등을 곧게 유지하며 엉덩이 중심으로 몸통을 폅니다.','허리를 꺾어 젖히지 마세요.']
+  ],
+  chest:[
+   ['체스트 프레스','손잡이를 밀며 어깨뼈를 안정적으로 유지합니다.','어깨가 말리거나 팔꿈치를 무리하게 뒤로 보내지 마세요.'],
+   ['인클라인 체스트 프레스','가슴 윗부분을 의식하며 손잡이를 위·앞 방향으로 밉니다.','등을 과도하게 젖히거나 어깨 통증을 참지 마세요.'],
+   ['펙덱 플라이','팔꿈치 각도를 유지하며 가슴 앞에서 양팔을 모읍니다.','가슴이 과하게 늘어나는 범위를 강요하지 마세요.'],
+   ['덤벨 벤치프레스','발을 바닥에 두고 덤벨을 안정적으로 밀어 올립니다.','처음부터 무거운 덤벨을 사용하지 마세요.'],
+   ['케이블 플라이','가슴 앞에서 팔을 모으며 천천히 되돌립니다.','어깨가 불편한 각도는 피하세요.']
+  ],
+  legs:[
+   ['레그프레스','엉덩이를 시트에 붙이고 무릎과 발끝을 같은 방향으로 움직입니다.','엉덩이가 들리거나 무릎을 강하게 잠그지 마세요.'],
+   ['레그 컬','허벅지를 안정적으로 고정하고 뒤허벅지로 굽힙니다.','허리를 들어 올리며 반동을 만들지 마세요.'],
+   ['레그 익스텐션','무릎을 통제하며 펴고 천천히 내려옵니다.','무릎이 아픈 범위까지 무리하지 마세요.'],
+   ['힙 쓰러스트','턱을 가볍게 당기고 엉덩이 힘으로 골반을 들어 올립니다.','허리를 과하게 젖히지 마세요.'],
+   ['카프 레이즈','종아리를 수축하며 발꿈치를 천천히 올렸다 내립니다.','발목을 튕기거나 중심을 잃지 마세요.']
+  ],
+  shoulders:[
+   ['숄더 프레스','허리를 고정한 상태에서 팔을 위로 밉니다.','허리를 젖혀 무게를 들지 마세요.'],
+   ['레터럴 레이즈','팔꿈치를 살짝 굽히고 팔을 옆으로 들어 올립니다.','어깨를 으쓱하거나 반동을 쓰지 마세요.'],
+   ['리버스 펙덱','어깨 뒤쪽을 의식하며 팔을 벌립니다.','통증이 있으면 무게와 범위를 줄이세요.'],
+   ['케이블 페이스풀','얼굴 쪽으로 로프를 당기며 견갑을 안정적으로 움직입니다.','목을 과도하게 앞으로 빼지 마세요.'],
+   ['머신 숄더 프레스','등받이에 등을 대고 팔을 안정적으로 위로 밉니다.','불편한 어깨 각도에서 강행하지 마세요.']
+  ],
+  arms:[
+   ['바이셉 컬 머신','상완을 고정한 채 팔꿈치를 굽힙니다.','몸통 반동을 사용하지 마세요.'],
+   ['케이블 삼두 푸시다운','팔꿈치를 옆구리에 붙이고 팔을 폅니다.','어깨를 들거나 손목을 꺾지 마세요.'],
+   ['덤벨 해머 컬','손바닥을 서로 마주 보게 잡고 팔꿈치를 굽힙니다.','몸을 뒤로 젖혀 올리지 마세요.'],
+   ['오버헤드 삼두 익스텐션','팔꿈치를 편안한 범위에서 고정하고 천천히 폅니다.','팔꿈치·어깨 통증을 참지 마세요.'],
+   ['케이블 컬','팔꿈치 위치를 지키며 케이블을 들어 올립니다.','어깨가 앞으로 말리지 않게 하세요.']
+  ],
+  abs:[
+   ['데드버그','허리를 편안하게 지지하고 팔·다리를 교차로 뻗습니다.','허리가 들뜨거나 통증이 생기면 범위를 줄이세요.','body'],
+   ['앱 크런치 머신','복부를 수축하면서 상체를 둥글게 말아줍니다.','목을 당기거나 반동을 쓰지 마세요.'],
+   ['플랭크','갈비뼈와 골반을 정렬하며 몸통을 버팁니다.','허리가 처지면 시간을 줄이세요.','seconds'],
+   ['레그레이즈','복부에 힘을 주고 다리를 천천히 내립니다.','허리 통증이 생기는 범위는 피하세요.','body'],
+   ['케이블 크런치','복부를 말며 로프를 아래로 당깁니다.','팔 힘으로만 당기지 마세요.']
+  ],
+  full:[
+   ['레그프레스','발로 플랫폼을 밀며 엉덩이를 시트에 고정합니다.','무릎 잠금·허리 말림을 피하세요.'],
+   ['체스트 프레스','어깨를 안정적으로 두고 가슴 힘으로 밉니다.','팔꿈치나 어깨 통증에 주의하세요.'],
+   ['랫풀다운','팔꿈치를 아래로 당기며 광배근을 사용합니다.','반동과 목 뒤 당기기는 피하세요.'],
+   ['숄더 프레스','허리를 고정하고 천천히 위로 밉니다.','허리 과신전을 피하세요.'],
+   ['데드버그','몸통을 고정하며 반대 팔·다리를 뻗습니다.','허리가 들뜨면 범위를 줄이세요.','body']
+  ]
+ },
+ home: {
+  lats:[
+   ['저항 밴드 로우','밴드를 안전하게 고정하고 팔꿈치를 옆구리로 당깁니다.','고정점이 풀리지 않는지 먼저 확인하세요.','weight'],
+   ['밴드 풀다운','밴드를 머리 위에 안전하게 고정하고 아래로 당깁니다.','문틈 등에 임의로 끼워 고정하지 마세요.','weight'],
+   ['철봉 풀업 (보조 가능)','어깨를 안정적으로 두고 올라갔다 천천히 내려옵니다.','철봉 고정 상태를 확인하고 무리한 반동을 피하세요.','body'],
+   ['밴드 스트레이트암 풀다운','팔을 거의 편 상태로 어깨에서 아래로 당깁니다.','밴드가 얼굴 쪽으로 튕기지 않게 하세요.','weight']
+  ],
+  back:[
+   ['밴드 로우','등을 세우고 팔꿈치를 옆구리 방향으로 당깁니다.','밴드 고정 상태를 확인하세요.','weight'],
+   ['버드독','몸통을 고정하고 반대 팔·다리를 뻗습니다.','허리를 과하게 꺾지 마세요.','body'],
+   ['밴드 페이스풀','밴드를 얼굴 방향으로 천천히 당깁니다.','어깨 통증이 있으면 강도를 낮추세요.','weight'],
+   ['슈퍼맨 홀드','상·하체를 조금 들어 등 근육을 사용합니다.','허리 통증이 있으면 생략하세요.','seconds']
+  ],
+  chest:[
+   ['벽/인클라인 푸시업','손을 높은 곳에 대고 가슴을 천천히 내렸다 밉니다.','손을 댄 지지대가 움직이지 않는지 확인하세요.','body'],
+   ['일반 푸시업','몸통을 일직선으로 유지하면서 팔을 굽혔다 폅니다.','허리 처짐과 손목 통증을 피하세요.','body'],
+   ['밴드 체스트 프레스','밴드를 등 뒤에 두고 팔을 앞으로 밀어냅니다.','밴드가 미끄러지지 않게 확인하세요.','weight'],
+   ['무릎 푸시업','무릎을 대고 몸통을 고정한 채 천천히 내립니다.','어깨가 불편하면 가동 범위를 줄이세요.','body']
+  ],
+  legs:[
+   ['의자 스쿼트','의자에 가볍게 앉았다 일어나며 무릎과 발끝을 같은 방향으로 둡니다.','의자가 미끄러지지 않게 확인하세요.','body'],
+   ['맨몸 스쿼트','엉덩이를 뒤로 보내며 편안한 깊이로 앉습니다.','무릎이나 허리가 아프면 깊이를 줄이세요.','body'],
+   ['글루트 브리지','누운 상태에서 엉덩이를 조이며 골반을 들어 올립니다.','허리를 꺾어 높이 들지 마세요.','body'],
+   ['스텝업','낮고 안정적인 발판에 올라갔다 내려옵니다.','흔들리는 발판을 사용하지 마세요.','body'],
+   ['카프 레이즈','벽을 가볍게 짚고 발꿈치를 천천히 올립니다.','균형을 잃지 않게 주의하세요.','body']
+  ],
+  shoulders:[
+   ['밴드 숄더 프레스','몸통을 고정하고 밴드를 천천히 위로 밉니다.','허리를 과하게 젖히지 마세요.','weight'],
+   ['밴드 레터럴 레이즈','어깨를 내리고 팔을 옆으로 들어 올립니다.','어깨 통증이 있으면 범위를 줄이세요.','weight'],
+   ['밴드 페이스풀','견갑을 움직이며 얼굴 쪽으로 밴드를 당깁니다.','밴드 고정 상태를 확인하세요.','weight'],
+   ['벽 슬라이드','벽에 팔을 대고 천천히 위아래로 움직입니다.','아픈 각도는 피하세요.','body']
+  ],
+  arms:[
+   ['밴드 바이셉 컬','팔꿈치를 옆구리에 붙이고 밴드를 당깁니다.','몸통 반동을 피하세요.','weight'],
+   ['밴드 삼두 익스텐션','팔꿈치를 고정하고 천천히 폅니다.','팔꿈치 통증이 있으면 중단하세요.','weight'],
+   ['클로즈 그립 푸시업 (쉬운 버전 가능)','손 간격을 어깨 너비 정도로 두고 밉니다.','손목이나 어깨가 아프면 일반 푸시업으로 바꾸세요.','body'],
+   ['물병 해머 컬','물병을 잡고 손바닥을 마주보게 듭니다.','물병을 떨어뜨리지 않도록 잡으세요.','weight']
+  ],
+  abs:[
+   ['데드버그','허리를 고정하고 반대 팔·다리를 교차로 뻗습니다.','허리가 들뜨지 않게 하세요.','body'],
+   ['리버스 크런치','골반을 가볍게 말아 무릎을 몸쪽으로 당깁니다.','목·허리 반동을 피하세요.','body'],
+   ['플랭크','배와 엉덩이에 힘을 주고 몸통을 유지합니다.','허리가 처지면 시간을 줄이세요.','seconds'],
+   ['버드독','몸통을 단단히 고정한 채 반대 팔·다리를 뻗습니다.','골반이 한쪽으로 돌아가지 않게 하세요.','body']
+  ],
+  full:[
+   ['의자 스쿼트','편안하게 앉았다 일어나며 다리에 힘을 줍니다.','안정적인 의자를 사용하세요.','body'],
+   ['인클라인 푸시업','손을 높은 곳에 대고 가슴 힘으로 밉니다.','미끄러지는 지지대를 사용하지 마세요.','body'],
+   ['밴드 로우','밴드를 당겨 등을 사용합니다.','고정점이 튼튼한지 확인하세요.','weight'],
+   ['글루트 브리지','엉덩이에 힘을 주어 골반을 들어 올립니다.','허리를 꺾지 마세요.','body'],
+   ['데드버그','몸통이 흔들리지 않게 반대 팔·다리를 뻗습니다.','허리가 들뜨지 않게 하세요.','body']
+  ]
+ }
+};
+const coachAreas=[['lats','광배근'],['back','등 전체'],['chest','가슴'],['legs','하체'],['shoulders','어깨'],['arms','팔'],['abs','복근'],['full','전신']];
+const coachLevels=[['beginner','초심자'],['intermediate','중급자'],['advanced','상급자']];
+const coachPlaces=[['gym','헬스장'],['home','집']];
+const coachTimes=[['20','20분'],['35','35분'],['50','50분']];
+const coachPrefKey='fit5_hyunwoo_coach_preferences_v1';
+function loadCoachPref(){try{let p=JSON.parse(localStorage.getItem(coachPrefKey));if(p&&typeof p==='object')return p;}catch(e){}return {area:'lats',level:'beginner',place:'gym',minutes:'35',voice:true};}
+const coachPref=loadCoachPref();
+const coachFlow={phase:'idle',endAt:0,remaining:0,interval:null,exIndex:0,setIndex:0};
+function storeCoachPref(){try{localStorage.setItem(coachPrefKey,JSON.stringify(coachPref))}catch(e){}}
+function pickViewChoices(id,arr,field){$(id).innerHTML=arr.map(([key,name])=>`<button type="button" class="coach-option ${coachPref[field]===key?'active':''}" data-opt="${escape(field)}" data-val="${escape(key)}">${escape(name)}</button>`).join('')}
+function coachAreaName(area){return coachAreas.find(x=>x[0]===area)?.[1]||'선택 부위'}
+function recommendedCoach(){
+ const source=coachGuide[coachPref.place]?.[coachPref.area]||[],level=coachPref.level;
+ // Prefer easier variations for beginners, demanding variations for experienced users.
+ const order=(coachPref.place==='home'&&level==='advanced')?({lats:[2,0,1,3],back:[0,2,3,1],chest:[1,2,0,3],legs:[1,3,2,0,4],shoulders:[0,1,2,3],arms:[2,0,1,3],abs:[1,2,0,3],full:[1,2,0,3,4]})[coachPref.area]
+ :(coachPref.place==='home'&&level==='beginner')?({chest:[0,3,1,2],lats:[0,1,3,2],legs:[0,2,1,3,4]})[coachPref.area]
+ :(coachPref.place==='gym'&&level==='advanced')?({chest:[3,0,1,4,2],lats:[0,1,2,3,4],back:[0,1,2,3,4]})[coachPref.area]:null;
+ const all=order?order.map(i=>source[i]).filter(Boolean):source;
+ const limit=coachPref.minutes==='20'?2:coachPref.minutes==='35'?(level==='beginner'?3:4):Math.min(5,all.length);
+ return all.slice(0,limit).map(([name,cue,warn,kind='weight'],i)=>{
+  let sets=level==='beginner'?2:level==='intermediate'?3:(i===0?4:3);
+  if(coachPref.minutes==='20'&&level!=='beginner')sets=Math.min(sets,3);
+  const rest=level==='beginner'?75:level==='intermediate'?90:120;
+  const goal=kind==='seconds'?'20~40초':level==='advanced'?'6~12회':level==='intermediate'?'8~12회':'10~15회';
+  const safeKind=kind==='seconds'?'seconds':kind==='body'?'body':'weight';
+  return {id:'coach-'+coachPref.place+'-'+coachPref.area+'-'+i,name,n:sets,rest,goal,kind:safeKind,cue,warn};
+ });
+}
+function coachEstimate(list){return Math.round(5+list.reduce((t,x)=>t+x.n*(x.kind==='seconds'?.75:1.1)+(x.n-1)*x.rest/60+1,0));}
+function renderCoach(){
+ pickViewChoices('coachParts',coachAreas,'area');pickViewChoices('coachLevels',coachLevels,'level');pickViewChoices('coachPlaces',coachPlaces,'place');pickViewChoices('coachTimes',coachTimes,'minutes');
+ $('coachVoice').checked=!!coachPref.voice;
+ const list=recommendedCoach();const levelName=coachLevels.find(x=>x[0]===coachPref.level)?.[1];
+ $('coachEst').textContent=`약 ${coachEstimate(list)}분 · ${list.length}종목`;
+ $('coachPlanDesc').textContent=`${coachAreaName(coachPref.area)} · ${levelName} · ${coachPref.place==='gym'?'헬스장':'홈트'} / 운동 초보자는 무게보다 동작을 먼저 익히세요.`;
+ $('coachRecommendation').innerHTML=list.map((x,i)=>`<div class="coach-rec"><div class="coach-rec-head"><strong><span class="coach-num">${i+1}.</span> ${escape(x.name)}</strong></div><div class="coach-rec-desc">${x.n}세트 × ${escape(x.goal)} · 휴식 ${x.rest}초</div><details><summary>자세·주의사항 보기</summary><div class="coach-rec-desc">✓ ${escape(x.cue)}</div><div class="caution">주의: ${escape(x.warn)}</div></details></div>`).join('');
+ if(coachFlow.phase!=='idle'){renderCoachSession();}else{const found=hasGuidedWorkout();if(found){$('coachSessionPanel').classList.remove('hidden');$('coachSessionBody').innerHTML=`<p class="coach-main">오늘 이미 운동을 시작하셨다면 기존 기록을 이어갈 수 있습니다.</p><button class="btn coach-wide" data-coach-action="continue">저장된 운동 이어하기</button>`;}else $('coachSessionPanel').classList.add('hidden');}
+}
+function guideVoice(message){if(!coachPref.voice)return;if(!('speechSynthesis' in window)){toast('이 브라우저는 음성 안내를 지원하지 않습니다.');return;}try{window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(message);u.lang='ko-KR';u.rate=1.02;u.pitch=1;u.volume=1;window.speechSynthesis.speak(u)}catch(e){console.warn('Voice unavailable',e)}}
+function muteGuide(){if('speechSynthesis' in window)window.speechSynthesis.cancel()}
+function guidedPlanForArea(a){return ({lats:'back',back:'back',chest:'chest',legs:'legs',shoulders:'arms',arms:'arms',abs:'abs',full:'homeupper'})[a]||'back'}
+function hasGuidedWorkout(){if(!state.date)return false;return Object.values(db.sessions).some(s=>s.date===state.date&&s.exercises?.some(e=>e.coachSource));}
+function startCoachPlan(){
+ let list=recommendedCoach();if(!list.length)return;
+ state.plan=guidedPlanForArea(coachPref.area);
+ const s=session();const alreadyEntered=s.exercises.some(e=>e.sets?.some(z=>z.done||z.kg!==''||z.reps!==''));
+ if(alreadyEntered){if(!confirm(`'${routines[state.plan].name}'에 이미 입력된 세트가 있습니다. 기존 기록을 유지하고 추천 종목을 뒤에 추가할까요?`))return;s.exercises.push(...list.map(x=>({...newEx(x),coachSource:coachPref.area})));state.idx=s.exercises.length-list.length;}
+ else{s.exercises=list.map(x=>({...newEx(x),coachSource:coachPref.area}));state.idx=0;}
+ s.coachFocus=coachPref.area;s.coachLevel=coachPref.level;s.coachPlace=coachPref.place;s.coachTime=coachPref.minutes;
+ if(!s.time)s.time=localTime();commit();renderAll();
+ coachFlow.phase='prepare';coachFlow.remaining=30;coachFlow.endAt=Date.now()+30000;
+ $('coachRecPanel').classList.add('hidden');$('coachSessionPanel').classList.remove('hidden');
+ guideVoice(`${coachAreaName(coachPref.area)} 운동을 시작합니다. 30초 동안 물을 마시고 준비하세요.`);
+ beginCoachTicker();renderCoachSession();document.getElementById('coachSessionPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function stopCoachTicker(){if(coachFlow.interval){clearInterval(coachFlow.interval);coachFlow.interval=null}}
+function beginCoachTicker(){stopCoachTicker();coachFlow.interval=setInterval(()=>{
+  if(!['prepare','rest'].includes(coachFlow.phase)){stopCoachTicker();return}
+  coachFlow.remaining=Math.max(0,Math.ceil((coachFlow.endAt-Date.now())/1000));
+  if(coachFlow.remaining===0){stopCoachTicker();if(coachFlow.phase==='prepare')guideBeginExercise();else guideNextSet();return}
+  const el=$('coachCountdown');if(el)el.textContent=String(coachFlow.remaining).padStart(2,'0');
+},300)}
+function firstPendingSet(){let a=session().exercises;for(let i=0;i<a.length;i++){for(let j=0;j<a[i].sets.length;j++)if(!a[i].sets[j].done)return {i,j}}return null}
+function guideBeginExercise(){stopCoachTicker();const p=firstPendingSet();if(!p){coachFlow.phase='finished';renderCoachSession();guideVoice('운동을 완료했습니다. 수고하셨어요.');return;}coachFlow.phase='exercise';coachFlow.exIndex=p.i;coachFlow.setIndex=p.j;renderCoachSession();const x=session().exercises[p.i];guideVoice(`${x.name}. ${x.sets.length}세트 중 ${p.j+1}세트. ${x.goal}. ${x.cue||'자세를 먼저 확인하세요.'}`)}
+function guideNextSet(){coachFlow.phase='exercise';guideBeginExercise()}
+function continueGuided(){const rec=Object.values(db.sessions).filter(s=>s.date===state.date&&s.exercises?.some(x=>x.coachSource)).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''))[0];
+ if(rec){state.plan=rec.plan;renderAll();coachFlow.phase='exercise';guideBeginExercise();$('coachRecPanel').classList.add('hidden');$('coachSessionPanel').classList.remove('hidden')}
+ else toast('이어갈 추천 운동이 없습니다.');}
+function coachFinishSet(){const s=session(),x=s.exercises[coachFlow.exIndex],z=x?.sets[coachFlow.setIndex];if(!z)return;
+ if(!z.reps||Number(z.reps)<=0){toast('실제로 수행한 횟수나 시간을 입력하세요.');return}
+ if(z.done){toast('이미 완료한 세트입니다.');return}
+ z.done=true;
+ if(coachFlow.setIndex+1<x.sets.length&&!x.sets[coachFlow.setIndex+1].kg&&z.kg)x.sets[coachFlow.setIndex+1].kg=z.kg;
+ commit();const pending=firstPendingSet();
+ if(!pending){coachFlow.phase='finished';stopCoachTicker();renderCoachSession();guideVoice('오늘의 운동을 모두 기록했습니다. 수고하셨습니다.');return}
+ coachFlow.phase='rest';coachFlow.remaining=x.rest||60;coachFlow.endAt=Date.now()+coachFlow.remaining*1000;
+ renderCoachSession();beginCoachTicker();guideVoice(`기록 완료. ${x.rest||60}초 쉬고 다음 세트를 시작하세요.`);
+}
+function sessionProgress(){let arr=session().exercises,all=arr.reduce((n,x)=>n+x.sets.length,0),done=arr.reduce((n,x)=>n+x.sets.filter(v=>v.done).length,0);return `${done}/${all}세트 완료`}
+function renderCoachSession(){
+ const box=$('coachSessionBody'),phase=coachFlow.phase;
+ $('coachRecPanel').classList.toggle('hidden',phase==='prepare'||phase==='exercise'||phase==='rest'||phase==='finished');
+ $('coachSessionPanel').classList.toggle('hidden',phase==='idle');
+ if(phase==='prepare'){
+  box.innerHTML=`<p class="coach-session-h2">운동 시작 전 준비 · 30초</p><div class="coach-clock" id="coachCountdown">${coachFlow.remaining}</div><p class="coach-main">30초는 준비 시간입니다. 실제 운동 전에는 가볍게 5분 정도 몸을 풀고 기구를 확인하세요.</p><div class="coach-actions"><button class="btn primary" data-coach-action="skipPrepare">바로 시작</button><button class="btn" data-coach-action="pause">준비 취소</button></div>`;return;
+ }
+ if(phase==='rest'){
+  const p=firstPendingSet(),next=p?session().exercises[p.i]:null;
+  box.innerHTML=`<p class="coach-step-label">${sessionProgress()} · 다음 ${next?escape(next.name):'운동'}</p><p class="coach-session-h2">휴식 중</p><div class="coach-clock" id="coachCountdown">${coachFlow.remaining}</div><p class="coach-main">다음 세트의 중량과 횟수를 준비하세요.</p><div class="coach-actions"><button class="btn primary" data-coach-action="skipRest">휴식 끝내기</button><button class="btn" data-coach-action="pause">가이드 종료</button></div>`;return;
+ }
+ if(phase==='finished'){
+  box.innerHTML=`<p class="coach-session-h2">🎉 오늘 운동 완료</p><p class="coach-main">${sessionProgress()} · 실제 완료한 세트만 기록에 반영했습니다.</p><div class="coach-actions"><button class="btn primary" data-coach-action="openLog">내 운동 기록 보기</button><button class="btn" data-coach-action="newGuide">다른 운동 추천</button></div>`;return;
+ }
+ if(phase!=='exercise'){box.innerHTML='';return;}
+ const x=session().exercises[coachFlow.exIndex],z=x?.sets[coachFlow.setIndex];if(!z){coachFlow.phase='finished';renderCoachSession();return}
+ const unit=x.kind==='seconds'?'초':x.kind==='cardio'?'분':'회';
+ box.innerHTML=`<p class="coach-step-label">${sessionProgress()} · 종목 ${coachFlow.exIndex+1}/${session().exercises.length}</p><div class="coach-session-h2">${escape(x.name)}</div><div class="coach-rec-desc">${coachFlow.setIndex+1}/${x.sets.length}세트 · 목표 ${escape(x.goal)} · 세트 간 휴식 ${x.rest}초</div><div class="coach-cue">✓ ${escape(x.cue||'자세를 안정적으로 유지하고 통증 없이 진행하세요.')}</div><div class="coach-alert">⚠ ${escape(x.warn||'통증이 생기면 운동을 중단하세요.')}</div><div class="coach-g-inputs"><div><label for="coachWeight">중량 kg (맨몸은 비우기)</label><input id="coachWeight" class="field" type="number" inputmode="decimal" min="0" step="0.5" placeholder="kg" value="${escape(z.kg)}" ${x.kind==='cardio'?'disabled':''}></div><div><label for="coachReps">실제 ${unit}</label><input id="coachReps" class="field" type="number" inputmode="numeric" min="0" step="1" placeholder="${unit}" value="${escape(z.reps)}"></div></div><button class="btn primary coach-done" data-coach-action="completeSet">✓ ${coachFlow.setIndex+1}세트 완료 · 기록 저장</button><div class="coach-actions"><button class="btn" data-coach-action="openLog">전체 기록·종목 편집</button><button class="btn" data-coach-action="pause">가이드 종료</button></div><p class="coach-foot-inline">실제로 한 만큼만 입력하세요. 기록은 스마트폰 내부에 자동 저장됩니다.</p>`;
+ const weight=$('coachWeight'),reps=$('coachReps');
+ weight.oninput=e=>{z.kg=e.target.value;commit()};reps.oninput=e=>{z.reps=e.target.value;commit()};
+}
+function leaveGuided(){stopCoachTicker();muteGuide();coachFlow.phase='idle';$('coachRecPanel').classList.remove('hidden');$('coachSessionPanel').classList.add('hidden');renderCoach();toast('가이드를 닫았습니다. 기록은 그대로 저장됩니다.');}
+$('viewCoach').onclick=e=>{const b=e.target.closest('[data-opt],[data-coach-action]');if(!b)return;
+ if(b.dataset.opt){coachPref[b.dataset.opt]=b.dataset.val;storeCoachPref();if(coachFlow.phase==='idle')renderCoach();return}
+ const action=b.dataset.coachAction;
+ if(action==='skipPrepare'){guideBeginExercise()}else if(action==='skipRest'){stopCoachTicker();guideNextSet()}
+ else if(action==='completeSet')coachFinishSet();else if(action==='pause')leaveGuided();else if(action==='openLog'){stopCoachTicker();muteGuide();coachFlow.phase='idle';switchView('log');renderAll()}
+ else if(action==='continue')continueGuided();else if(action==='newGuide')leaveGuided();
+};
+$('coachApply').onclick=startCoachPlan;
+$('coachStop').onclick=leaveGuided;
+$('coachVoice').onchange=e=>{coachPref.voice=e.target.checked;storeCoachPref();if(!coachPref.voice)muteGuide();else guideVoice('음성 코치가 켜졌습니다. 준비되면 운동을 시작하세요.')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){muteGuide();}else if(coachFlow.phase==='prepare'||coachFlow.phase==='rest'){coachFlow.remaining=Math.max(0,Math.ceil((coachFlow.endAt-Date.now())/1000));if(coachFlow.remaining===0){stopCoachTicker();if(coachFlow.phase==='prepare')guideBeginExercise();else guideNextSet()}}});
+// =====================================================================
+
+(async()=>{
+ load();await openInternalStore();state.date=localDate();state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();renderCoach();$('dailyPanel').classList.add('hidden');
+ if(!persistOK)toast('백업 기능을 사용하세요');
+ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('오프라인 서비스 등록 실패',err));
+ }
+})();
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
+$('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
+window.addEventListener('appinstalled',()=>toast('홈 화면에 현우 코치가 설치되었습니다'));
+
+})();
+</script></body></html>

@@ -1,0 +1,27 @@
+{
+  "name": "FIT5 현우 코치 · 운동 추천과 음성 안내",
+  "short_name": "FIT5 현우",
+  "id": "/HYEOK/hyunwoo/",
+  "start_url": "./?app=hyunwoo",
+  "scope": "/HYEOK/hyunwoo/",
+  "lang": "ko",
+  "display": "standalone",
+  "orientation": "portrait",
+  "description": "부위별·난이도별 운동 추천, 30초 준비, 음성 코칭, 개인별 운동 기록",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "../icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
