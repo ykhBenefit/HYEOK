@@ -9,6 +9,29 @@
 #installApp{display:none}#installApp.show{display:block}.install-guide{padding:10px 0 0;line-height:1.6}
 .routine-edit{border:1px solid #4a627d;border-radius:12px;padding:0 10px 11px;margin:11px 0;background:#1b263c}.routine-edit summary{font-size:13px;min-height:48px;display:flex;align-items:center}.routine-edit summary::before{content:''}.routine-edit-list{display:grid;gap:7px;margin-top:10px}.routine-edit-item{display:grid;grid-template-columns:minmax(0,1fr) 43px 43px 43px;align-items:center;gap:5px;padding:7px;background:var(--panel2);border-radius:10px}.routine-edit-item .routine-edit-name{font-weight:700;font-size:13px;min-width:0;overflow-wrap:anywhere}.routine-edit-item .routine-edit-name small{display:block;font-size:11px;font-weight:400;color:var(--muted)}.routine-edit-item button{min-height:43px;min-width:0;border:1px solid #4d617b;background:#172234;color:var(--txt);border-radius:9px;font-size:18px;font-weight:800;padding:0}.routine-edit-item button.delete{color:#ffc9c9;border-color:#a35e63}.routine-edit-item button:disabled{opacity:.22}.update-banner{margin:10px 0 0;background:#253f38;border:1px solid #509b7d;border-radius:12px;padding:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.routine-edit .twobtn .btn{font-size:12px;padding:8px 4px}@media(max-width:350px){.routine-edit-item{grid-template-columns:minmax(0,1fr) 39px 39px 39px;gap:3px;padding:5px}.routine-edit-item button{min-height:40px}}
 
+/* FIT5 1.3: clear primary workflow, optional coach/insights only */
+.micro-ref{background:#1e3042;border:1px solid #416078;border-radius:10px;padding:8px 10px;margin:8px 0 5px;font-size:12px;line-height:1.48;color:#d9e8f4;overflow-wrap:anywhere}
+.micro-ref strong{color:#fff;font-size:12px}
+.micro-ref .minor{color:var(--muted);font-size:11px}
+.mini-action{background:#244a40;border:1px solid #488674;border-radius:8px;color:#cbffed;font-weight:750;font-size:11px;min-height:32px;padding:5px 8px}
+.extra-tools{border-top:1px solid var(--line);padding:0 1px;margin-top:12px}.extra-tools summary{font-size:13px;min-height:43px;display:flex;align-items:center}.extra-tools summary::before{content:'⌄ ';font-size:16px;margin-right:4px}
+.tools-inner{background:#1c293c;border-radius:11px;padding:9px;margin:0 0 6px}
+.tool-title{font-size:12px;font-weight:800;color:var(--txt);margin:5px 0 7px}
+.mini-buttons{display:flex;gap:5px;flex-wrap:wrap}.mini-buttons button{flex:1;min-height:39px;min-width:45px;font-size:12px;padding:5px 2px}
+.rir-options{display:flex;gap:5px;margin:7px 0}.rir-options button{flex:1;min-height:40px;border:1px solid #526078;background:var(--panel2);color:var(--txt);border-radius:9px;font-weight:800}
+.rir-options button.selected{background:var(--mint);border-color:var(--mint);color:#0b2922}
+.simple-chart{margin-top:9px;padding:10px;background:var(--panel2);border-radius:11px}
+.simple-chart svg{display:block;width:100%;height:auto}.bar-row{display:flex;gap:9px;align-items:center;margin:10px 0;font-size:12px}
+.bar-name{width:46px;flex-shrink:0}.bar-track{height:12px;flex:1;border-radius:10px;background:#354961;overflow:hidden}
+.bar-fill{height:100%;background:var(--mint);border-radius:10px}.bar-count{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.month-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+.cal-day{text-align:center;border-radius:9px;padding:8px 1px;min-height:34px;font-size:12px;color:var(--muted);background:#222d41}
+.cal-day.head{background:none;border:none;position:static;padding:7px 0;font-size:11px;min-height:0}.cal-day.done-day{color:#093527;background:var(--mint);font-weight:900}
+.cal-day.empty{background:transparent}.insights-accordion{border:1px solid var(--line);border-radius:12px;padding:2px 12px 13px;margin-top:12px}
+.insights-accordion summary{font-size:14px;min-height:48px;display:flex;align-items:center;color:var(--blue)}
+#postSessionDetails{border:1px solid var(--line);border-radius:15px;padding:4px 12px 12px}
+#postSessionDetails summary{min-height:52px;color:var(--txt);display:flex;align-items:center;font-size:15px}
+@media(max-width:360px){.micro-ref{padding:8px}.mini-buttons button{min-width:37px}.month-calendar{gap:3px}}
 /* FIT5 1.2 — InBody view optimized for Galaxy Z Flip5 */
 .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs .btn{padding:9px 1px;font-size:12px;white-space:nowrap}
 .body-latest{margin-top:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
@@ -25,21 +48,32 @@
 .body-history .btn{min-height:38px;padding:6px 9px;font-size:12px}
 @media(max-width:350px){.tabs .btn{font-size:11px}.body-field-grid{gap:6px}.body-filebtn{font-size:11px}}
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.2</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.3</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
 <div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
 <div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
 <section class="panel"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
 <div class="tabs"><button class="btn on" data-view="log">오늘 기록</button><button class="btn" data-view="report">주·월 리포트</button><button class="btn" data-view="body">인바디</button><button class="btn" data-view="settings">기구·백업</button></div>
 <div id="viewLog"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 종목</h2><span id="exerciseCount" class="mini"></span></div><div id="exTabs" class="exchips"></div>
-<details id="routineEdit" class="routine-edit"><summary>✎ 오늘 운동 목록 편집 · 추가/삭제/순서</summary>
+<details id="routineEdit" class="routine-edit"><summary>✎ 운동 목록 편집 (선택)</summary>
 <p class="hint">변경은 현재 날짜·운동 부위에만 적용됩니다. 다음에도 사용하려면 아래의 '기본 루틴에 저장'을 누르세요.</p>
 <div class="row between"><strong class="mini" id="routineEditStatus">오늘만 변경</strong><button id="quickAdd" class="btn small primary">＋ 운동 추가</button></div>
 <div id="routineEditList" class="routine-edit-list"></div>
 <div class="twobtn"><button id="saveDefaultRoutine" class="btn primary">기본 루틴에 저장</button><button id="resetDefaultRoutine" class="btn">기본 루틴 초기화</button></div>
 <button id="restoreTodayRoutine" class="btn" style="width:100%;margin-top:8px">오늘 목록을 기본 루틴으로 다시 채우기</button></details><div id="editor"></div></section>
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">⏱ 휴식 타이머</h2><span class="mini">화면 열림 시 사용</span></div><div class="timer" id="timerClock">01:30</div><div id="timerPresets" class="times"></div><div class="twobtn"><button id="timerStart" class="btn primary">시작</button><button id="timerReset" class="btn">초기화</button></div><label class="toggle" style="margin-top:12px"><input type="checkbox" checked id="autoTimer">세트 완료 시 휴식 타이머 시작</label><div class="hint" style="margin-top:5px">화면을 닫거나 잠그면 알림·소리·진동을 보장하지 않습니다.</div></section>
-<section class="panel"><h2 class="title">운동 후 평가</h2><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><label class="label" style="margin-top:13px" for="memo">메모 · 근육통 · 기구 난도</label><textarea id="memo" class="notes" placeholder="예: 레그프레스 마지막 세트 2회 여유, 무릎 통증 없음"></textarea><div class="eval" id="evaluation" style="margin-top:10px">수행 횟수와 운동 강도를 입력하면 다음 운동의 조정 방향이 표시됩니다.</div><div class="twobtn"><button class="btn" id="copySummary">기록 텍스트 복사</button><button class="btn primary" id="downloadBackup">전체 기록 저장</button></div><p class="hint">ChatGPT에는 자동 전송되지 않습니다. 분석을 원할 때 기록 텍스트를 복사해 채팅에 붙여넣으세요.</p></section></div>
-<div id="viewReport" class="hidden"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 리포트</h2><div class="row"><button class="btn small" id="week">주간</button><button class="btn small" id="month">월간</button></div></div><p class="hint">선택한 날짜가 포함된 기간 · 실제 완료 세트만 집계합니다.</p><div id="stats" class="statgrid"></div><div id="reports"></div><p class="hint">아무 기록이 없는 날은 미기록이며 실패로 처리하지 않습니다.</p></section></div>
+<section class="panel"><details id="postSessionDetails"><summary>운동 후 평가 · 필요할 때 펼치기</summary><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><details class="extra-tools"><summary>회복 기록 (선택)</summary>
+<div class="label">오늘 피로도 · 1 낮음, 5 높음</div><div id="fatigue" class="feedback"></div>
+<div class="label" style="margin-top:9px">지난밤 수면시간</div><select class="field" id="sleepHours"><option value="">선택하지 않음</option><option value="5">5시간 이하</option><option value="6">6시간</option><option value="7">7시간</option><option value="8">8시간</option><option value="9">9시간 이상</option></select>
+</details><label class="label" style="margin-top:13px" for="memo">메모 · 근육통 · 기구 난도</label><textarea id="memo" class="notes" placeholder="예: 레그프레스 마지막 세트 2회 여유, 무릎 통증 없음"></textarea><div class="eval" id="evaluation" style="margin-top:10px">수행 횟수와 운동 강도를 입력하면 다음 운동의 조정 방향이 표시됩니다.</div><div class="twobtn"><button class="btn" id="copySummary">기록 텍스트 복사</button><button class="btn primary" id="downloadBackup">전체 기록 저장</button></div><p class="hint">ChatGPT에는 자동 전송되지 않습니다. 분석을 원할 때 기록 텍스트를 복사해 채팅에 붙여넣으세요.</p></details></section></div>
+<div id="viewReport" class="hidden"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 리포트</h2><div class="row"><button class="btn small" id="week">주간</button><button class="btn small" id="month">월간</button></div></div><p class="hint">선택한 날짜가 포함된 기간 · 실제 완료 세트만 집계합니다.</p><div id="stats" class="statgrid"></div><div id="reports"></div>
+<details id="insightDrawer" class="insights-accordion"><summary>📈 성장 그래프 · 근육별 운동량 · 달력</summary>
+<div class="label">성장 추적할 운동 선택</div><select id="trendExercise" class="field" aria-label="성장 추적 운동 선택"></select>
+<div id="trendChart" class="simple-chart"></div>
+<div class="tool-title" style="margin-top:16px">이번 기간 근육별 직접 운동 세트</div><div id="muscleSets"></div>
+<div class="tool-title" style="margin-top:16px">운동 달력</div><div id="workoutCalendar"></div>
+<div class="tool-title" style="margin-top:16px">회복 기록 요약</div><div id="recoverySummary" class="hint"></div>
+<p class="hint">완료 세트만 집계합니다. 복합운동은 주된 근육만 세고, 기구 이름이 다른 기록은 합치지 않습니다. 쉬는 날은 실패로 표시하지 않습니다.</p>
+</details><p class="hint">아무 기록이 없는 날은 미기록이며 실패로 처리하지 않습니다.</p></section></div>
 <div id="viewBody" class="hidden">
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">📊 인바디 변화 기록</h2><span class="mini">개인 기기 저장 · 월별 추적</span></div>
 <p class="hint">측정값은 본인 기기에서만 저장됩니다. 친구에게 공유되는 공개 앱 코드에는 개인 측정값을 넣지 않았습니다.</p>
@@ -69,7 +103,7 @@
 <section class="panel"><h2 class="title">운동 기록과 함께 보기</h2><div id="bodyWorkoutComparison"></div><div id="bodyInsights" class="eval" style="margin-top:10px"></div><p class="hint">인바디는 수분·식사·운동 직후 상태 등에 영향을 받습니다. 비슷한 조건으로 재측정해 비교하세요. 운동 중량과 골격근량의 변화는 인과관계를 증명하지 않습니다.</p></section>
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">측정 내역</h2><span id="bodyCount" class="mini"></span></div><div id="bodyHistory"></div></section>
 </div>
-<div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
+<div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
 </div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button></div></div><div class="toast hidden" id="toast"></div>
 <script>
@@ -86,10 +120,10 @@ const routines={
  recover:{name:'회복·유산소',desc:'월요일 휴식, 일요일 회복 우선',ex:[E('walkslow','걷기 (선택)',1,'20~30분',0,'cardio'),E('stretch','스트레칭 (선택)',1,'5~10분',0,'cardio')]}
 };
 const machines=[['가슴','체스트 프레스'],['가슴','인클라인 체스트 프레스'],['가슴','펙덱 플라이'],['가슴','스미스 머신'],['가슴','인클라인 벤치 프레스'],['가슴','플레이트 로드 체스트 프레스'],['등','랫풀다운'],['등','프론트 랫풀다운'],['등','ISO 래터럴 로우'],['등','시티드 로우'],['등','로우 로우'],['등','하이 로우'],['등','체스트 서포티드 로우'],['등','풀오버'],['등','어시스트 친업'],['하체','레그프레스'],['하체','앵글 레그프레스'],['하체','레그 익스텐션'],['하체','시티드 레그 컬'],['하체','라잉 레그 컬'],['하체','핵 스쿼트'],['하체','V-스쿼트'],['하체','힙 어브덕션'],['하체','힙 어덕션'],['하체','힙 쓰러스트'],['하체','카프 레이즈'],['어깨','숄더 프레스'],['어깨','레터럴 레이즈'],['어깨','리버스 펙덱'],['팔','바이셉 컬 머신'],['팔','트라이셉스 익스텐션'],['팔','케이블 푸시다운'],['복근','앱 크런치 머신'],['복근','디클라인 복근 벤치'],['유산소','트레드밀'],['유산소','실내 자전거'],['유산소','스텝퍼'],['기타','케이블 머신']];
-const DBKEY='fit5_all_v3';let idb=null, idbSerial=Promise.resolve(), storeMode='pending', persistOK=true;let db={sessions:{},templates:{},bodyComp:{},version:5};let state={date:'',plan:'chest',idx:0,view:'log',report:'week'};let rest={base:90,remaining:90,end:0,interval:null,running:false};const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DBKEY='fit5_all_v3';let idb=null, idbSerial=Promise.resolve(), storeMode='pending', persistOK=true;let db={sessions:{},templates:{},bodyComp:{},meta:{},version:6};let state={date:'',plan:'chest',idx:0,view:'log',report:'week'};let rest={base:90,remaining:90,end:0,interval:null,running:false};const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=()=>{const x=new Date();return [x.getFullYear(),String(x.getMonth()+1).padStart(2,'0'),String(x.getDate()).padStart(2,'0')].join('-')};const localTime=()=>{let d=new Date();return [d.getHours(),d.getMinutes()].map(x=>String(x).padStart(2,'0')).join(':')};
 const suggested=(d)=>({0:'recover',1:'recover',2:'homeupper',3:'homelower',4:'chest',5:'legs',6:'back'})[new Date(d+'T12:00:00').getDay()];
-const newEx=(x)=>({...x,sets:Array.from({length:Math.max(1,Math.min(30,Number(x.n)||3))},()=>({kg:'',reps:'',done:false}))});const newSession=(date,plan)=>({date,plan,time:'',exercises:(Array.isArray(db.templates?.[plan])?db.templates[plan]:routines[plan].ex).map(newEx),rpe:null,condition:null,pain:null,memo:'',updatedAt:null});
+const newEx=(x)=>({...x,sets:Array.from({length:Math.max(1,Math.min(30,Number(x.n)||3))},()=>({kg:'',reps:'',done:false}))});const newSession=(date,plan)=>({date,plan,time:'',exercises:(Array.isArray(db.templates?.[plan])?db.templates[plan]:routines[plan].ex).map(newEx),rpe:null,condition:null,pain:null,fatigue:null,sleepHours:null,memo:'',updatedAt:null});
 function load(){try{const d=JSON.parse(localStorage.getItem(DBKEY));if(d&&d.sessions&&typeof d.sessions==='object')db=d}catch(e){}if(Object.keys(db.sessions).length===0){try{const old=JSON.parse(localStorage.getItem('fit5_workouts_v1'));const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(const r of Object.values(old?.records||{})){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;const any=r.exercises.some(x=>x.sets?.some(s=>s.done))||r.rpe!=null||r.condition!=null||r.memo;if(!any)continue;const plan=mapping[r.day];const x=newSession(r.date,plan);x.time=r.time||'';x.exercises=r.exercises.map(e=>({id:e.id||e.name,name:e.name,goal:e.range||'',rest:e.rest||0,n:e.goalSets||e.sets.length,kind:e.kind||'weight',sets:e.sets.map(s=>({kg:String(s.kg??''),reps:String(s.reps??''),done:!!s.done}))}));x.rpe=r.rpe??null;x.condition=r.condition??null;x.pain=r.pain??null;x.memo=r.memo||'';db.sessions[r.date+'|'+plan]=x}}catch(e){}}
  save();}
 function storageStatus(message, warning=false){
@@ -129,7 +163,7 @@ async function openInternalStore(){
   storeMode='idb';
   if(stored && stored.sessions && typeof stored.sessions==='object')db=stored;
   if(!db.templates || typeof db.templates!=='object' || Array.isArray(db.templates))db.templates={};
-  normalizeBodyCompStore();db.version=5;
+  normalizeBodyCompStore();if(!db.meta||typeof db.meta!=='object'||Array.isArray(db.meta))db.meta={};db.version=6;
   save(); // Keep existing sessions and migrate old data without clearing records
   storageStatus('내부 저장소 연결됨 · 세트별 자동 저장');
   // A persistent storage grant reduces eviction risk, but user deletion still removes data.
@@ -147,6 +181,78 @@ $('persistStorage').onclick=async()=>{if(!navigator.storage?.persist){$('storage
 $('storageInfo').onclick=async()=>{let q=await navigator.storage?.estimate?.().catch(()=>null);$('storageHelp').textContent=`저장 방식: ${storeMode==='idb'?'IndexedDB (기기 내부)':storeMode==='local'?'보조 저장 방식':'연결 중'} / 기록 ${Object.keys(db.sessions).length}일·루틴 / 브라우저 할당량 ${q?.quota?Math.round(q.quota/1048576)+'MB':'확인 불가'}. 앱 데이터 삭제 시 기록도 사라질 수 있습니다.`};
 function key(){return state.date+'|'+state.plan}function session(){if(!db.sessions[key()]){db.sessions[key()]=newSession(state.date,state.plan);save()}return db.sessions[key()]};function commit(){let s=session();s.updatedAt=new Date().toISOString();save();progress()}
 function toast(t){let el=$('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add('hidden'),1800)}
+// Keep the main recording screen minimal: coaching information lives behind one disclosure.
+function priorFor(ex,asOf=state.date){
+ if(!ex)return[];
+ const found=[];
+ for(const sess of Object.values(db.sessions||{})){
+  if(!sess||typeof sess.date!=='string'||sess.date>=asOf||!Array.isArray(sess.exercises))continue;
+  for(const item of sess.exercises){
+   if(item?.name!==ex.name||item.kind!==ex.kind||!Array.isArray(item.sets))continue;
+   const sets=item.sets.filter(a=>a?.done&&Number(a.reps)>0);
+   if(sets.length)found.push({date:sess.date,sets,session:sess,exercise:item});
+  }
+ }
+ return found.sort((a,b)=>b.date.localeCompare(a.date));
+}
+function validWeightSet(a){return a&&a.done&&Number(a.kg)>0&&Number(a.reps)>0&&Number.isFinite(Number(a.kg))&&Number.isFinite(Number(a.reps))}
+function workingSets(all){const ws=all.filter(validWeightSet);if(!ws.length)return[];const max=Math.max(...ws.map(s=>Number(s.kg)));return ws.filter(s=>Number(s.kg)>=max*.9)}
+function upperRep(goal){const m=String(goal||'').match(/(\d+)\s*~\s*(\d+)/);return m?Number(m[2]):null}
+function recommendation(x,previous){
+ if(!previous||x.kind==='cardio'||x.kind==='seconds'||x.kind==='body')return '이전 운동이 쌓이면 강도를 비교해 드립니다.';
+ const last=previous.sets,works=workingSets(last);if(!works.length)return '이전 기록에 중량 세트가 없어 중량을 추천하지 않습니다.';
+ if(previous.session?.pain==='yes')return '이전 운동에서 통증을 기록했습니다. 증량보다 자세와 회복을 먼저 확인하세요.';
+ if(previous.session?.rpe>=9)return '이전 운동 강도가 높았습니다. 먼저 같은 중량에서 회복과 자세를 확인하세요.';
+ const up=upperRep(x.goal),known=works.filter(y=>Number.isFinite(Number(y.rir))&&y.rir!==null&&y.rir!==''),hasRir=known.length>0;
+ if(up&&works.length>=2&&works.every(y=>Number(y.reps)>=up)&&hasRir&&Number(known.at(-1).rir)>=2){return '목표 상한을 달성했습니다. 자세가 안정적이고 통증이 없다면 다음엔 기구 최소 단위로 소폭 증량을 고려하세요.'}
+ if(up&&works.length>=2&&works.every(y=>Number(y.reps)>=up)&&!hasRir)return '목표 상한에 도달했습니다. 마지막 세트의 RIR을 기록하면 증량 판단이 더 정확해집니다.';
+ if(works.some(y=>Number(y.reps)<(up?Math.max(1,up-4):1)))return '일부 세트가 목표 범위 아래였습니다. 중량 유지·휴식·자세를 재확인하세요.';
+ return '지난 중량을 우선 유지하고, 반복 횟수와 수행 여유를 비교해 보세요.';
+}
+function exercisePR(x){const history=priorFor(x),sets=history.flatMap(t=>t.sets).filter(validWeightSet);if(!sets.length)return null;return sets.reduce((a,b)=>Number(b.kg)>Number(a.kg)?b:a)}
+function priorLabel(prev,x){if(!prev)return '이전 기록 없음 · 오늘부터 비교를 시작합니다';
+ const sets=prev.sets;const work=workingSets(sets);const str=(work.length?work:sets).slice(-3).map(v=>`${v.kg?Number(v.kg)+'kg × ':''}${Number(v.reps)}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ');
+ return `${prev.date} · ${str}`;
+}
+function setHint(){const x=session().exercises[state.idx],t=$('previousHint');if(!t)return;
+ if(!x){t.innerHTML='';return}const history=priorFor(x),prev=history[0];
+ t.innerHTML=`<span class="minor">지난 운동</span> · <strong>${escape(priorLabel(prev,x))}</strong>`;
+}
+function renderAssist(){const x=session().exercises[state.idx];if(!x)return;const list=priorFor(x),prev=list[0],pr=exercisePR(x);
+ const zone=$('exerciseHelp');if(!zone)return;
+ const suggest=escape(recommendation(x,prev));
+ const prTxt=pr?`${Number(pr.kg)}kg × ${Number(pr.reps)}회`:'아직 없음';
+ zone.innerHTML=`<div class="tools-inner"><div class="tool-title">운동 기록 참고</div>
+ <div class="hint">${suggest}</div>
+ <div class="mini" style="margin-top:8px">이전 최고 중량: ${escape(prTxt)} · 정확히 같은 기구에서 사용했을 때만 비교하세요.</div>
+ ${prev?'<button class="btn small" id="prefillPrior" style="margin-top:9px">이전 작업 세트 빈칸에 채우기</button>':''}</div>
+ <div class="tools-inner" style="margin-top:9px"><div class="tool-title">중량·횟수 빠르게 조정</div>
+ <div class="mini" id="adjustTarget"></div>
+ <div class="mini-buttons" style="margin-top:7px">${x.kind==='weight'?'<button class="btn" data-adjust="kg:-5">−5kg</button><button class="btn" data-adjust="kg:5">＋5kg</button>':''}<button class="btn" data-adjust="reps:-1">−1${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}</button><button class="btn" data-adjust="reps:1">＋1${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}</button></div></div>
+ <div class="tools-inner" style="margin-top:9px"><div class="tool-title">마지막 완료 세트 RIR · 남은 반복 여유 (선택)</div>
+ <div id="rirArea"></div></div>`;
+ const target=x.sets.findIndex(a=>!a.done);const index=target<0?x.sets.length-1:target;
+ if(x.sets.length)$('adjustTarget').textContent=`${index+1}세트 값 조정 · 필요하면 직접 입력해도 됩니다`;
+ zone.querySelector('#prefillPrior')?.addEventListener('click',()=>{
+   const work=workingSets(prev.sets);const source=(work.length?work:prev.sets);
+   const available=x.sets.filter(z=>!z.done&&z.kg===''&&z.reps==='');let count=0;
+   available.forEach((dst,i)=>{const ref=source[i];if(!ref)return;dst.kg=ref.kg??'';dst.reps=ref.reps??'';count++});
+   if(count){commit();renderTabs();renderEditor();toast(`${count}세트 입력값 채움 · 완료 여부는 미변경`)}else toast('빈 세트가 없거나 이전 작업 세트가 없습니다');
+ });
+ zone.onclick=e=>{const btn=e.target.closest('[data-adjust]');if(!btn)return;const [f,d]=btn.dataset.adjust.split(':'),step=Number(d),z=x.sets[index];if(!z)return;if(f==='kg'&&x.kind==='cardio')return;
+   const val=Number(z[f]||0);z[f]=String(Math.max(0,Math.round((val+step)*10)/10));commit();renderEditor();toast('입력값 변경 · 자동 저장')};
+ renderRirArea();
+}
+function renderRirArea(){const x=session().exercises[state.idx],zone=$('rirArea');if(!zone||!x)return;
+ const last=x.sets.map((s,i)=>s.done?i:-1).filter(i=>i>=0).at(-1);
+ if(last==null){zone.innerHTML='<div class="hint">완료 버튼을 누른 뒤 RIR을 입력할 수 있습니다.</div>';return}
+ const s=x.sets[last];zone.innerHTML=`<div class="mini">${last+1}세트 · ${escape(String(s.kg||'맨몸'))}${s.kg?'kg':''} × ${escape(s.reps)}회</div><div class="rir-options">${[0,1,2,3,4].map(i=>`<button data-rir="${i}" class="${s.rir===i?'selected':''}" aria-label="RIR ${i}회">${i===4?'4+':i}</button>`).join('')}</div><div class="hint">RIR 2는 2회 정도 더 할 여유가 있었다는 뜻입니다. 선택하지 않아도 기록됩니다.</div>`;
+ zone.onclick=e=>{let b=e.target.closest('[data-rir]');if(!b)return;s.rir=Number(b.dataset.rir);commit();renderRirArea();toast('세트 강도 저장')};
+}
+function checkBackup(){const node=$('backupStatus');if(!node)return;const when=db.meta?.backupAt,days=when?(Date.now()-new Date(when).getTime())/86400000:Infinity;
+ const completed=Object.values(db.sessions).filter(s=>s&&s.exercises?.some(x=>x.sets?.some(z=>z.done))).length;
+ node.textContent=completed<3?'아직 운동 기록이 적습니다. 여러 번 운동한 뒤 JSON 백업을 보관해 주세요.':days>14?'저장된 운동 기록이 있습니다. 데이터 유실에 대비해 JSON 백업 파일을 보관해 주세요.':`최근 백업 다운로드 요청: ${String(when).slice(0,10)} · 실제 파일 저장 여부는 기기에서 확인하세요.`;
+}
 function renderPlans(){$('plans').innerHTML=Object.entries(routines).map(([id,p])=>`<button class="chip ${state.plan===id?'selected':''}" data-plan="${id}">${escape(p.name)}</button>`).join('');$('planDesc').textContent=routines[state.plan].desc;progress()}
 function progress(){const ex=session().exercises;const all=ex.reduce((n,x)=>n+x.sets.length,0),done=ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);$('progressText').textContent=`${done}/${all}세트`;$('progressFill').style.width=all?`${done/all*100}%`:'0%'}
 function renderTabs(){let ex=session().exercises;if(state.idx>=ex.length)state.idx=Math.max(0,ex.length-1);$('exerciseCount').textContent=`${ex.length}종목`;$('exTabs').innerHTML=ex.map((x,i)=>`<button data-ex="${i}" class="exchip ${state.idx===i?'active':''}">${escape(x.name)} <span class="sub">${x.sets.filter(s=>s.done).length}/${x.sets.length}</span></button>`).join('')}
@@ -155,12 +261,14 @@ function renderRoutineEditor(){
  $('routineEditStatus').textContent=db.templates?.[state.plan]?'사용자 기본 루틴 저장됨 · 오늘 변경은 별도':'오늘만 변경 · 기본 루틴 미수정';
  list.innerHTML=arr.length?arr.map((x,i)=>`<div class="routine-edit-item"><div class="routine-edit-name">${escape(x.name)}<small>${x.sets.length}세트 · ${x.sets.filter(v=>v.done).length}세트 완료</small></div><button data-edit="up" data-index="${i}" aria-label="${escape(x.name)} 위로 이동" ${i===0?'disabled':''}>↑</button><button data-edit="down" data-index="${i}" aria-label="${escape(x.name)} 아래로 이동" ${i===arr.length-1?'disabled':''}>↓</button><button data-edit="remove" data-index="${i}" class="delete" aria-label="${escape(x.name)} 삭제">×</button></div>`).join(''):'<p class="hint">운동 목록이 비어 있습니다. 운동을 추가해 주세요.</p>';
 }
-function renderEditor(){let x=session().exercises[state.idx];$('prev').disabled=state.idx===0;$('next').disabled=state.idx>=session().exercises.length-1;if(!x){$('editor').innerHTML='<p class="hint">오늘 운동이 없습니다.</p>';return}let unit=x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회';let rows=x.sets.map((s,i)=>`<div class="set"><div class="setno">${i+1}</div>${x.kind==='cardio'?'<div class="mini" style="text-align:center">유산소</div>':`<input class="field" type="number" inputmode="decimal" min="0" step="0.5" data-kg="${i}" placeholder="kg" aria-label="${i+1}세트 중량" value="${escape(s.kg)}">`}<input class="field" type="number" inputmode="numeric" min="0" step="1" data-reps="${i}" placeholder="${unit}" aria-label="${i+1}세트 ${unit}" value="${escape(s.reps)}"><button data-done="${i}" class="done ${s.done?'yes':''}" aria-label="${i+1}세트 완료">${s.done?'✓ 완료':'완료'}</button></div>`).join('');$('editor').innerHTML=`<div class="exname">${escape(x.name)}</div><div class="tags"><span class="tag">${x.n}세트 × ${escape(x.goal)}</span><span class="tag">휴식 ${x.rest?x.rest+'초':'자율'}</span></div><div class="shead"><span>세트</span><span>${x.kind==='cardio'?'—':'중량 kg'}</span><span>${unit}</span><span>완료</span></div><div id="setArea">${rows}</div><div class="twobtn"><button class="btn" id="addSet">＋ 세트</button><button class="btn" id="dropSet" ${x.sets.length<=1?'disabled':''}>－ 마지막 세트</button></div><p class="hint">숫자 입력 → 완료만 누르세요. 맨몸 운동은 중량을 비워도 됩니다. 완료 후 기록이 자동 저장됩니다.</p>`;
+function renderEditor(){let x=session().exercises[state.idx];$('prev').disabled=state.idx===0;$('next').disabled=state.idx>=session().exercises.length-1;if(!x){$('editor').innerHTML='<p class="hint">오늘 운동이 없습니다.</p>';return}let unit=x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회';let rows=x.sets.map((s,i)=>`<div class="set"><div class="setno">${i+1}</div>${x.kind==='cardio'?'<div class="mini" style="text-align:center">유산소</div>':`<input class="field" type="number" inputmode="decimal" min="0" step="0.5" data-kg="${i}" placeholder="kg" aria-label="${i+1}세트 중량" value="${escape(s.kg)}">`}<input class="field" type="number" inputmode="numeric" min="0" step="1" data-reps="${i}" placeholder="${unit}" aria-label="${i+1}세트 ${unit}" value="${escape(s.reps)}"><button data-done="${i}" class="done ${s.done?'yes':''}" aria-label="${i+1}세트 완료">${s.done?'✓ 완료':'완료'}</button></div>`).join('');$('editor').innerHTML=`<div class="exname">${escape(x.name)}</div><div class="tags"><span class="tag">${x.n}세트 × ${escape(x.goal)}</span><span class="tag">휴식 ${x.rest?x.rest+'초':'자율'}</span></div><div id="previousHint" class="micro-ref"></div><div class="shead"><span>세트</span><span>${x.kind==='cardio'?'—':'중량 kg'}</span><span>${unit}</span><span>완료</span></div><div id="setArea">${rows}</div><div class="twobtn"><button class="btn" id="addSet">＋ 세트</button><button class="btn" id="dropSet" ${x.sets.length<=1?'disabled':''}>－ 마지막 세트</button></div><details class="extra-tools" id="exerciseExtraDetails"><summary>기록 도움말 · 빠른 조정 · RIR (선택)</summary><div id="exerciseHelp"></div></details>
+ <p class="hint">중량·횟수 입력 → 완료. 세트마다 자동 저장됩니다.</p>`;
  $('setArea').oninput=e=>{let el=e.target;let idx=el.dataset.kg??el.dataset.reps;if(idx===undefined)return;const s=x.sets[Number(idx)];if(el.dataset.kg!==undefined)s.kg=el.value;if(el.dataset.reps!==undefined)s.reps=el.value;commit()};
  $('setArea').onclick=e=>{let el=e.target.closest('[data-done]');if(!el)return;let i=Number(el.dataset.done),v=x.sets[i];if(!v.done&&(!v.reps||Number(v.reps)<=0)){toast('횟수 또는 시간을 입력해 주세요');return}v.done=!v.done;if(v.done&&i+1<x.sets.length&&!x.sets[i+1].kg&&v.kg!=='')x.sets[i+1].kg=v.kg;commit();renderTabs();renderEditor();if(v.done&&x.rest&&$('autoTimer').checked){setRest(x.rest);startRest();toast('완료 저장 · 휴식 타이머 시작')}else toast(v.done?'완료 저장':'완료 해제')};
  $('addSet').onclick=()=>{let last=x.sets[x.sets.length-1];x.sets.push({kg:last?.kg||'',reps:'',done:false});commit();renderTabs();renderEditor()};$('dropSet').onclick=()=>{if(x.sets.length<=1)return;if(x.sets.at(-1).done&&!confirm('완료된 마지막 세트를 삭제할까요?'))return;x.sets.pop();commit();renderTabs();renderEditor()};
+ setHint();renderAssist();
 }
-function renderFeedback(){let s=session();const setbuttons=(id,nums,field)=>{$(id).innerHTML=nums.map(n=>`<button data-val="${n}" class="${s[field]===n?'selected':''}">${n}</button>`).join('');$(id).onclick=e=>{let b=e.target.closest('[data-val]');if(!b)return;s[field]=Number(b.dataset.val);commit();renderFeedback();renderEvaluation()}};setbuttons('rpe',[1,2,3,4,5,6,7,8,9,10],'rpe');setbuttons('condition',[1,2,3,4,5],'condition');$('pain').innerHTML=[['none','없음'],['yes','있음']].map(([v,n])=>`<button class="${s.pain===v?'selected':''}" data-pain="${v}">${n}</button>`).join('');$('pain').onclick=e=>{let b=e.target.closest('[data-pain]');if(!b)return;s.pain=b.dataset.pain;commit();renderFeedback();renderEvaluation()};$('memo').value=s.memo||'';renderEvaluation()}
+function renderFeedback(){let s=session();const setbuttons=(id,nums,field)=>{$(id).innerHTML=nums.map(n=>`<button data-val="${n}" class="${s[field]===n?'selected':''}">${n}</button>`).join('');$(id).onclick=e=>{let b=e.target.closest('[data-val]');if(!b)return;s[field]=Number(b.dataset.val);commit();renderFeedback();renderEvaluation()}};setbuttons('rpe',[1,2,3,4,5,6,7,8,9,10],'rpe');setbuttons('condition',[1,2,3,4,5],'condition');setbuttons('fatigue',[1,2,3,4,5],'fatigue');$('sleepHours').value=String(s.sleepHours??'');$('pain').innerHTML=[['none','없음'],['yes','있음']].map(([v,n])=>`<button class="${s.pain===v?'selected':''}" data-pain="${v}">${n}</button>`).join('');$('pain').onclick=e=>{let b=e.target.closest('[data-pain]');if(!b)return;s.pain=b.dataset.pain;commit();renderFeedback();renderEvaluation()};$('memo').value=s.memo||'';renderEvaluation()}
 function renderEvaluation(){let s=session(),done=s.exercises.flatMap(x=>x.sets).filter(x=>x.done).length;let t=done===0?'아직 완료된 세트가 없습니다.':s.pain==='yes'?'통증이 있었다면 해당 동작을 중단하고 원인을 확인하세요.':s.rpe>=10?'한계 수준입니다. 다음 운동은 세트·중량을 줄이거나 휴식하세요.':s.rpe>=8?'난이도는 일단 유지하고 다음 운동의 반복 횟수와 회복을 비교하세요.':s.rpe>=6?'좋은 강도입니다. 목표 상한 달성 여부와 자세까지 확인한 뒤 소폭 증량을 판단하세요.':'충분히 여유가 있다면 기록을 기준으로 다음번에 저항을 조금 높일 수 있습니다.';$('evaluation').textContent=`완료 ${done}세트 · ${t}`}
 function renderAll(){renderPlans();renderTabs();renderEditor();renderRoutineEditor();renderFeedback();let active=session();if(!active.time&&state.date===localDate()){active.time=localTime();save()}$('time').value=active.time||'';let x=session().exercises[state.idx];if(x&&x.rest&&!rest.running)setRest(x.rest)}
 $('date').onchange=e=>{if(!e.target.value)return;state.date=e.target.value;state.plan=suggested(state.date);state.idx=0;renderAll()};$('time').onchange=e=>{session().time=e.target.value;commit()};$('plans').onclick=e=>{let b=e.target.closest('[data-plan]');if(!b)return;state.plan=b.dataset.plan;state.idx=0;renderAll()};$('exTabs').onclick=e=>{let b=e.target.closest('[data-ex]');if(!b)return;state.idx=Number(b.dataset.ex);renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)};
@@ -203,7 +311,52 @@ $('applyUpdate').onclick=()=>location.reload();
 if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('controllerchange',()=>{$('updateBanner').classList.remove('hidden')})}
 $('search').oninput=renderMachines;$('machineList').onclick=e=>{let b=e.target.closest('[data-machine]');if(!b)return;const name=b.dataset.machine;const cat=machines.find(x=>x[1]===name)?.[0];let kind=cat==='유산소'?'cardio':cat==='복근'?'weight':'weight';let x=E('user-'+Date.now(),name,kind==='cardio'?1:3,kind==='cardio'?'15~20분':'8~15회',kind==='cardio'?0:90,kind);session().exercises.push(newEx(x));state.idx=session().exercises.length-1;commit();switchView('log');renderAll();toast('운동 종목을 추가했습니다')};$('addCustom').onclick=()=>{let name=$('customName').value.trim();if(!name){toast('운동명을 입력하세요');return}let kind=$('customType').value;let x=E('custom-'+Date.now(),name,kind==='cardio'?1:3,kind==='cardio'?'분':kind==='seconds'?'초':'8~15회',kind==='cardio'?0:90,kind);session().exercises.push(newEx(x));state.idx=session().exercises.length-1;commit();$('customName').value='';switchView('log');renderAll();toast('직접 입력한 종목 추가 완료')};
 function dateFmt(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function report(){let d=new Date(state.date+'T12:00:00'),begin,end;if(state.report==='week'){begin=new Date(d);begin.setDate(d.getDate()-(d.getDay()+6)%7);end=new Date(begin);end.setDate(begin.getDate()+7)}else{begin=new Date(d.getFullYear(),d.getMonth(),1,12);end=new Date(d.getFullYear(),d.getMonth()+1,1,12)}let items=Object.values(db.sessions).filter(s=>s.date>=dateFmt(begin)&&s.date<dateFmt(end)&&s.exercises.some(x=>x.sets.some(t=>t.done))).sort((a,b)=>b.date.localeCompare(a.date));let total=items.reduce((n,s)=>n+s.exercises.reduce((m,x)=>m+x.sets.filter(t=>t.done).length,0),0);let rpes=items.map(s=>s.rpe).filter(x=>typeof x==='number');let avg=rpes.length?(rpes.reduce((a,b)=>a+b,0)/rpes.length).toFixed(1):'—';$('stats').innerHTML=`<div class="stat"><strong>${new Set(items.map(x=>x.date)).size}</strong><span>운동일</span></div><div class="stat"><strong>${total}</strong><span>완료 세트</span></div><div class="stat"><strong>${avg}</strong><span>평균 RPE</span></div>`;$('reports').innerHTML=items.length?items.map(s=>`<div class="history"><div class="row between"><div><strong>${escape(s.date)} · ${escape(routines[s.plan]?.name||s.plan)}</strong><div class="mini">완료 ${s.exercises.reduce((n,x)=>n+x.sets.filter(t=>t.done).length,0)}세트 · RPE ${s.rpe??'미기록'}</div></div><button class="btn small" data-load="${escape(s.date)}|${escape(s.plan)}">보기</button></div></div>`).join(''):'<p class="hint">해당 기간에 제출된 완료 기록이 없습니다.</p>';$('week').classList.toggle('primary',state.report==='week');$('month').classList.toggle('primary',state.report==='month')}
+function report(){let d=new Date(state.date+'T12:00:00'),begin,end;if(state.report==='week'){begin=new Date(d);begin.setDate(d.getDate()-(d.getDay()+6)%7);end=new Date(begin);end.setDate(begin.getDate()+7)}else{begin=new Date(d.getFullYear(),d.getMonth(),1,12);end=new Date(d.getFullYear(),d.getMonth()+1,1,12)}let items=Object.values(db.sessions).filter(s=>s.date>=dateFmt(begin)&&s.date<dateFmt(end)&&s.exercises.some(x=>x.sets.some(t=>t.done))).sort((a,b)=>b.date.localeCompare(a.date));let total=items.reduce((n,s)=>n+s.exercises.reduce((m,x)=>m+x.sets.filter(t=>t.done).length,0),0);let rpes=items.map(s=>s.rpe).filter(x=>typeof x==='number');let avg=rpes.length?(rpes.reduce((a,b)=>a+b,0)/rpes.length).toFixed(1):'—';$('stats').innerHTML=`<div class="stat"><strong>${new Set(items.map(x=>x.date)).size}</strong><span>운동일</span></div><div class="stat"><strong>${total}</strong><span>완료 세트</span></div><div class="stat"><strong>${avg}</strong><span>평균 RPE</span></div>`;$('reports').innerHTML=items.length?items.map(s=>`<div class="history"><div class="row between"><div><strong>${escape(s.date)} · ${escape(routines[s.plan]?.name||s.plan)}</strong><div class="mini">완료 ${s.exercises.reduce((n,x)=>n+x.sets.filter(t=>t.done).length,0)}세트 · RPE ${s.rpe??'미기록'}</div></div><button class="btn small" data-load="${escape(s.date)}|${escape(s.plan)}">보기</button></div></div>`).join(''):'<p class="hint">해당 기간에 제출된 완료 기록이 없습니다.</p>';$('week').classList.toggle('primary',state.report==='week');$('month').classList.toggle('primary',state.report==='month');renderInsights()}
+// Optional trend tab: only expands if the user requests detail.
+function activePeriod(){const d=new Date(state.date+'T12:00:00');let start,end;
+ if(state.report==='week'){start=new Date(d);start.setDate(d.getDate()-(d.getDay()+6)%7);end=new Date(start);end.setDate(start.getDate()+7)}
+ else{start=new Date(d.getFullYear(),d.getMonth(),1,12);end=new Date(d.getFullYear(),d.getMonth()+1,1,12)}
+ return {start,end,from:dateFmt(start),to:dateFmt(end)};
+}
+function completedSessions(from,to){return Object.values(db.sessions||{}).filter(s=>s&&s.date>=from&&s.date<to&&Array.isArray(s.exercises)&&s.exercises.some(x=>x.sets?.some(z=>z.done)))}
+function primaryMuscle(e){const n=(e.name||'').toLowerCase(),id=(e.id||'').toLowerCase();
+ if(e.kind==='cardio')return'유산소';
+ if(/데드버그|크런치|플랭크|레그레이즈|복근|ab |abs|허리|코어/.test(n))return'복근';
+ if(/종아리|카프|calf/.test(n))return'하체';
+ if(/레그|스쿼트|데드리프트|브리지|힙 |hip|와이드|v-스쿼트|leg|glute/.test(n))return'하체';
+ if(/컬|바이셉|해머|이두|bicep|curl/.test(n)&&!/레그|leg/.test(n))return'이두';
+ if(/삼두|푸시다운|오버헤드 삼두|트라이셉|tricep|pushdown|triceps/.test(n))return'삼두';
+ if(/숄더|페이스풀|레터럴|어깨|rear|lateral|shoulder|리버스 펙덱/.test(n))return'어깨';
+ if(/랫|등|로우|시티드|풀업|친업|풀다운|풀오버|row|pull|lat|deadlift|밴드 로우/.test(n))return'등';
+ if(/가슴|푸시업|체스트|벤치|펙덱|플라이|프레스|chest|bench|fly|pushup|incline/.test(n))return'가슴';
+ return'기타';
+}
+function tinyLineSVG(points){
+ const w=312,h=118,pad={l:16,r:14,t:15,b:20};const vals=points.map(x=>x.y),lo=Math.min(...vals),hi=Math.max(...vals),den=hi-lo||1;
+ const poly=points.map((x,i)=>{let a=pad.l+(w-pad.l-pad.r)*(points.length===1?.5:i/(points.length-1)),b=pad.t+(h-pad.t-pad.b)*(1-(x.y-lo)/den);return [a,b]}).map(z=>z.join(',')).join(' ');
+ const a=points[0],b=points.at(-1);return `<svg role="img" aria-label="최고 중량 변화 그래프" viewBox="0 0 ${w} ${h}"><line x1="${pad.l}" y1="${h-pad.b}" x2="${w-pad.r}" y2="${h-pad.b}" stroke="#51617b"/><polyline points="${poly}" fill="none" stroke="#75ebc7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${poly.split(' ').map(x=>{const [cx,cy]=x.split(',');return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#a8ffe1"/>`}).join('')}<text x="${pad.l}" y="${h-3}" font-size="10" fill="#adbad0">${escape(a.date.slice(5))}</text><text x="${w-pad.r}" y="${h-3}" text-anchor="end" font-size="10" fill="#adbad0">${escape(b.date.slice(5))}</text><text x="${pad.l}" y="${pad.t-3}" fill="#adbad0" font-size="10">${hi}kg</text></svg>`;
+}
+function renderInsights(){
+ const drawer=$('insightDrawer');if(!drawer)return;
+ const {from,to,start,end}=activePeriod();const sessions=completedSessions(from,to);
+ const names=[...new Set(Object.values(db.sessions||{}).filter(s=>s?.date<=state.date).flatMap(s=>(s.exercises||[]).filter(x=>x.kind==='weight'&&x.sets?.some(validWeightSet)).map(x=>x.name)))].sort((a,b)=>a.localeCompare(b,'ko'));
+ const sel=$('trendExercise');const previous=sel.value;sel.innerHTML=names.map(n=>`<option value="${escape(n)}">${escape(n)}</option>`).join('');if(names.includes(previous))sel.value=previous;
+ const name=sel.value;const history=Object.values(db.sessions||{}).filter(s=>s.date<=state.date).flatMap(s=>(s.exercises||[]).filter(x=>x.kind==='weight'&&x.name===name).map(x=>({date:s.date,sets:x.sets?.filter(validWeightSet)||[]}))).filter(x=>x.sets.length).sort((a,b)=>a.date.localeCompare(b.date));
+ const points=history.slice(-10).map(x=>({date:x.date,y:Math.max(...x.sets.map(z=>Number(z.kg)))}));
+ $('trendChart').innerHTML=points.length?`<div class="mini">${escape(name)} · 같은 기구 기록 기준 최고 표시 중량</div><strong>${points.at(-1).y}kg</strong> ${points.length>=2?`<span class="mini">(첫 표시 ${points[0].y}kg)</span>`:''}${tinyLineSVG(points)}`:'<div class="hint">동일 이름의 완료 중량 기록이 1개 이상 있어야 그래프가 나타납니다.</div>';
+ const categories=['가슴','등','하체','어깨','이두','삼두','복근','기타'];const counts=Object.fromEntries(categories.map(k=>[k,0]));let minutes=0;
+ for(const sess of sessions){for(const e of sess.exercises){const n=e.sets.filter(z=>z.done).length;if(!n)continue;const cat=primaryMuscle(e);if(cat==='유산소')minutes+=e.sets.filter(z=>z.done).reduce((a,z)=>a+(Number(z.reps)||0),0);else counts[cat]=(counts[cat]||0)+n;}}
+ const max=Math.max(1,...Object.values(counts));$('muscleSets').innerHTML=categories.filter(k=>counts[k]>0).map(k=>`<div class="bar-row"><div class="bar-name">${k}</div><div class="bar-track"><div class="bar-fill" style="width:${counts[k]/max*100}%"></div></div><div class="bar-count">${counts[k]}세트</div></div>`).join('')||'<div class="hint">이 기간에 완료한 근력운동 기록이 없습니다.</div>';
+ if(minutes)$('muscleSets').innerHTML+=`<div class="mini">유산소 기록: ${Math.round(minutes)}분 (별도 집계)</div>`;
+ const month=new Date(state.date+'T12:00:00'),y=month.getFullYear(),m=month.getMonth();const first=new Date(y,m,1),last=new Date(y,m+1,0),monday=(first.getDay()+6)%7;
+ const dates=new Set(Object.values(db.sessions).filter(s=>s.exercises?.some(x=>x.sets?.some(z=>z.done))).map(s=>s.date));
+ const cal=[...['월','화','수','목','금','토','일'].map(t=>`<div class="cal-day head">${t}</div>`),...Array.from({length:monday},()=>'<div class="cal-day empty"></div>'),...Array.from({length:last.getDate()},(_,i)=>{const d=`${y}-${String(m+1).padStart(2,'0')}-${String(i+1).padStart(2,'0')}`;return `<div class="cal-day ${dates.has(d)?'done-day':''}" title="${d} ${dates.has(d)?'운동 기록 있음':'미기록'}" aria-label="${d} ${dates.has(d)?'운동 기록':'미기록'}">${i+1}</div>`})];
+ $('workoutCalendar').innerHTML=`<div class="mini">${y}년 ${m+1}월 · 색이 칠해진 날만 실제 완료 기록이 있습니다</div><div class="month-calendar">${cal.join('')}</div>`;
+ const ratings=sessions.filter(s=>Number.isFinite(s.condition)&&s.condition>=1);const recent=ratings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4),avg=recent.length?(recent.reduce((a,b)=>a+b.condition,0)/recent.length).toFixed(1):'기록 없음';
+ const pain=sessions.filter(s=>s.pain==='yes').length;
+ $('recoverySummary').textContent=`최근 입력 컨디션 평균 ${avg}${recent.length?' / 5':''} · 통증 기록 ${pain}건 · 피로와 수면은 운동 후 평가에서 선택 입력할 수 있습니다.`;
+}
+$('trendExercise').onchange=renderInsights;
 $('week').onclick=()=>{state.report='week';report()};$('month').onclick=()=>{state.report='month';report()};$('reports').onclick=e=>{let b=e.target.closest('[data-load]');if(!b)return;let [d,p]=b.dataset.load.split('|');state.date=d;state.plan=p;state.idx=0;$('date').value=d;switchView('log');renderAll()};
 // FIT5 personal InBody: records remain local; the source code includes no private measurements.
 const bodyFields={weight:['bodyWeight',25,300],muscle:['bodyMuscle',0,100],fatMass:['bodyFatMass',0,200],fatPct:['bodyFatPct',0,70],bmi:['bodyBmi',10,60],visceral:['bodyVisceral',1,30],whr:['bodyWhr',.4,1.5],water:['bodyWater',5,100],bmr:['bodyBmr',500,4500]};
@@ -230,7 +383,7 @@ $('bodySave').onclick=()=>{
  let raw={date,time:$('bodyTime').value};for(const [k,[id]] of Object.entries(bodyFields))raw[k]=$(id).value;
  const rec=parseBodyEntry(raw,date);normalizeBodyCompStore();
  if(db.bodyComp[date]&&!confirm(date+' 측정값을 수정하여 저장할까요?'))return;
- db.bodyComp[date]=rec;db.version=5;save();renderBody();$('bodyFormPanel').open=false;toast('인바디 측정값 저장 완료');
+ db.bodyComp[date]=rec;db.version=6;save();renderBody();$('bodyFormPanel').open=false;toast('인바디 측정값 저장 완료');
  }catch(err){toast(err.message||'측정값을 확인해 주세요')}};
 $('bodyClear').onclick=()=>bodyFormSet();
 $('bodyHistory').onclick=e=>{
@@ -245,7 +398,7 @@ async function importBodyJson(text){
  const keys=Object.keys(parsed);if(!keys.length)throw Error('가져올 측정값이 없습니다');
  normalizeBodyCompStore();const dup=keys.filter(k=>db.bodyComp[k]);
  if(dup.length&&!confirm('기존 '+dup.length+'건과 날짜가 겹칩니다. 해당 인바디 기록만 덮어쓸까요?'))return;
- db.bodyComp={...db.bodyComp,...parsed};db.version=5;save();bodyFormSet(parsed[keys.sort().at(-1)]);renderBody();toast(keys.length+'건 인바디 기록 가져오기 완료');
+ db.bodyComp={...db.bodyComp,...parsed};db.version=6;save();bodyFormSet(parsed[keys.sort().at(-1)]);renderBody();toast(keys.length+'건 인바디 기록 가져오기 완료');
 }
 $('bodyImport').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;
  try{if(f.size>2000000)throw Error('2MB 이하 JSON 파일을 선택하세요');await importBodyJson(await f.text())}
@@ -310,13 +463,13 @@ function renderBody(){
 }
 
 function switchView(v){state.view=v;for(let x of ['log','report','body','settings'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));$('bottom').classList.toggle('hidden',v!=='log');if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
-function exportFile(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
+function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
-$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}if(x.bodyComp&&typeof x.bodyComp==='object'&&!Array.isArray(x.bodyComp)){const incoming={};for(const [date,entry] of Object.entries(x.bodyComp))incoming[date]=parseBodyEntry(entry,date);normalizeBodyCompStore();db.bodyComp={...db.bodyComp,...incoming}}db.version=5;save();renderAll();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
+$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}if(x.bodyComp&&typeof x.bodyComp==='object'&&!Array.isArray(x.bodyComp)){const incoming={};for(const [date,entry] of Object.entries(x.bodyComp))incoming[date]=parseBodyEntry(entry,date);normalizeBodyCompStore();db.bodyComp={...db.bodyComp,...incoming}}db.version=6;if(!db.meta||typeof db.meta!=='object')db.meta={};save();renderAll();report();checkBackup();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
 function summary(){const s=session();let lines=[`FIT5 | ${s.date} | ${routines[s.plan]?.name||s.plan}`,`시작: ${s.time||'미기록'}`];s.exercises.forEach(x=>{let sets=x.sets.filter(t=>t.done);if(sets.length)lines.push(`${x.name}: ${sets.map(t=>`${t.kg?`${t.kg}kg×`:''}${t.reps}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ')}`)});lines.push(`RPE: ${s.rpe??'미기록'}/10 | 컨디션: ${s.condition??'미기록'}/5 | 통증: ${s.pain==='yes'?'있음':s.pain==='none'?'없음':'미기록'}`);if(s.memo)lines.push('메모: '+s.memo);return lines.join('\n')}
-$('copySummary').onclick=async()=>{let t=summary();try{await navigator.clipboard.writeText(t);toast('기록 복사 완료')}catch(e){window.prompt('아래 기록을 복사하세요',t)}};$('memo').oninput=e=>{session().memo=e.target.value;commit()};
+$('copySummary').onclick=async()=>{let t=summary();try{await navigator.clipboard.writeText(t);toast('기록 복사 완료')}catch(e){window.prompt('아래 기록을 복사하세요',t)}};$('memo').oninput=e=>{session().memo=e.target.value;commit()};$('sleepHours').onchange=e=>{session().sleepHours=e.target.value?Number(e.target.value):null;commit()};
 (async()=>{
- load();await openInternalStore();state.date=localDate();state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();
+ load();await openInternalStore();state.date=localDate();state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();checkBackup();
  if(!persistOK)toast('백업 기능을 사용하세요');
  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
   navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('오프라인 서비스 등록 실패',err));
