@@ -840,7 +840,11 @@ function fitAnalyze(items,from,to){
    if(last.kg===prev.kg&&last.reps>prev.reps){add('📈 반복 횟수 개선',name+' · '+last.kg+'kg에서 '+prev.reps+'회 → '+last.reps+'회.','자세와 가동범위가 비슷했다면 긍정적인 추세입니다.','같은 운동 이름 · 최근 2회 본세트');break}
   }
  }
- return cards.slice(0,5);
+ const body=Object.entries(db.bodyComp||{}).filter(([date,r])=>date<=to&&r&&Number.isFinite(Number(r.muscle))).sort((a,b)=>a[0].localeCompare(b[0]));
+ if(body.length>=2){const first=body.at(-2),last=body.at(-1),diff=(new Date(last[0]+'T12:00:00')-new Date(first[0]+'T12:00:00'))/86400000;
+  if(diff>=21)add('⚖️ 인바디 추세','최근 두 측정('+first[0]+' / '+last[0]+') 골격근량 '+first[1].muscle+'kg → '+last[1].muscle+'kg.','수분 상태와 측정 조건에 영향을 받으므로 동일 조건의 반복 측정과 근력 기록을 함께 확인하세요.','21일 이상 간격의 독립 인바디 기록');
+ }
+ return cards.slice(0,6);
 }
 const fitOriginalReport=report;
 report=function(){
@@ -848,7 +852,23 @@ report=function(){
  const sleep=Object.entries(db.sleepRecords||{}).filter(([d,r])=>d>=from&&d<to&&wellnessDuration(r)!=null).map(([,r])=>wellnessDuration(r));
  const line=[...$('reportBreakdown').querySelectorAll('.report-gridrow')].find(x=>x.querySelector('span')?.textContent==='수면 기록 평균');
  if(line){const v=line.querySelector('strong');if(v)v.textContent=sleep.length?shortDuration(Math.round(sleep.reduce((a,b)=>a+b,0)/sleep.length))+' · '+sleep.length+'일':'미기록'}
+ const counts={work:0,warmup:0,legacy:0},muscles={};
+ for(const sess of items)for(const ex of sess.exercises||[]){
+  if(ex.kind==='cardio')continue;
+  for(const z of ex.sets||[]){if(!z.done)continue;
+   const kind=fitSetKind(z);counts[kind]++;if(kind==='work'){const target=primaryMuscle(ex);muscles[target]=(muscles[target]||0)+1}
+  }
+ }
+ const fields=document.createElement('div');fields.className='fit-analysis';fields.innerHTML='<strong>🏷️ 세트 분류</strong><p>본세트 '+counts.work+' · 워밍업 '+counts.warmup+' · 기존 미분류 '+counts.legacy+'</p><small>부위별 본세트 '+Object.entries(muscles).sort((a,b)=>b[1]-a[1]).map(([k,n])=>escape(k)+' '+n+'세트').join(' · ')+'</small>';
+ const breakdown=$('reportBreakdown');if(breakdown){const original=breakdown.querySelector('#fitReportKinds');if(original)original.remove();const box=document.createElement('div');box.id='fitReportKinds';box.appendChild(fields);breakdown.insertAdjacentElement('afterbegin',box);}
  const out=$('fitAnalysisResults');if(out)out.innerHTML=fitAnalyze(items,from,to).map(c=>'<div class="fit-analysis"><strong>'+escape(c.title)+'</strong><p><b>기록:</b> '+escape(c.fact)+'</p><p><b>다음 행동:</b> '+escape(c.advice)+'</p><small>근거: '+escape(c.basis)+'</small></div>').join('');
+};
+// Prefer explicit working sets; only legacy files use the older top-weight heuristic.
+const fitPreviousWorkingSets=workingSets;
+workingSets=function(sets){
+ const marked=sets.filter(z=>fitSetKind(z)==='work'&&validWeightSet(z));
+ if(marked.length)return marked;
+ return fitPreviousWorkingSets(sets.filter(z=>fitSetKind(z)==='legacy'));
 };
 const fitOriginalInsights=renderInsights;
 renderInsights=function(){
