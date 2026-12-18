@@ -84,8 +84,38 @@
 .rest-alert-options .hint{flex:1;min-width:120px}
 @media(max-width:359px){.footin{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 79px;gap:5px}.foot .btn{padding:8px 5px;font-size:12px}.report-statgrid .stat strong{font-size:19px}}
 
+
+/* FIT5 V1.5: separate sleep and supplements, minimal main workout screen */
+.wellness-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0}
+.wellness-stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px}
+.wellness-stat strong{display:block;font-size:22px;line-height:1.35;font-variant-numeric:tabular-nums}
+.wellness-stat small{font-size:12px;color:var(--muted)}
+.wellness-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.wellness-grid label{font-size:13px;font-weight:700;color:var(--muted)}
+.wellness-grid label .field{margin-top:6px}
+.wellness-quality{display:flex;gap:6px;margin-top:8px}
+.wellness-quality button{flex:1;min-height:42px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;font-weight:800}
+.wellness-quality button.selected{background:var(--mint);color:#0d2b24}
+.wellness-record{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;justify-content:space-between}
+.wellness-record strong{display:block}.wellness-record .mini{margin-top:3px}
+.supp-item{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0}
+.supp-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.supp-main{min-width:0;flex:1}.supp-main strong{display:block;font-size:16px}.supp-main .mini{line-height:1.5}
+.supp-take{min-width:80px;min-height:44px;border-radius:10px;background:#172f32;border:1px solid #599e88;color:#bafde3;font-size:13px;font-weight:800}
+.supp-take.done{background:var(--mint);color:#092820;border-color:var(--mint)}
+.supp-off{opacity:.7}.supp-item details{margin-top:6px}.supp-item summary{font-size:13px}
+.supp-edit{padding-top:9px;border-top:1px solid var(--line)}
+.supp-days{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.supp-days label{display:flex;align-items:center;gap:4px;min-width:38px;font-size:12px}.supp-days input{accent-color:var(--mint)}
+.supp-time{font-size:21px;color:var(--mint);font-weight:850;letter-spacing:.01em;white-space:nowrap}
+.sleep-chart{display:flex;gap:5px;align-items:flex-end;height:86px;margin:10px 0 5px;padding:2px 0 0}
+.sleep-bar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.sleep-bar span{width:100%;max-width:24px;background:#75ebc7;border-radius:5px 5px 2px 2px;min-height:2px}.sleep-bar span.muted{background:#3b4760}
+.sleep-bar small{font-size:10px;color:var(--muted)}
+.wellness-note{font-size:12px;color:var(--muted);line-height:1.65}
+@media(max-width:360px){.wellness-grid{gap:6px}.wellness-grid label{font-size:12px}.supp-take{min-width:68px}.supp-time{font-size:18px}}
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.4</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.5</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
 <div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
 <div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
 <section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
@@ -100,7 +130,7 @@
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">⏱ 휴식 타이머</h2><span class="mini">앱 실행 중 알림 지원</span></div><div class="timer" id="timerClock">01:30</div><div id="timerPresets" class="times"></div><div class="twobtn"><button id="timerStart" class="btn primary">시작</button><button id="timerReset" class="btn">초기화</button></div><label class="toggle" style="margin-top:12px"><input type="checkbox" checked id="autoTimer">세트 완료 시 휴식 타이머 시작</label><div class="rest-alert-options"><button class="btn" id="enableRestAlerts" type="button">🔔 휴식 종료 알림 켜기</button><div class="hint" id="alertStatus" role="status">알림 사용 여부 확인 중...</div></div><p class="hint">알림 권한을 허용하면 휴식 종료 시 휴대폰 알림과 진동을 시도합니다. <strong>화면 잠금·앱 종료 시 브라우저가 타이머를 중단할 수 있으므로 정시 알림은 보장되지 않습니다.</strong></p></section>
 <section class="panel"><details id="postSessionDetails"><summary>운동 후 평가 · 필요할 때 펼치기</summary><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><details class="extra-tools"><summary>회복 기록 (선택)</summary>
 <div class="label">오늘 피로도 · 1 낮음, 5 높음</div><div id="fatigue" class="feedback"></div>
-<div class="label" style="margin-top:9px">지난밤 수면시간</div><select class="field" id="sleepHours"><option value="">선택하지 않음</option><option value="5">5시간 이하</option><option value="6">6시간</option><option value="7">7시간</option><option value="8">8시간</option><option value="9">9시간 이상</option></select>
+<p class="hint">수면은 하단 메뉴의 「수면·회복」에서 자세히 기록할 수 있습니다. 아래 항목은 기존 기록 호환용 간편 입력입니다.</p><div class="label" style="margin-top:9px">간편 수면시간 (선택)</div><select class="field" id="sleepHours"><option value="">선택하지 않음</option><option value="5">5시간 이하</option><option value="6">6시간</option><option value="7">7시간</option><option value="8">8시간</option><option value="9">9시간 이상</option></select>
 </details><label class="label" style="margin-top:13px" for="memo">메모 · 근육통 · 기구 난도</label><textarea id="memo" class="notes" placeholder="예: 레그프레스 마지막 세트 2회 여유, 무릎 통증 없음"></textarea><div class="eval" id="evaluation" style="margin-top:10px">수행 횟수와 운동 강도를 입력하면 다음 운동의 조정 방향이 표시됩니다.</div><div class="twobtn"><button class="btn" id="copySummary">기록 텍스트 복사</button><button class="btn primary" id="downloadBackup">전체 기록 저장</button></div><p class="hint">ChatGPT에는 자동 전송되지 않습니다. 분석을 원할 때 기록 텍스트를 복사해 채팅에 붙여넣으세요.</p></details></section></div>
 <div id="viewReport" class="hidden">
 <section class="panel report-top"><div class="row between"><h2 class="title" id="reportTitle">운동 리포트</h2><button id="reportChange" class="btn small" type="button">☰ 보고서 메뉴</button></div>
@@ -116,6 +146,33 @@
 <div class="tool-title" style="margin-top:16px">운동 달력</div><div id="workoutCalendar"></div>
 <div class="tool-title" style="margin-top:16px">회복 기록 요약</div><div id="recoverySummary" class="hint"></div>
 <p class="hint">동일한 이름의 기구 기록만 비교하며 근육별 세트는 주된 근육을 기준으로 계산합니다. 운동 기록과 체성분 수치는 기기 내부에만 저장됩니다.</p></details></section>
+</div>
+
+<div id="viewSleep" class="hidden">
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">🌙 수면·회복</h2><span class="mini">기상일 기준 기록</span></div>
+<p class="hint">운동하지 않는 날도 기록할 수 있습니다. 시간과 만족도를 기록하면 추세가 자동 계산됩니다.</p>
+<label class="label" for="sleepDate">기상 날짜</label><input id="sleepDate" class="field" type="date">
+<div class="wellness-grid" style="margin-top:10px"><label>잠자리에 든 시각<input type="time" class="field" id="sleepBed" value="01:00"></label><label>기상 시각<input type="time" class="field" id="sleepWake" value="07:30"></label><label>잠드는 데 걸린 시간(분)<input type="number" class="field" id="sleepLatency" min="0" max="180" step="5" value="10"></label><label>중간에 깨어 있던 시간(분)<input type="number" class="field" id="sleepAwake" min="0" max="180" step="5" value="0"></label></div>
+<div class="wellness-stat" style="margin-top:10px"><small>계산된 수면시간 · 입력한 시각 기준 추정</small><strong id="sleepComputed">—</strong></div>
+<div class="label" style="margin-top:12px">수면 만족도</div><div class="wellness-quality" id="sleepQuality"></div>
+<label class="label" for="sleepMemo" style="margin-top:12px">수면 메모 (선택)</label><textarea id="sleepMemo" class="notes" placeholder="예: 밤중에 두 번 깸, 아침에 개운함"></textarea>
+<div class="twobtn" style="margin-top:10px"><button class="btn primary" id="sleepSave" type="button">수면 기록 저장</button><button class="btn" id="sleepRemove" type="button">이 날짜 기록 삭제</button></div>
+</section>
+<section class="panel"><h2 class="title">수면 추세</h2><div id="sleepStats" class="wellness-summary"></div><div id="sleepBars" class="sleep-chart"></div><div id="sleepAnalysis" class="hint"></div></section>
+<section class="panel"><h2 class="title">최근 수면 기록</h2><div id="sleepHistory"></div></section>
+</div>
+<div id="viewSupplements" class="hidden">
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">💊 영양제 일정</h2><span class="mini">개인 기기에만 저장</span></div>
+<p class="hint">기존 복용 목록을 바탕으로 한 <strong>임시 시간표</strong>입니다. 실제 복용 중인 제품과 식사·취침 시간에 맞춰 수정하세요. 복용량은 이 앱에서 새로 정하지 않습니다.</p>
+<label class="label" for="suppDate">확인 날짜</label><input type="date" id="suppDate" class="field">
+<div id="suppSummary" class="wellness-summary"></div><div id="suppList"></div>
+</section>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">🔔 복용 알림</h2><button type="button" class="btn small" id="suppNotifyToggle">알림 켜기</button></div>
+<p id="suppNotifyStatus" class="hint">시간표를 저장하고 알림을 허용하면 앱 실행 중 정해진 시간에 알림을 보냅니다.</p>
+<p class="wellness-note">중요: 웹앱 방식은 휴대폰 화면 잠금·앱 완전 종료·절전 상태에서 정시 알림을 보장하지 않습니다. 중요한 정시 복용 알람은 갤럭시 알람이나 캘린더에도 설정하세요. 늦게 앱을 켠 경우 지난 알람을 몰아서 보내지 않습니다.</p>
+<button type="button" class="btn" id="suppTestNotify" style="width:100%;margin-top:9px">테스트 알림 보내기</button>
+</section>
+<section class="panel"><details id="suppAddDetails"><summary>＋ 영양제 직접 추가</summary><label class="label">영양제 이름<input id="suppNewName" type="text" maxlength="60" class="field" placeholder="예: 새로 복용하는 영양제"></label><div class="wellness-grid" style="margin-top:9px"><label>복용 알림 시간<input id="suppNewTime" type="time" class="field" value="13:00"></label><label>요일<input id="suppNewDays" class="field" readonly value="매일" aria-label="신규 영양제 기본 요일 매일"></label></div><button class="btn primary" id="suppAdd" type="button" style="margin-top:10px;width:100%">새 영양제 추가</button></details></section>
 </div>
 <div id="viewBody" class="hidden">
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">📊 인바디 변화 기록</h2><span class="mini">개인 기기 저장 · 월별 추적</span></div>
@@ -149,7 +206,7 @@
 <div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
 </div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button><button class="btn menu-main" id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false">☰ 메뉴</button></div></div>
-<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
+<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
 <div class="toast hidden" id="toast"></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);
@@ -479,7 +536,7 @@ function renderInsights(){
  $('workoutCalendar').innerHTML=`<div class="mini">${y}년 ${m+1}월 · 색이 칠해진 날만 실제 완료 기록이 있습니다</div><div class="month-calendar">${cal.join('')}</div>`;
  const ratings=sessions.filter(s=>Number.isFinite(s.condition)&&s.condition>=1);const recent=ratings.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4),avg=recent.length?(recent.reduce((a,b)=>a+b.condition,0)/recent.length).toFixed(1):'기록 없음';
  const pain=sessions.filter(s=>s.pain==='yes').length;
- $('recoverySummary').textContent=`최근 입력 컨디션 평균 ${avg}${recent.length?' / 5':''} · 통증 기록 ${pain}건 · 피로와 수면은 운동 후 평가에서 선택 입력할 수 있습니다.`;
+ $('recoverySummary').textContent=`최근 입력 컨디션 평균 ${avg}${recent.length?' / 5':''} · 통증 기록 ${pain}건`+wellnessSleepReportNote(from,to);
 }
 $('trendExercise').onchange=renderInsights;
 $('reportDate').onchange=e=>{if(e.target.value){state.reportDate=e.target.value;report()}};
@@ -598,20 +655,105 @@ function toggleNav(open){const sheet=$('navOverlay'),willOpen=typeof open==='boo
 $('menuToggle').onclick=()=>toggleNav();$('navClose').onclick=()=>toggleNav(false);$('navBackdrop').onclick=()=>toggleNav(false);
 $('navOverlay').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(!b)return;const to=b.dataset.dest;toggleNav(false);if(['day','week','month'].includes(to))switchView('report',to);else switchView(to)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('navOverlay').classList.contains('hidden'))toggleNav(false)});
+
+// FIT5 v1.5 wellness: precise sleep journal and opt-in per-device supplement reminders.
+const ALL_WEEKDAYS=[0,1,2,3,4,5,6],TRAINING_DAYS=[2,3,4,5,6];
+const SUPP_ALERT_KEY='fit5_supp_notifications_v15';const SUPP_FIRED_KEY='fit5_supp_alert_fired_v15';
+function defaultSupplements(){return [
+ {id:'multivitamin',name:'종합비타민',time:'13:00',days:[...ALL_WEEKDAYS],enabled:true,note:'식사와 함께 · 실제 제품 지침 확인'},
+ {id:'omega3',name:'오메가3',time:'13:00',days:[...ALL_WEEKDAYS],enabled:true,note:'식사와 함께 · 제품 지침 확인'},
+ {id:'arginine',name:'아르기닌',time:'19:30',days:[...ALL_WEEKDAYS],enabled:true,note:'개인 복용 계획에 맞춰 조정'},
+ {id:'creatine',name:'크레아틴',time:'22:30',days:[...TRAINING_DAYS],enabled:true,note:'임시로 화~토 운동일 설정 · 본인 운동 요일에 맞게 수정'},
+ {id:'magnesium',name:'마그네슘',time:'00:00',days:[...ALL_WEEKDAYS],enabled:true,note:'취침 준비 시간 예시 · 실제 복용 지침 확인'},
+ {id:'lysine',name:'라이신 (선택)',time:'08:30',days:[...ALL_WEEKDAYS],enabled:false,note:'실제로 복용 중일 때만 활성화'}
+]}
+function ensureWellness(write=false){let changed=false;
+ if(!db.sleepRecords||typeof db.sleepRecords!=='object'||Array.isArray(db.sleepRecords)){db.sleepRecords={};changed=true}
+ if(!db.supplementLogs||typeof db.supplementLogs!=='object'||Array.isArray(db.supplementLogs)){db.supplementLogs={};changed=true}
+ if(!Array.isArray(db.supplements)){db.supplements=defaultSupplements();changed=true}
+ if(!db.meta||typeof db.meta!=='object'||Array.isArray(db.meta)){db.meta={};changed=true}
+ if(write&&changed)save();
+}
+function validLocalDate(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return false;let d=new Date(s+'T12:00:00');return !Number.isNaN(d.getTime())&&dateFmt(d)===s}
+function toMinute(v){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v||'')))return null;return Number(v.slice(0,2))*60+Number(v.slice(3,5))}
+function wellnessDuration(o){let bed=toMinute(o.bed),wake=toMinute(o.wake);if(bed===null||wake===null)return null;let total=(wake-bed+1440)%1440;let latency=Number(o.latency)||0,awake=Number(o.awake)||0;let duration=total-latency-awake;return total>0&&total<=1080&&duration>0&&duration<=1080?duration:null}
+function shortDuration(min){return min==null?'—':`${Math.floor(min/60)}시간 ${String(min%60).padStart(2,'0')}분`}
+function dailySleepRecord(){const date=$('sleepDate').value||localDate();return db.sleepRecords?.[date]||null}
+let sleepQualityValue=3;
+function calcSleepPreview(){let v={bed:$('sleepBed').value,wake:$('sleepWake').value,latency:$('sleepLatency').value,awake:$('sleepAwake').value};$('sleepComputed').textContent=shortDuration(wellnessDuration(v))}
+function fillSleepForm(){const d=$('sleepDate').value||localDate(),r=db.sleepRecords[d];$('sleepBed').value=r?.bed||'01:00';$('sleepWake').value=r?.wake||'07:30';$('sleepLatency').value=r?.latency??10;$('sleepAwake').value=r?.awake??0;$('sleepMemo').value=r?.note||'';sleepQualityValue=r?.quality||3;
+ $('sleepQuality').innerHTML=[1,2,3,4,5].map(x=>`<button type="button" data-quality="${x}" class="${sleepQualityValue===x?'selected':''}" aria-label="수면 만족도 ${x}점">${x}</button>`).join('');$('sleepRemove').disabled=!r;calcSleepPreview()}
+function renderSleep(){ensureWellness();if(!$('sleepDate').value)$('sleepDate').value=localDate();fillSleepForm();renderSleepTrends()}
+function sleepRecent(n){let end=new Date(($('sleepDate').value||localDate())+'T12:00:00');let rows=[];for(let i=0;i<n;i++){const x=new Date(end);x.setDate(end.getDate()-i);const d=dateFmt(x);const r=db.sleepRecords[d];if(r&&wellnessDuration(r)!==null)rows.push({...r,date:d,minutes:wellnessDuration(r)})}return rows}
+function avgSleep(list){return list.length?Math.round(list.reduce((a,x)=>a+x.minutes,0)/list.length):null}
+function renderSleepTrends(){let a=sleepRecent(7),b=sleepRecent(30),avg7=avgSleep(a),avg30=avgSleep(b),ratings=a.filter(x=>x.quality),avgQuality=ratings.length?(ratings.reduce((v,x)=>v+Number(x.quality),0)/ratings.length).toFixed(1):'—';
+ $('sleepStats').innerHTML=`<div class="wellness-stat"><small>최근 7일 평균 · ${a.length}일 기록</small><strong>${shortDuration(avg7)}</strong></div><div class="wellness-stat"><small>최근 30일 평균 · ${b.length}일 기록</small><strong>${shortDuration(avg30)}</strong></div><div class="wellness-stat"><small>7일 수면 만족도</small><strong>${avgQuality}${ratings.length?'<small> / 5</small>':''}</strong></div><div class="wellness-stat"><small>7시간 미만 기록</small><strong>${a.filter(x=>x.minutes<420).length}<small>일 / ${a.length}일</small></strong></div>`;
+ const days=Array.from({length:7},(_,i)=>{let d=new Date(($('sleepDate').value||localDate())+'T12:00:00');d.setDate(d.getDate()-(6-i));let date=dateFmt(d),r=db.sleepRecords[date];return{date,minutes:r?wellnessDuration(r):null}});
+ $('sleepBars').innerHTML=days.map(x=>`<div class="sleep-bar" title="${escape(x.date)} · ${escape(shortDuration(x.minutes))}"><span style="height:${x.minutes==null?2:Math.max(6,Math.min(100,Math.round(x.minutes/600*100)))}%" ${x.minutes==null?'class="muted"':''}></span><small>${x.date.slice(8)}</small></div>`).join('');
+ $('sleepAnalysis').textContent=a.length<3?'최근 7일 중 수면 기록이 3일 이상 쌓이면 간단한 추세를 표시합니다.':avg7<420?'기록된 최근 7일 평균 수면이 7시간 미만입니다. 일정에 맞게 수면시간을 확보할 수 있을지 점검해 보세요.':'기록된 최근 7일 평균 수면은 7시간 이상입니다. 만족도와 운동 후 회복도 함께 살펴보세요.';
+ const latest=Object.entries(db.sleepRecords).filter(([k,v])=>validLocalDate(k)&&wellnessDuration(v)!=null).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14);
+ $('sleepHistory').innerHTML=latest.length?latest.map(([date,r])=>`<div class="wellness-record"><div><strong>${escape(date)} · ${shortDuration(wellnessDuration(r))}</strong><div class="mini">${escape(r.bed)} ~ ${escape(r.wake)} · 만족도 ${Number(r.quality)||'—'}/5</div></div><button type="button" class="btn small" data-sleep-select="${escape(date)}">보기</button></div>`).join(''):'<p class="hint">아직 수면 기록이 없습니다. 기상 날짜를 선택하고 첫 기록을 저장해 주세요.</p>';
+}
+function wellnessSleepReportNote(from,to){ensureWellness();const v=Object.entries(db.sleepRecords).filter(([d,r])=>d>=from&&d<to&&wellnessDuration(r)!=null).map(([d,r])=>wellnessDuration(r));return v.length?` · 수면 기록 ${v.length}일 · 평균 ${shortDuration(Math.round(v.reduce((a,b)=>a+b,0)/v.length))}`:' · 별도 수면 기록 없음'}
+$('sleepDate').onchange=renderSleep;
+for(const id of ['sleepBed','sleepWake','sleepLatency','sleepAwake'])$(id).addEventListener('input',calcSleepPreview);
+$('sleepQuality').onclick=e=>{let b=e.target.closest('[data-quality]');if(!b)return;sleepQualityValue=Number(b.dataset.quality);$('sleepQuality').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',Number(x.dataset.quality)===sleepQualityValue))};
+$('sleepSave').onclick=()=>{ensureWellness();let date=$('sleepDate').value,latency=Number($('sleepLatency').value),awake=Number($('sleepAwake').value);if(!validLocalDate(date)||!Number.isInteger(latency)||latency<0||latency>180||!Number.isInteger(awake)||awake<0||awake>180){toast('날짜와 잠드는 시간·깬 시간을 확인해 주세요');return}
+ let r={date,bed:$('sleepBed').value,wake:$('sleepWake').value,latency,awake,quality:sleepQualityValue,note:$('sleepMemo').value.slice(0,500),updatedAt:new Date().toISOString()};if(wellnessDuration(r)===null){toast('취침·기상 시간을 확인해 주세요 (최대 18시간)');return}
+ db.sleepRecords[date]=r;save();renderSleep();toast('수면 기록을 저장했습니다')};
+$('sleepRemove').onclick=()=>{let d=$('sleepDate').value;if(!db.sleepRecords?.[d]||!confirm(`${d} 수면 기록을 삭제할까요?`))return;delete db.sleepRecords[d];save();renderSleep();toast('수면 기록을 삭제했습니다')};
+$('sleepHistory').onclick=e=>{let b=e.target.closest('[data-sleep-select]');if(!b)return;$('sleepDate').value=b.dataset.sleepSelect;renderSleep();window.scrollTo({top:0,behavior:'smooth'})};
+function supplementAllowed(s,date){if(!s?.enabled||!validLocalDate(date))return false;const day=new Date(date+'T12:00:00').getDay();return Array.isArray(s.days)&&s.days.includes(day)}
+function supplementTaken(s,date){return !!db.supplementLogs?.[`${date}|${s.id}`]}
+function supplementDayLabel(s){const days=s.days||[];if(days.length===7)return'매일';if(days.length===5&&TRAINING_DAYS.every(x=>days.includes(x)))return'화~토';return['일','월','화','수','목','금','토'].filter((_,i)=>days.includes(i)).join('·')||'요일 미선택'}
+function renderSupplements(){ensureWellness();if(!$('suppDate').value)$('suppDate').value=localDate();const date=$('suppDate').value||localDate();
+ const current=db.supplements.filter(x=>supplementAllowed(x,date)),done=current.filter(x=>supplementTaken(x,date)).length;
+ $('suppSummary').innerHTML=`<div class="wellness-stat"><small>${escape(date)} 복용 체크</small><strong>${done} / ${current.length}</strong></div><div class="wellness-stat"><small>오늘 예정된 영양제</small><strong>${current.length}<small>개</small></strong></div>`;
+ const items=db.supplements.slice().sort((a,b)=>a.time.localeCompare(b.time));
+ $('suppList').innerHTML=items.map(s=>{const due=supplementAllowed(s,date),taken=supplementTaken(s,date),days=Array.isArray(s.days)?s.days:[];
+ return `<div class="supp-item ${!s.enabled?'supp-off':''}" data-supp-id="${escape(s.id)}"><div class="supp-head"><div class="supp-time">${escape(s.time)}</div><div class="supp-main"><strong>${escape(s.name)}</strong><div class="mini">${escape(supplementDayLabel(s))} · ${!s.enabled?'알림 비활성':due?(taken?'복용 체크 완료':'오늘 복용 예정'):'오늘 예정 없음'}</div></div><button type="button" class="supp-take ${taken?'done':''}" data-take="${escape(s.id)}" ${!due?'disabled':''}>${taken?'✓ 복용함':'복용 체크'}</button></div>
+ <details><summary>시간·요일·설정 변경</summary><div class="supp-edit"><label class="label">이름<input class="field" data-field="name" maxlength="60" value="${escape(s.name)}"></label><div class="wellness-grid" style="margin-top:7px"><label>알림 시간<input type="time" class="field" data-field="time" value="${escape(s.time)}"></label><label>사용 여부<select class="field" data-field="enabled"><option value="yes" ${s.enabled?'selected':''}>사용</option><option value="no" ${!s.enabled?'selected':''}>사용 안 함</option></select></label></div><div class="label" style="margin-top:10px">복용 요일 (요일별 선택)</div><div class="supp-days">${['일','월','화','수','목','금','토'].map((n,i)=>`<label><input type="checkbox" data-weekday="${i}" ${days.includes(i)?'checked':''}>${n}</label>`).join('')}</div><label class="label">개인 메모<input class="field" data-field="note" maxlength="120" value="${escape(s.note||'')}"></label><div class="twobtn" style="margin-top:9px"><button class="btn primary" type="button" data-save-supp="${escape(s.id)}">변경 저장</button><button class="btn" type="button" data-remove-supp="${escape(s.id)}">목록 삭제</button></div></div></details></div>`}).join('');renderSupplementNotifyStatus();
+}
+$('suppDate').onchange=renderSupplements;
+$('suppList').onclick=e=>{let b=e.target.closest('[data-take],[data-save-supp],[data-remove-supp]');if(!b)return;const id=b.dataset.take||b.dataset.saveSupp||b.dataset.removeSupp;let s=db.supplements.find(x=>x.id===id);if(!s)return;const date=$('suppDate').value;
+ if(b.hasAttribute('data-take')){if(!supplementAllowed(s,date))return;let key=`${date}|${id}`;if(db.supplementLogs[key])delete db.supplementLogs[key];else db.supplementLogs[key]={takenAt:new Date().toISOString()};save();renderSupplements();return}
+ if(b.hasAttribute('data-remove-supp')){if(!confirm(`'${s.name}' 항목을 목록에서 삭제할까요?`))return;db.supplements=db.supplements.filter(z=>z.id!==id);save();renderSupplements();toast('항목을 삭제했습니다');return}
+ const wrap=b.closest('.supp-item'),name=wrap.querySelector('[data-field="name"]').value.trim(),time=wrap.querySelector('[data-field="time"]').value,days=Array.from(wrap.querySelectorAll('[data-weekday]:checked')).map(x=>Number(x.dataset.weekday));
+ if(!name||toMinute(time)===null||days.length===0){toast('이름·시간·요일을 확인해 주세요');return}
+ s.name=name;s.time=time;s.days=days;s.enabled=wrap.querySelector('[data-field="enabled"]').value==='yes';s.note=wrap.querySelector('[data-field="note"]').value.trim();save();renderSupplements();toast('영양제 시간을 저장했습니다')};
+$('suppAdd').onclick=()=>{ensureWellness();let name=$('suppNewName').value.trim(),time=$('suppNewTime').value;if(!name||toMinute(time)===null){toast('영양제 이름과 시간을 입력해 주세요');return}if(db.supplements.length>=35){toast('최대 35개까지 등록할 수 있습니다');return}
+ db.supplements.push({id:'custom-'+Date.now(),name,time,days:[...ALL_WEEKDAYS],enabled:true,note:''});$('suppNewName').value='';$('suppAddDetails').open=false;save();renderSupplements();toast('새 영양제를 등록했습니다')};
+function supplementReminderOn(){try{return localStorage.getItem(SUPP_ALERT_KEY)==='yes'}catch(e){return false}}
+function renderSupplementNotifyStatus(){let b=$('suppNotifyToggle'),el=$('suppNotifyStatus');if(!('Notification' in window)){b.disabled=true;b.textContent='지원 안 함';el.textContent='현재 브라우저에서 알림 기능을 지원하지 않습니다. 시간표 기록은 사용할 수 있습니다.';return}
+ let perm=Notification.permission,on=supplementReminderOn()&&perm==='granted';b.disabled=perm==='denied';b.textContent=on?'🔔 알림 켜짐 · 끄기':'🔔 영양제 알림 켜기';el.textContent=perm==='denied'?'기기에서 FIT5 알림이 차단되어 있습니다. 브라우저 사이트 알림 설정을 확인하세요.':on?'영양제 알림이 켜져 있습니다. 앱 실행 중 지정 시간에 알림을 시도합니다.':'원하는 복용 시간과 요일을 정한 뒤 알림을 켜세요.'}
+$('suppNotifyToggle').onclick=async()=>{if(!('Notification' in window))return;if(supplementReminderOn()){try{localStorage.setItem(SUPP_ALERT_KEY,'no')}catch(e){}renderSupplementNotifyStatus();toast('영양제 알림을 껐습니다');return}
+ try{let p=await Notification.requestPermission();if(p==='granted'){localStorage.setItem(SUPP_ALERT_KEY,'yes');toast('영양제 알림을 켰습니다')}else toast('알림 권한을 허용해야 합니다')}catch(e){toast('알림 권한 요청 실패')}renderSupplementNotifyStatus()};
+async function supplementShowNotify(title,body,tag){if(!('Notification' in window)||Notification.permission!=='granted')return false;let opt={body,tag,icon:'./icon-192.png',badge:'./icon-192.png',data:{url:'./'}};try{if('serviceWorker' in navigator){let reg=await navigator.serviceWorker.ready;await reg.showNotification(title,opt);return true}else{new Notification(title,opt);return true}}catch(e){try{new Notification(title,opt);return true}catch(_){return false}}}
+$('suppTestNotify').onclick=async()=>{if(!supplementReminderOn()||!('Notification'in window)||Notification.permission!=='granted'){toast('먼저 영양제 알림을 켜주세요');return}let ok=await supplementShowNotify('FIT5 · 영양제 테스트','테스트 알림입니다. 실제 복용 기록은 변경되지 않습니다.','fit5-supp-test');toast(ok?'테스트 알림을 전송했습니다':'이 기기에서 알림을 보낼 수 없습니다')};
+let suppInterval=null,suppSeen=new Set();
+function wasSupplementNotified(k){if(suppSeen.has(k))return true;try{let x=JSON.parse(localStorage.getItem(SUPP_FIRED_KEY)||'{}');return !!x[k]}catch(e){return false}}
+function rememberSupplementNotified(k){suppSeen.add(k);try{let x=JSON.parse(localStorage.getItem(SUPP_FIRED_KEY)||'{}');let oldest=new Date(Date.now()-2*86400000).toISOString().slice(0,10);for(const q of Object.keys(x))if(q.slice(0,10)<oldest)delete x[q];x[k]=1;localStorage.setItem(SUPP_FIRED_KEY,JSON.stringify(x))}catch(e){}}
+function checkSupplementDue(){if(!supplementReminderOn()||!('Notification'in window)||Notification.permission!=='granted')return;ensureWellness();let now=new Date(),date=localDate(),minutes=now.getHours()*60+now.getMinutes();const groups=new Map();
+ for(const s of db.supplements){if(!supplementAllowed(s,date)||supplementTaken(s,date))continue;let m=toMinute(s.time);if(m===null||minutes<m||minutes-m>3)continue;const k=`${date}|${s.time}`;if(wasSupplementNotified(k))continue;groups.set(k,[...(groups.get(k)||[]),s.name])}
+ for(const [k,names] of groups){rememberSupplementNotified(k);supplementShowNotify('FIT5 · 영양제 복용 시간',`${names.join(' · ')} 복용 예정 시간입니다. 복용 여부는 앱에서 체크하세요.`,`fit5-supp-${k}`).catch(()=>{});}
+ if(suppSeen.size>100)suppSeen=new Set([...suppSeen].slice(-30));
+}
+function startSupplementReminders(){if(suppInterval)clearInterval(suppInterval);suppInterval=setInterval(checkSupplementDue,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSupplementDue();if(state.view==='supplements')renderSupplements()}});checkSupplementDue()}
+
 function switchView(v,reportMode){if(v==='report'&&reportMode)state.report=reportMode;
- state.view=v;for(let x of ['log','report','body','settings'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
+ state.view=v;for(let x of ['log','report','body','settings','sleep','supplements'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
- const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{log:'운동 기록',body:'인바디 관리',settings:'기구·백업'}[v];
+ const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정'}[v];
  $('viewCrumb').innerHTML=`${escape(title||'')} <span>· 아래 메뉴에서 다른 화면 선택</span>`;
- if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();window.scrollTo({top:0,behavior:'smooth'});
 }
 function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
-$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}if(x.bodyComp&&typeof x.bodyComp==='object'&&!Array.isArray(x.bodyComp)){const incoming={};for(const [date,entry] of Object.entries(x.bodyComp))incoming[date]=parseBodyEntry(entry,date);normalizeBodyCompStore();db.bodyComp={...db.bodyComp,...incoming}}db.version=6;if(!db.meta||typeof db.meta!=='object')db.meta={};save();renderAll();report();checkBackup();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
+$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}if(x.bodyComp&&typeof x.bodyComp==='object'&&!Array.isArray(x.bodyComp)){const incoming={};for(const [date,entry] of Object.entries(x.bodyComp))incoming[date]=parseBodyEntry(entry,date);normalizeBodyCompStore();db.bodyComp={...db.bodyComp,...incoming}}if(x.sleepRecords&&typeof x.sleepRecords==='object'&&!Array.isArray(x.sleepRecords))db.sleepRecords={...(db.sleepRecords||{}),...x.sleepRecords};if(Array.isArray(x.supplements))db.supplements=x.supplements;if(x.supplementLogs&&typeof x.supplementLogs==='object'&&!Array.isArray(x.supplementLogs))db.supplementLogs={...(db.supplementLogs||{}),...x.supplementLogs};db.version=7;if(!db.meta||typeof db.meta!=='object')db.meta={};save();renderAll();report();checkBackup();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
 function summary(){const s=session();let lines=[`FIT5 | ${s.date} | ${routines[s.plan]?.name||s.plan}`,`시작: ${s.time||'미기록'}`];s.exercises.forEach(x=>{let sets=x.sets.filter(t=>t.done);if(sets.length)lines.push(`${x.name}: ${sets.map(t=>`${t.kg?`${t.kg}kg×`:''}${t.reps}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ')}`)});lines.push(`RPE: ${s.rpe??'미기록'}/10 | 컨디션: ${s.condition??'미기록'}/5 | 통증: ${s.pain==='yes'?'있음':s.pain==='none'?'없음':'미기록'}`);if(s.memo)lines.push('메모: '+s.memo);return lines.join('\n')}
 $('copySummary').onclick=async()=>{let t=summary();try{await navigator.clipboard.writeText(t);toast('기록 복사 완료')}catch(e){window.prompt('아래 기록을 복사하세요',t)}};$('memo').oninput=e=>{session().memo=e.target.value;commit()};$('sleepHours').onchange=e=>{session().sleepHours=e.target.value?Number(e.target.value):null;commit()};
 (async()=>{
- load();await openInternalStore();state.date=localDate();state.reportDate=state.date;state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();checkBackup();
+ load();await openInternalStore();ensureWellness(true);state.date=localDate();state.reportDate=state.date;state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();checkBackup();renderSleep();renderSupplements();startSupplementReminders();
  if(!persistOK)toast('백업 기능을 사용하세요');
  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
   navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('오프라인 서비스 등록 실패',err));
