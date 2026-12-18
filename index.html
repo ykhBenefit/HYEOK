@@ -942,6 +942,79 @@ $('import').onchange=async e=>{
  finally{e.target.value=''}
 };
 
+
+// Improve rest-time recovery when the web page is backgrounded. A web app still cannot
+// guarantee a notification after Android suspends or closes the browsing process.
+const FIT_REST_KEY='fit5_rest_due_v16',FIT_WAKE_KEY='fit5_screen_awake_v16';
+let fitWakeSentinel=null;
+const fitRestBox=document.createElement('div');fitRestBox.className='rest-alert-options';
+fitRestBox.innerHTML='<label class="toggle"><input type="checkbox" id="fitKeepScreen"> 운동 중 화면 켜두기 (선택)</label><p class="hint" id="fitWakeStatus">화면이 켜져 있을 때 휴식 타이머와 종료 알림을 더 안정적으로 사용할 수 있습니다. 배터리 사용량은 늘어날 수 있습니다.</p>';
+$('enableRestAlerts').closest('.rest-alert-options').insertAdjacentElement('afterend',fitRestBox);
+const fitKeep=$('fitKeepScreen');
+try{fitKeep.checked=localStorage.getItem(FIT_WAKE_KEY)==='yes'}catch(e){}
+async function fitAcquireWake(){
+ if(!fitKeep.checked||!rest.running||document.hidden)return;
+ if(!('wakeLock' in navigator)){ $('fitWakeStatus').textContent='이 브라우저에서는 화면 켜두기를 지원하지 않습니다.';return}
+ try{
+  if(!fitWakeSentinel||fitWakeSentinel.released)fitWakeSentinel=await navigator.wakeLock.request('screen');
+  $('fitWakeStatus').textContent='휴식 중 화면 켜짐 유지 요청이 적용됐습니다. 시스템 상태에 따라 해제될 수 있습니다.';
+ }catch(err){$('fitWakeStatus').textContent='절전 설정 등으로 화면 켜두기를 사용할 수 없습니다.'}
+}
+function fitReleaseWake(){if(fitWakeSentinel){fitWakeSentinel.release().catch(()=>{});fitWakeSentinel=null}}
+fitKeep.onchange=()=>{try{localStorage.setItem(FIT_WAKE_KEY,fitKeep.checked?'yes':'no')}catch(e){}
+ if(fitKeep.checked)fitAcquireWake();else{fitReleaseWake();$('fitWakeStatus').textContent='화면 켜두기가 꺼졌습니다.'}};
+const fitOldStart=startRest,fitOldStop=stopRest;
+startRest=function(){fitOldStart();if(rest.running){try{localStorage.setItem(FIT_REST_KEY,JSON.stringify({end:rest.end,base:rest.base}))}catch(e){}fitAcquireWake()}};
+stopRest=function(){fitOldStop();fitReleaseWake();try{localStorage.removeItem(FIT_REST_KEY)}catch(e){}};
+function fitRestoreRest(){
+ if(rest.running)return;
+ let saved;try{saved=JSON.parse(localStorage.getItem(FIT_REST_KEY)||'null')}catch(e){return}
+ if(!saved||!Number.isFinite(saved.end)||!Number.isFinite(saved.base))return;
+ const delta=saved.end-Date.now();
+ if(delta<-15*60000||delta>30*60000){try{localStorage.removeItem(FIT_REST_KEY)}catch(e){}return}
+ rest.base=saved.base;rest.end=saved.end;rest.remaining=Math.max(0,Math.ceil(delta/1000));rest.running=true;
+ if(delta<=0){finishRest();$('fitWakeStatus').textContent='앱이 중단된 사이 휴식시간이 끝났습니다. 종료 알림이 지연되었을 수 있습니다.'}
+ else{rest.interval=setInterval(tick,250);tick();fitAcquireWake()}
+}
+function fitCheckRestOnResume(){
+ if(!rest.running)return;
+ if(Date.now()>=rest.end)finishRest();else{rest.remaining=Math.max(0,Math.ceil((rest.end-Date.now())/1000));renderRest();fitAcquireWake()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)fitReleaseWake();else fitCheckRestOnResume()});
+window.addEventListener('focus',fitCheckRestOnResume);
+setTimeout(fitRestoreRest,1000);
+// Export an opt-in calendar reminder file as a no-API alternative for supplement schedules.
+// Calendar apps control whether reminders ring after import; this does not schedule a FIT5 push.
+const fitCalendarArea=document.createElement('div');fitCalendarArea.className='rest-alert-options';
+fitCalendarArea.innerHTML='<button class="btn" type="button" id="fitCalendarExport" style="width:100%">📅 영양제 일정 캘린더 알림 파일 만들기</button><p class="hint">휴대폰 잠금 중 알림이 꼭 필요하다면 캘린더 파일을 내보내 캘린더 앱으로 가져오세요. 가져온 일정은 FIT5 시간표 변경과 자동 연동되지 않으며, 중복 가져오기를 피하세요.</p>';
+$('suppTestNotify').insertAdjacentElement('afterend',fitCalendarArea);
+function fitIcsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function fitCalendarFile(){
+ ensureWellness();const days=['SU','MO','TU','WE','TH','FR','SA'],events=[],now=new Date();
+ for(const item of db.supplements||[]){
+  if(!item.enabled||!Array.isArray(item.days)||!item.days.length)continue;
+  const time=String(item.time||''),minutes=toMinute(time);if(minutes===null)continue;
+  const hour=Math.floor(minutes/60),minute=minutes%60;let start=null;
+  for(let i=0;i<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,hour,minute,0);
+   if(item.days.includes(d.getDay())&&d.getTime()>Date.now()){start=d;break}}
+  if(!start)continue;
+  const pad=n=>String(n).padStart(2,'0');const stamp=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+  const end=new Date(start.getTime()+15*60000),valid=item.days.map(x=>days[x]).filter(Boolean).join(',');
+  const uid='fit5-supp-'+String(item.id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,55)+'@ykhbenefit.github.io';
+  events.push(['BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),
+   'DTSTART;TZID=Asia/Seoul:'+stamp(start),'DTEND;TZID=Asia/Seoul:'+stamp(end),'RRULE:FREQ=WEEKLY;BYDAY='+valid,
+   'SUMMARY:'+fitIcsEscape('FIT5 영양제: '+item.name),'DESCRIPTION:'+fitIcsEscape('복용 여부는 FIT5에서 체크하세요. FIT5를 변경해도 캘린더는 자동 업데이트되지 않습니다.'),
+   'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+fitIcsEscape('영양제 '+item.name+' 복용 시간'),'END:VALARM','END:VEVENT'].join('\r\n'));
+ }
+ if(!events.length){toast('캘린더에 내보낼 영양제 일정이 없습니다.');return}
+ const tz=['BEGIN:VTIMEZONE','TZID:Asia/Seoul','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0900','TZOFFSETTO:+0900','TZNAME:KST','END:STANDARD','END:VTIMEZONE'].join('\r\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FIT5//Supplement reminders//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH',tz,...events,'END:VCALENDAR'].join('\r\n')+'\r\n';
+ const uri=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),link=document.createElement('a');
+ link.href=uri;link.download='FIT5_supplement_calendar_'+localDate()+'.ics';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(uri),30000);
+ toast('캘린더 파일 다운로드 · 캘린더 앱에서 가져오기 필요');
+}
+$('fitCalendarExport').onclick=()=>{if(confirm('영양제 반복 일정을 캘린더 파일로 내보낼까요?\n캘린더로 가져온 이후 FIT5 시간표와 자동 동기화되지 않으며, 알림 동작은 캘린더 앱 설정에 따릅니다.'))fitCalendarFile()};
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
 $('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
