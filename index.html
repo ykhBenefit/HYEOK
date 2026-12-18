@@ -863,6 +863,85 @@ renderInsights=function(){
  const dest=$('muscleSets');if(dest)dest.innerHTML=keys.map(k=>'<div class="bar-row"><div class="bar-name">'+escape(k)+'</div><div class="bar-track"><div class="bar-fill" style="width:'+(bucket[k]/max*100)+'%"></div></div><div class="bar-count">'+bucket[k]+'본세트</div></div>').join('')+(legacy?'<p class="hint">기존 미분류 '+legacy+'세트는 본세트 집계에서 제외했습니다.</p>':'')+(!keys.length?'<p class="hint">이 기간에 구분된 본세트 기록이 없습니다.</p>':'');
 };
 
+
+// Validate files before touching the local database. Never trust an imported JSON object.
+function fitInspectBackup(x){
+ const plain=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+ if(!plain(x))throw Error('JSON은 최상위 객체여야 합니다.');
+ const oldFormat=!x.sessions&&plain(x.records);
+ if(!plain(x.sessions)&&!oldFormat)throw Error('FIT5 기록 항목(sessions 또는 records)이 없습니다.');
+ const sessions=oldFormat?x.records:x.sessions,entries=Object.entries(sessions);
+ if(entries.length>15000)throw Error('기록 개수가 비정상적으로 많습니다.');
+ let sets=0,duplicates=0;
+ for(const [k,s] of entries){
+  if(k==='__proto__'||k==='constructor'||k==='prototype')throw Error('사용할 수 없는 기록 키가 있습니다.');
+  if(!plain(s)||!Array.isArray(s.exercises)||s.exercises.length>120)throw Error('운동 기록 구조가 올바르지 않습니다: '+k.slice(0,30));
+  const date=s.date||k.slice(0,10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('잘못된 운동 기록 날짜: '+date);
+  if(!oldFormat&&Object.prototype.hasOwnProperty.call(db.sessions,k))duplicates++;
+  for(const ex of s.exercises){
+   if(!plain(ex)||!Array.isArray(ex.sets)||ex.sets.length>80)throw Error('운동 세트 형식이 올바르지 않습니다.');
+   sets+=ex.sets.length;if(sets>200000)throw Error('세트가 비정상적으로 많습니다.');
+   for(const z of ex.sets){
+    if(!plain(z))throw Error('세트 내용이 잘못됐습니다.');
+    for(const n of ['kg','reps'])if(z[n]!==''&&z[n]!==null&&z[n]!==undefined&&(!Number.isFinite(Number(z[n]))||Number(z[n])<0||Number(z[n])>100000))throw Error('잘못된 중량·횟수 값이 있습니다.');
+   }
+  }
+ }
+ for(const field of ['bodyComp','sleepRecords','supplementLogs','templates','meta'])if(x[field]!==undefined&&!plain(x[field]))throw Error(field+' 필드 형식이 잘못됐습니다.');
+ if(x.supplements!==undefined&&(!Array.isArray(x.supplements)||x.supplements.length>100))throw Error('영양제 목록 형식이 잘못됐습니다.');
+ return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,bytes:JSON.stringify(x).length};
+}
+function fitBackupSummary(r){
+ return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
+}
+function fitLegacySessions(records){
+ const mapped={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'},out={};
+ for(const r of Object.values(records)){
+  const plan=mapped[r.day];if(!r.date||!plan||!Array.isArray(r.exercises))continue;
+  if(!r.exercises.some(e=>e.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;
+  const y=newSession(r.date,plan);y.time=r.time||'';
+  y.exercises=r.exercises.map(e=>({id:e.id||e.name,name:e.name,goal:e.range||'',rest:e.rest||0,n:e.goalSets||e.sets.length,kind:e.kind||'weight',sets:e.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));
+  y.rpe=r.rpe??null;y.condition=r.condition??null;y.pain=r.pain??null;y.memo=r.memo||'';out[r.date+'|'+plan]=y;
+ }
+ return out;
+}
+function fitSafeMerge(x,r){
+ const source=r.oldFormat?fitLegacySessions(x.records):x.sessions;
+ const next=JSON.parse(JSON.stringify(db));
+ for(const [k,v] of Object.entries(source))if(!['__proto__','constructor','prototype'].includes(k))next.sessions[k]=v;
+ if(x.templates)for(const [k,v] of Object.entries(x.templates))if(!['__proto__','constructor','prototype'].includes(k)&&Array.isArray(v))next.templates[k]=v;
+ if(x.bodyComp){if(!next.bodyComp)next.bodyComp={};for(const [d,v] of Object.entries(x.bodyComp)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))throw Error('인바디 날짜가 잘못됐습니다.');next.bodyComp[d]=parseBodyEntry(v,d)}}
+ if(x.sleepRecords){if(!next.sleepRecords)next.sleepRecords={};for(const [d,v] of Object.entries(x.sleepRecords)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!v||typeof v!=='object'||Array.isArray(v))throw Error('수면 기록 구조가 잘못됐습니다.');next.sleepRecords[d]=v}}
+ if(x.supplements){next.supplements=x.supplements.filter(z=>z&&typeof z.id==='string'&&typeof z.name==='string'&&typeof z.time==='string'&&Array.isArray(z.days))}
+ if(x.supplementLogs){if(!next.supplementLogs)next.supplementLogs={};for(const [k,v] of Object.entries(x.supplementLogs))if(!['__proto__','constructor','prototype'].includes(k))next.supplementLogs[k]=v}
+ return next;
+}
+async function fitReadBackup(file){
+ if(file.size>12*1024*1024)throw Error('백업 파일이 12MB를 초과합니다.');
+ const x=JSON.parse(await file.text());return {x,result:fitInspectBackup(x)};
+}
+const fitBackupPanel=document.createElement('div');
+fitBackupPanel.className='fit-backupcheck';
+fitBackupPanel.innerHTML='<strong>🔍 안전한 백업 검사</strong><p>복원 전에 파일의 기록 개수·중복 여부를 확인할 수 있습니다. 검사는 기존 데이터를 변경하지 않습니다.</p><label class="btn" style="display:block;text-align:center">백업 파일 검사하기<input type="file" id="fitBackupInspect" class="sr-only" accept=".json,application/json"></label><p id="fitBackupInspectResult" role="status"></p>';
+$('import').closest('.panel').appendChild(fitBackupPanel);
+$('fitBackupInspect').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{const v=await fitReadBackup(file);$('fitBackupInspectResult').textContent='검사 통과 · '+fitBackupSummary(v.result).replace(/\n/g,' / ')}
+ catch(err){$('fitBackupInspectResult').textContent='검사 실패 · '+err.message}
+ finally{e.target.value=''}
+};
+$('import').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const {x,result}=await fitReadBackup(file);
+  if(!confirm('백업 검사 결과\n\n'+fitBackupSummary(result)+'\n\n검증된 기록만 현재 앱에 합칠까요?'))return;
+  const next=fitSafeMerge(x,result);db=next;ensureWellness();normalizeBodyCompStore();db.version=8;save();
+  renderAll();report();renderSleep();renderSupplements();renderBody();checkBackup();toast('검사 후 백업 복원 완료');
+ }catch(err){toast('백업 복원 실패 · 원본 유지');alert('백업을 복원할 수 없습니다.\n'+err.message)}
+ finally{e.target.value=''}
+};
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
 $('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
