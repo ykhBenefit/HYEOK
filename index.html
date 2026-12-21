@@ -295,21 +295,6 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
  <div class="row"><input type="number" id="proteinGoalInput" class="field" min="1" max="300" step="1" inputmode="numeric" aria-label="하루 단백질 목표량(g)"><button id="proteinGoalSave" class="btn primary" type="button">목표 저장</button></div>
  </details>
 </section>
-<section class="panel">
- <h2 class="title">자주 먹는 음식 · 빠른 기록</h2>
- <div id="proteinPresets" class="protein-presets"></div>
- <p class="hint">버튼을 누르면 한 번 먹은 양으로 기록됩니다. 표시된 단백질 함량은 예시이며 직접 수정할 수 있습니다.</p>
- <details id="proteinCustomDetails" class="extra-tools"><summary>＋ 음식 직접 입력 / 기록 수정</summary>
- <label class="label" for="proteinName">음식 이름</label><input id="proteinName" type="text" maxlength="65" class="field" placeholder="예: 저녁 식사">
- <div class="wellness-grid" style="margin-top:9px">
- <label>단백질(g)<input type="number" id="proteinGrams" class="field" inputmode="decimal" min="0.1" max="300" step="0.1" placeholder="예: 25"></label>
- <label>섭취 시각<input type="time" id="proteinTime" class="field"></label>
- </div>
- <div class="twobtn"><button id="proteinSave" type="button" class="btn primary">기록 추가</button><button id="proteinCancel" type="button" class="btn">취소</button></div>
- <p class="hint">음식·제품의 실제 단백질 함량을 기준으로 입력해 주세요. 단백질 양만 집계하며 총 열량은 계산하지 않습니다.</p>
- </details>
-</section>
-
 <section class="panel" id="fit18FavoriteSection">
  <div class="row between"><h2 class="title" style="margin:0">⭐ 나만의 음식 즐겨찾기</h2><span class="mini">원터치 기록</span></div>
  <p class="hint">실제 제품의 단백질 함량으로 수정해 사용하세요. 많이 입력한 음식이 앞에 나타납니다.</p>
@@ -327,6 +312,21 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
  <div class="tool-title" style="margin-top:13px">최근 먹은 음식 다시 기록</div>
  <div id="fit18RepeatMeals" class="fit18-recent"></div>
 </section>
+<section class="panel">
+ <h2 class="title">기본 음식 · 빠른 기록</h2>
+ <div id="proteinPresets" class="protein-presets"></div>
+ <p class="hint">버튼을 누르면 한 번 먹은 양으로 기록됩니다. 표시된 단백질 함량은 예시이며 직접 수정할 수 있습니다.</p>
+ <details id="proteinCustomDetails" class="extra-tools"><summary>＋ 음식 직접 입력 / 기록 수정</summary>
+ <label class="label" for="proteinName">음식 이름</label><input id="proteinName" type="text" maxlength="65" class="field" placeholder="예: 저녁 식사">
+ <div class="wellness-grid" style="margin-top:9px">
+ <label>단백질(g)<input type="number" id="proteinGrams" class="field" inputmode="decimal" min="0.1" max="300" step="0.1" placeholder="예: 25"></label>
+ <label>섭취 시각<input type="time" id="proteinTime" class="field"></label>
+ </div>
+ <div class="twobtn"><button id="proteinSave" type="button" class="btn primary">기록 추가</button><button id="proteinCancel" type="button" class="btn">취소</button></div>
+ <p class="hint">음식·제품의 실제 단백질 함량을 기준으로 입력해 주세요. 단백질 양만 집계하며 총 열량은 계산하지 않습니다.</p>
+ </details>
+</section>
+
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">섭취 내역</h2><span id="proteinEntryCount" class="mini"></span></div><div id="proteinEntries"></div></section>
 <section class="panel"><h2 class="title">최근 7일 기록</h2><div id="proteinWeekStats" class="wellness-summary"></div><div id="proteinWeekBars" class="protein-week"></div>
 <p class="hint">기록하지 않은 날은 0g을 섭취했다고 가정하지 않습니다. 평균은 기록이 있는 날만 계산합니다.</p></section>
@@ -910,7 +910,7 @@ $('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;tr
 function summary(){const s=session();let lines=[`FIT5 | ${s.date} | ${routines[s.plan]?.name||s.plan}`,`시작: ${s.time||'미기록'}`];s.exercises.forEach(x=>{let sets=x.sets.filter(t=>t.done);if(sets.length)lines.push(`${x.name}: ${sets.map(t=>`${t.kg?`${t.kg}kg×`:''}${t.reps}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ')}`)});lines.push(`RPE: ${s.rpe??'미기록'}/10 | 컨디션: ${s.condition??'미기록'}/5 | 통증: ${s.pain==='yes'?'있음':s.pain==='none'?'없음':'미기록'}`);if(s.memo)lines.push('메모: '+s.memo);return lines.join('\n')}
 $('copySummary').onclick=async()=>{let t=summary();try{await navigator.clipboard.writeText(t);toast('기록 복사 완료')}catch(e){window.prompt('아래 기록을 복사하세요',t)}};$('memo').oninput=e=>{session().memo=e.target.value;commit()};$('sleepHours').onchange=e=>{session().sleepHours=e.target.value?Number(e.target.value):null;commit()};
 (async()=>{
- load();await openInternalStore();ensureWellness(true);ensureProteinStore(true);state.date=localDate();state.reportDate=state.date;state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();checkBackup();renderSleep();renderSupplements();startSupplementReminders();
+ load();await openInternalStore();ensureWellness(true);ensureProteinStore(true);fit18EnsureData(true);fit18ApplyTheme();state.date=localDate();state.reportDate=state.date;state.plan=suggested(state.date);$('date').value=state.date;$('time').value=localTime();renderAll();renderMachines();renderRest();bodyFormSet();renderBody();checkBackup();renderSleep();renderSupplements();startSupplementReminders();switchView('home');
  if(!persistOK)toast('백업 기능을 사용하세요');
  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
   navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('오프라인 서비스 등록 실패',err));
@@ -1352,6 +1352,217 @@ function proteinReportBlock(){
 }
 const proteinPriorReport=report;
 report=function(){proteinPriorReport();proteinReportBlock()};
+
+
+// FIT5 V1.8: offline-first personalized dashboard, food favorites and functional colors.
+const FIT18_THEMES={
+ mint:{name:'민트',accent:'#75ebc7'},
+ blue:{name:'블루',accent:'#85b9ff'},
+ coral:{name:'코랄',accent:'#ff9f91'},
+ violet:{name:'바이올렛',accent:'#c4a3ff'},
+ amber:{name:'앰버',accent:'#ffd08a'}
+};
+const FIT18_MUSCLE_COLORS={
+ '가슴':'#ff9f91','등':'#85b9ff','하체':'#ffd08a','어깨':'#c4a3ff',
+ '이두':'#86e5b7','삼두':'#86e5b7','복근':'#70dacc','유산소':'#bde76c','기타':'#b7c9db'
+};
+let fit18EditingFavoriteId=null;
+function fit18EnsureData(write=false){
+ let changed=false;
+ if(!Array.isArray(db.proteinFavorites)){
+  db.proteinFavorites=PROTEIN_PRESETS.map((item,i)=>({
+   id:'fit18-default-'+i,name:item.name,grams:item.grams,note:'기본 예시 · 제품별 영양정보 확인',useCount:0
+  }));changed=true;
+ }
+ if(!Object.prototype.hasOwnProperty.call(FIT18_THEMES,db.uiTheme)){
+  db.uiTheme='mint';changed=true;
+ }
+ if(write&&changed)save();
+}
+function fit18MuscleColor(name){
+ return FIT18_MUSCLE_COLORS[name]||FIT18_MUSCLE_COLORS['기타'];
+}
+function fit18ApplyTheme(){
+ fit18EnsureData();
+ const theme=FIT18_THEMES[db.uiTheme]||FIT18_THEMES.mint;
+ document.documentElement.style.setProperty('--mint',theme.accent);
+ document.documentElement.style.setProperty('--fit18-accent',theme.accent);
+ const label=$('fit18ThemeName');if(label)label.textContent=theme.name;
+ const area=$('fit18HomeThemes');if(!area)return;
+ area.innerHTML=Object.entries(FIT18_THEMES).map(([key,c])=>
+  '<button type="button" style="--swatch:'+c.accent+'" data-fit18-theme="'+key+'" aria-label="'+c.name+' 색상 선택" aria-pressed="'+(db.uiTheme===key)+'" class="'+(db.uiTheme===key?'selected':'')+'"><span aria-hidden="true"></span></button>'
+ ).join('');
+}
+$('fit18HomeThemes').onclick=e=>{
+ const b=e.target.closest('[data-fit18-theme]');if(!b)return;
+ const key=b.dataset.fit18Theme;if(!Object.prototype.hasOwnProperty.call(FIT18_THEMES,key))return;
+ db.uiTheme=key;save();fit18ApplyTheme();toast('포인트 컬러 · '+FIT18_THEMES[key].name);
+};
+function fit18DailyWorkout(date){
+ const records=Object.values(db.sessions||{}).filter(x=>x&&x.date===date&&Array.isArray(x.exercises));
+ const total=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(e.sets||[]).length,0),0);
+ const done=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(e.sets||[]).filter(z=>z.done).length,0),0);
+ return {total,done};
+}
+function fit18RenderHome(){
+ fit18EnsureData();fit18ApplyTheme();
+ const today=localDate(),date=new Date(today+'T12:00:00');
+ $('fit18TodayDate').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(date)+' · 기기에 저장된 기록';
+ const workout=fit18DailyWorkout(today),restDay=date.getDay()===1;
+ $('fit18HomeWorkout').textContent=workout.done>0?(workout.total>0&&workout.done>=workout.total?'완료':workout.done+'세트'):(restDay?'회복일':'미시작');
+ $('fit18HomeWorkoutDetail').textContent=workout.total>0?workout.done+' / '+workout.total+'세트 완료':(restDay?'월요일 휴식 · 가벼운 회복 가능':routines[suggested(today)]?.name||'오늘 루틴 보기');
+ const protein=Array.isArray(db.proteinLogs?.[today])?db.proteinLogs[today]:[];
+ const grams=protein.reduce((v,x)=>v+(Number(x.grams)||0),0),goal=Number(db.proteinGoal)||125;
+ $('fit18HomeProtein').textContent=protein.length?proteinFormat(grams):'미기록';
+ $('fit18HomeProteinDetail').textContent=protein.length?'목표 '+proteinFormat(goal)+' · '+Math.round(grams/goal*100)+'% 달성':'목표 '+proteinFormat(goal)+' · 입력 시작';
+ const sleep=db.sleepRecords?.[today],sleepMinutes=sleep?wellnessDuration(sleep):null;
+ $('fit18HomeSleep').textContent=sleepMinutes!=null?Math.floor(sleepMinutes/60)+'시간 '+String(sleepMinutes%60).padStart(2,'0')+'분':'미기록';
+ $('fit18HomeSleepDetail').textContent=sleepMinutes!=null?'만족도 '+(sleep.quality||'—')+'/5 · 기상일 기준':'지난밤 수면시간 기록';
+ const due=(db.supplements||[]).filter(x=>supplementAllowed(x,today));
+ const taken=due.filter(x=>supplementTaken(x,today)).length;
+ $('fit18HomeSupplements').textContent=due.length?taken+' / '+due.length:'예정 없음';
+ $('fit18HomeSupplementsDetail').textContent=due.length?('복용 체크 '+taken+'건 · 미체크 '+(due.length-taken)+'건'):'오늘 활성화된 시간표 없음';
+ const notes=[];
+ if(workout.done>0)notes.push('🏋️ 운동 완료 '+workout.done+'세트를 기록했습니다.');
+ else if(restDay)notes.push('🏋️ 월요일은 계획상 회복일입니다. 쉬는 날도 정상적인 일정입니다.');
+ else notes.push('🏋️ 오늘 운동 기록은 아직 시작되지 않았습니다.');
+ notes.push(protein.length?'🥚 단백질 '+proteinFormat(grams)+' 기록 · 목표 '+proteinFormat(goal):'🥚 먹은 단백질은 기록하지 않으면 알 수 없습니다.');
+ notes.push(sleepMinutes!=null?('🌙 수면 '+shortDuration(sleepMinutes)+' 기록'):'🌙 오늘 수면 기록 없음');
+ if(due.length)notes.push('💊 영양제 복용 체크 '+taken+' / '+due.length+' · 미체크는 미복용 확정이 아닙니다.');
+ $('fit18HomeNotes').innerHTML=notes.map(x=>'<div style="padding:7px 0;border-bottom:1px solid #334560">'+escape(x)+'</div>').join('');
+ const days=[];for(let i=6;i>=0;i--){const d=new Date(date);d.setDate(d.getDate()-i);days.push(dateFmt(d))}
+ const workouts=days.filter(x=>fit18DailyWorkout(x).done>0).length;
+ const proteinDays=days.filter(x=>db.proteinLogs?.[x]?.length>0);
+ const average=proteinDays.length?proteinFormat(proteinDays.reduce((a,d)=>a+(db.proteinLogs[d]||[]).reduce((v,e)=>v+Number(e.grams||0),0),0)/proteinDays.length):'미기록';
+ const sleepDays=days.map(d=>db.sleepRecords?.[d]).filter(Boolean).map(wellnessDuration).filter(x=>x!=null);
+ $('fit18HomeWeek').innerHTML='<div>운동 기록: <strong>'+workouts+'일</strong></div>'+
+  '<div>단백질: <strong>'+proteinDays.length+'일 기록 · 평균 '+average+'</strong></div>'+
+  '<div>수면: <strong>'+(sleepDays.length?shortDuration(Math.round(sleepDays.reduce((a,b)=>a+b,0)/sleepDays.length)):'미기록')+'</strong> (기록 '+sleepDays.length+'일)</div>'+
+  '<p class="hint">미기록일은 단백질 0g, 수면 0시간으로 계산하지 않습니다.</p>';
+}
+$('viewHome').onclick=e=>{
+ const b=e.target.closest('[data-fit18-go]');if(b)switchView(b.dataset.fit18Go);
+};
+$('fit18GoWorkout').onclick=()=>switchView('log');
+$('fit18GoProtein').onclick=()=>switchView('protein');
+function fit18FavoritesOrdered(){
+ fit18EnsureData();return db.proteinFavorites.slice().sort((a,b)=>(Number(b.useCount)||0)-(Number(a.useCount)||0));
+}
+function fit18ResetFavoriteForm(){
+ fit18EditingFavoriteId=null;$('fit18FavoriteName').value='';$('fit18FavoriteGrams').value='';
+ $('fit18FavoriteNote').value='';$('fit18FavoriteSave').textContent='즐겨찾기 추가';
+}
+function fit18GetRecent(){
+ const entries=Object.entries(db.proteinLogs||{}).flatMap(([date,items])=>
+  Array.isArray(items)?items.map(item=>({...item,date})):[]);
+ entries.sort((a,b)=>String(b.createdAt||b.date).localeCompare(String(a.createdAt||a.date)));
+ const seen=new Set(),out=[];
+ for(const item of entries){
+  if(!item.name||!Number(item.grams))continue;
+  const key=item.name.trim().toLowerCase()+'|'+item.grams;if(seen.has(key))continue;
+  seen.add(key);out.push(item);if(out.length===4)break;
+ }
+ return out;
+}
+function fit18RenderFavorites(){
+ fit18EnsureData();const favs=fit18FavoritesOrdered();
+ $('fit18FavoriteQuick').innerHTML=favs.length?favs.map(f=>
+  '<button type="button" data-fit18-favorite="'+escape(f.id)+'">'+escape(f.name)+
+  '<small>＋ '+proteinFormat(f.grams)+'</small></button>').join(''):'<p class="hint">즐겨찾기가 없습니다. 직접 등록해 보세요.</p>';
+ $('fit18FavoriteList').innerHTML=favs.length?favs.map(f=>
+  '<div class="fit18-fav-row"><div><strong>'+escape(f.name)+' · '+proteinFormat(f.grams)+'</strong>'+
+  '<small>'+escape(f.note||'메모 없음')+' · 기록 '+Math.max(0,Math.floor(Number(f.useCount)||0))+'회</small></div>'+
+  '<button type="button" class="btn small" data-fit18-favedit="'+escape(f.id)+'">수정</button>'+
+  '<button type="button" class="btn small" data-fit18-favdelete="'+escape(f.id)+'">삭제</button></div>'
+ ).join(''):'<p class="hint">등록된 즐겨찾기가 없습니다.</p>';
+ const recent=fit18GetRecent();
+ $('fit18RepeatMeals').innerHTML=recent.length?recent.map(e=>
+  '<button type="button" data-fit18-repeat="'+escape(e.id)+'" data-fit18-repeatdate="'+escape(e.date)+'">'+
+  escape(e.name)+' · ＋'+proteinFormat(e.grams)+'</button>').join(''):'<span class="hint">최근 섭취 기록이 쌓이면 표시됩니다.</span>';
+}
+const fit18PreviousProteinRender=renderProtein;
+renderProtein=function(){fit18PreviousProteinRender();fit18RenderFavorites()};
+$('fit18FavoriteQuick').onclick=e=>{
+ const b=e.target.closest('[data-fit18-favorite]');if(!b)return;
+ const fav=db.proteinFavorites.find(x=>x.id===b.dataset.fit18Favorite);if(!fav)return;
+ if(proteinAdd(fav.name,fav.grams,localTime())){
+  fav.useCount=Math.min(100000000,(Number(fav.useCount)||0)+1);
+  save();fit18RenderFavorites();
+ }
+};
+$('fit18FavoriteList').onclick=e=>{
+ const b=e.target.closest('[data-fit18-favedit],[data-fit18-favdelete]');if(!b)return;
+ const id=b.dataset.fit18Favedit||b.dataset.fit18Favdelete;
+ const fav=db.proteinFavorites.find(x=>x.id===id);if(!fav)return;
+ if(b.hasAttribute('data-fit18-favdelete')){
+  if(!confirm("'"+fav.name+"' 즐겨찾기를 삭제할까요? 기존 섭취 기록은 유지됩니다."))return;
+  db.proteinFavorites=db.proteinFavorites.filter(x=>x.id!==id);
+  if(fit18EditingFavoriteId===id)fit18ResetFavoriteForm();
+  save();fit18RenderFavorites();toast('즐겨찾기를 삭제했습니다');return;
+ }
+ fit18EditingFavoriteId=id;
+ $('fit18FavoriteName').value=fav.name;$('fit18FavoriteGrams').value=fav.grams;
+ $('fit18FavoriteNote').value=fav.note||'';$('fit18FavoriteSave').textContent='변경 저장';
+ $('fit18FavoriteManager').open=true;
+ $('fit18FavoriteName').focus();
+};
+$('fit18FavoriteSave').onclick=()=>{
+ const name=$('fit18FavoriteName').value.trim(),value=Number($('fit18FavoriteGrams').value),note=$('fit18FavoriteNote').value.trim();
+ if(!name||name.length>65||!Number.isFinite(value)||value<0.1||value>300||note.length>100){toast('이름과 단백질 양(0.1~300g)을 확인하세요');return}
+ const rounded=Math.round(value*10)/10;
+ if(fit18EditingFavoriteId){
+  const old=db.proteinFavorites.find(x=>x.id===fit18EditingFavoriteId);
+  if(!old){toast('수정할 음식을 찾을 수 없습니다');fit18ResetFavoriteForm();return}
+  old.name=name;old.grams=rounded;old.note=note;
+ }else{
+  if(db.proteinFavorites.length>=60){toast('즐겨찾기는 최대 60개까지 저장할 수 있습니다');return}
+  db.proteinFavorites.push({id:'fav-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),name,grams:rounded,note,useCount:0});
+ }
+ save();fit18ResetFavoriteForm();fit18RenderFavorites();toast('음식 즐겨찾기를 저장했습니다');
+};
+$('fit18FavoriteCancel').onclick=fit18ResetFavoriteForm;
+$('fit18RepeatMeals').onclick=e=>{
+ const b=e.target.closest('[data-fit18-repeat]');if(!b)return;
+ const day=b.dataset.fit18Repeatdate;
+ const item=(db.proteinLogs?.[day]||[]).find(x=>x.id===b.dataset.fit18Repeat);
+ if(item)proteinAdd(item.name,item.grams,localTime());
+};
+// Keep muscle-color accents separate from user-selectable theme accents.
+const fit18PrevPlans=renderPlans;
+renderPlans=function(){
+ fit18PrevPlans();
+ const planCat={chest:'가슴',legs:'하체',back:'등',arms:'어깨',abs:'복근',homeupper:'가슴',homelower:'하체',recover:'유산소'};
+ $('plans').querySelectorAll('[data-plan]').forEach(b=>{
+  const color=fit18MuscleColor(planCat[b.dataset.plan]);
+  b.style.borderLeft='4px solid '+color;
+ });
+};
+const fit18PrevTabs=renderTabs;
+renderTabs=function(){
+ fit18PrevTabs();const ex=session().exercises;
+ $('exTabs').querySelectorAll('[data-ex]').forEach(b=>{
+  const i=Number(b.dataset.ex),cat=primaryMuscle(ex[i]||{});
+  b.style.borderLeft='4px solid '+fit18MuscleColor(cat);
+ });
+};
+const fit18PrevEditor=renderEditor;
+renderEditor=function(){
+ fit18PrevEditor();const ex=session().exercises[state.idx];if(!ex)return;
+ const title=$('editor').querySelector('.exname');if(!title)return;
+ const cat=primaryMuscle(ex),color=fit18MuscleColor(cat);
+ title.classList.add('fit18-ex-name');title.style.setProperty('--fit18-muscle',color);
+ const tag=document.createElement('span');tag.className='fit18-muscletag';tag.style.setProperty('--fit18-muscle',color);
+ const dot=document.createElement('i');dot.className='fit18-muscle-dot';dot.style.backgroundColor=color;tag.appendChild(dot);
+ tag.appendChild(document.createTextNode(cat+' · 운동 부위'));title.insertAdjacentElement('afterend',tag);
+};
+const fit18PrevInsights=renderInsights;
+renderInsights=function(){
+ fit18PrevInsights();
+ $('muscleSets').querySelectorAll('.bar-row').forEach(row=>{
+  const cat=row.querySelector('.bar-name')?.textContent?.trim();
+  const bar=row.querySelector('.bar-fill');if(cat&&bar)bar.style.backgroundColor=fit18MuscleColor(cat);
+ });
+};
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
