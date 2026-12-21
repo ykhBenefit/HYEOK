@@ -1035,7 +1035,7 @@ function checkSupplementDue(){if(!supplementReminderOn()||!('Notification'in win
 }
 function startSupplementReminders(){if(suppInterval)clearInterval(suppInterval);suppInterval=setInterval(checkSupplementDue,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSupplementDue();if(state.view==='supplements')renderSupplements()}});checkSupplementDue()}
 
-function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle'){cycleUnlocked=false;$('cycleHistory').innerHTML='';$('cycleCalendar').innerHTML='';$('cycleMemo').value='';}if(v==='report'&&reportMode)state.report=reportMode;
+function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle'){cycleUnlocked=false;renderCycle();}if(v==='report'&&reportMode)state.report=reportMode;
  state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home','cycle'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
  const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취',cycle:'생리 캘린더'}[v];
@@ -2005,7 +2005,7 @@ function renderCycle(){
  gate.classList.toggle('hidden',c.enabled);
  shield.classList.toggle('hidden',!c.enabled||cycleUnlocked);
  content.classList.toggle('hidden',!c.enabled||!cycleUnlocked);
- if(!c.enabled||!cycleUnlocked){$('cycleHistory').innerHTML='';$('cycleCalendar').innerHTML='';$('cycleMemo').value='';cycleEditingId=null;return}
+ if(!c.enabled||!cycleUnlocked){$('cycleHistory').innerHTML='';$('cycleCalendar').innerHTML='';$('cycleMemo').value='';$('cycleStart').value='';$('cycleEnd').value='';$('cycleFlow').value='';$('cycleSymptoms').querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);cycleEditingId=null;return}
  $('cycleBaseLength').value=c.baseLength;
  $('cycleIncludeBackup').checked=!!c.includeInBackup;
  cycleStatsRender();cycleCalendarRender();cycleHistoryRender();
