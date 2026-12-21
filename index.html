@@ -686,7 +686,14 @@ function checkBackup(){const node=$('backupStatus');if(!node)return;const when=d
  node.textContent=completed<3?'아직 운동 기록이 적습니다. 여러 번 운동한 뒤 JSON 백업을 보관해 주세요.':days>14?'저장된 운동 기록이 있습니다. 데이터 유실에 대비해 JSON 백업 파일을 보관해 주세요.':`최근 백업 다운로드 요청: ${String(when).slice(0,10)} · 실제 파일 저장 여부는 기기에서 확인하세요.`;
 }
 function renderPlans(){$('plans').innerHTML=Object.entries(routines).map(([id,p])=>`<button class="chip ${state.plan===id?'selected':''}" data-plan="${id}">${escape(p.name)}</button>`).join('');$('planDesc').textContent=routines[state.plan].desc;progress()}
-function progress(){const ex=session().exercises;const all=ex.reduce((n,x)=>n+x.sets.length,0),done=ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);$('progressText').textContent=`${done}/${all}세트`;$('progressFill').style.width=all?`${done/all*100}%`:'0%'}
+function progress(){
+ const allExercises=session().exercises;
+ const ex=state.plan==='vitality'?allExercises.filter(x=>x.id!=='vitality-pelvic'):allExercises;
+ const all=ex.reduce((n,x)=>n+x.sets.length,0),done=ex.reduce((n,x)=>n+x.sets.filter(s=>s.done).length,0);
+ const optional=state.plan==='vitality'?allExercises.find(x=>x.id==='vitality-pelvic'):null;
+ $('progressText').textContent=`${done}/${all}세트`+(optional?' · 선택 '+optional.sets.filter(z=>z.done).length+'/'+optional.sets.length:'');
+ $('progressFill').style.width=all?`${done/all*100}%`:'0%';
+}
 function renderTabs(){let ex=session().exercises;if(state.idx>=ex.length)state.idx=Math.max(0,ex.length-1);$('exerciseCount').textContent=`${ex.length}종목`;$('exTabs').innerHTML=ex.map((x,i)=>`<button data-ex="${i}" class="exchip ${state.idx===i?'active':''}">${escape(x.name)} <span class="sub">${x.sets.filter(s=>s.done).length}/${x.sets.length}</span></button>`).join('')}
 function renderRoutineEditor(){
  const list=$('routineEditList'),s=session(),arr=s.exercises;
@@ -1644,8 +1651,8 @@ $('fit18HomeThemes').onclick=e=>{
 };
 function fit18DailyWorkout(date){
  const records=Object.values(db.sessions||{}).filter(x=>x&&x.date===date&&Array.isArray(x.exercises));
- const total=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(e.sets||[]).length,0),0);
- const done=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(e.sets||[]).filter(z=>z.done).length,0),0);
+ const total=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(s.plan==='vitality'&&e.id==='vitality-pelvic'?0:(e.sets||[]).length),0),0);
+ const done=records.reduce((v,s)=>v+s.exercises.reduce((n,e)=>n+(s.plan==='vitality'&&e.id==='vitality-pelvic'?0:(e.sets||[]).filter(z=>z.done).length),0),0);
  return {total,done};
 }
 function fit18RenderHome(){
