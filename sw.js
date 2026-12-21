@@ -1,5 +1,5 @@
 // FIT5 offline shell. No network data sync is performed.
-const CACHE='fit5-offline-v1.7';
+const CACHE='fit5-offline-v1.8';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(x=>x.startsWith('fit5-offline-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
