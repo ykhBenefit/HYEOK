@@ -240,11 +240,44 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 .cyc-checks input{width:17px;height:17px;accent-color:#edb0cc}
 .cyc-small-note{font-size:11px;color:#bfc3d2;line-height:1.55}
 @media(max-width:360px){.cyc-day{min-height:41px;font-size:12px}.cyc-calendar{gap:3px}.cyc-stat strong{font-size:17px}.cyc-checks{gap:5px}}
+
+/* FIT5 V2.0 vitality routine — teal accent and compact exercise instruction cards */
+.fit20-vitality-guide{margin-top:11px;background:linear-gradient(135deg,#1d3741,#233044);border:1px solid #397d91;border-radius:13px;padding:12px;color:#d7eef3}
+.fit20-vitality-guide .fit20-eyebrow{font-size:11px;font-weight:900;color:#7bdfda;letter-spacing:.055em}
+.fit20-vitality-guide strong{display:block;margin:6px 0;font-size:15px;color:#d9fafa}
+.fit20-vitality-guide p{font-size:12px;line-height:1.6;margin:6px 0;color:#d0e3e8}
+.fit20-vitality-guide details{margin-top:9px;border-top:1px solid #466677;padding-top:9px}
+.fit20-vitality-guide details summary{font-weight:800;font-size:12px;cursor:pointer}
+.fit20-vitality-guide ul{font-size:12px;line-height:1.75;padding-left:19px;margin:8px 0}
+.fit20-vitality-tip{border-left:3px solid #59d3c8;background:#1a3440;padding:10px 11px;border-radius:9px;margin:9px 0 3px}
+.fit20-vitality-tip strong{display:block;font-size:12px;color:#9ce9dc;margin-bottom:5px}
+.fit20-vitality-tip p{font-size:12px;color:#e0eff2;margin:0;line-height:1.6}
+.fit20-vitality-cta{width:100%;background:linear-gradient(100deg,#234c58,#264b4a);border:1px solid #4aaca3;color:#ddfffa;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:850}
+.fit20-vitality-cta:focus-visible{outline:2px solid #d3f9f1;outline-offset:2px}
+#plans [data-plan="vitality"]{border-color:#4aa99e;color:#bcf7ed}
+#plans [data-plan="vitality"].selected{background:#75ebc7;color:#102822;border-color:#75ebc7}
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.9</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V2.0</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
 <div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
 <div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
-<section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
+<section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div>
+ <div id="fit20VitalityGuide" class="fit20-vitality-guide hidden">
+  <span class="fit20-eyebrow">🌿 VITALITY · 선택형 루틴</span>
+  <strong>20~35분 · 숨은 차지만 대화 가능한 강도</strong>
+  <p>전반적인 지구력과 회복 습관을 위한 가벼운 루틴입니다. 기존 근력 운동을 대체해야 하는 것은 아닙니다. 피로한 날에는 걷기·호흡만 선택해도 됩니다.</p>
+  <details>
+   <summary>운동 방법 · 강도 · 주의사항 펼치기</summary>
+   <ul>
+    <li>빠르게 걷기: 15~20분, 대화가 가능한 정도로 시작하세요.</li>
+    <li>글루트 브리지·데드버그: 반동 없이 통증 없는 범위에서 천천히 수행하세요.</li>
+    <li>복식호흡: 어깨에 힘을 빼고 자연스럽게 숨을 들이쉬고 내쉽니다.</li>
+    <li>골반저근 수축·이완: 선택 항목입니다. 가볍게 수축한 뒤 충분히 풀며, 숨을 참지 않습니다. 통증·골반 부위 긴장감이 있다면 건너뛰세요.</li>
+    <li>처음에는 주 2~3회 중 여유 있는 날에 선택하세요. 하체 운동을 강하게 한 날에는 하체 보강을 생략할 수 있습니다.</li>
+   </ul>
+   <p>운동은 특정 성기능이나 호르몬 수치의 개선을 보장하지 않습니다. 어지럼·가슴 통증·심한 호흡곤란이 생기면 중단하고 진료를 받으세요. 소변줄기를 중간에 끊는 방식으로 골반저근 운동을 반복하지 마세요.</p>
+  </details>
+ </div>
+ </section>
 <div class="view-crumb" id="viewCrumb">운동 기록 <span>· 아래 메뉴에서 보고서 선택</span></div>
 
 <div id="viewHome" class="hidden">
@@ -262,6 +295,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
    <button type="button" id="fit18GoWorkout" class="btn primary">운동 기록 시작</button>
    <button type="button" id="fit18GoProtein" class="btn">단백질 기록</button>
   </div>
+  <button type="button" id="fit20GoVitality" class="btn fit20-vitality-cta" style="margin-top:10px">🌿 활력 개선 운동 바로 시작</button>
   <p class="fit18-home-hint">기록이 없는 항목은 '미기록'으로 표시합니다. 수면·영양 섭취 여부를 추측하지 않습니다.</p>
  </section>
  <section class="panel">
@@ -508,7 +542,14 @@ const routines={
  abs:{name:'복근',desc:'선택용 · 주 2~3회 가벼운 분할 권장',ex:[E('crunch','리버스 크런치',2,'10~15회',60,'body'),E('plank','플랭크',2,'30~45초',45,'seconds'),E('legraise','레그레이즈',2,'8~12회',60,'body'),E('sideplank','사이드 플랭크 (좌우 각)',2,'20~30초',45,'seconds')]},
  homeupper:{name:'홈트 상체',desc:'화요일 · 가슴·등 보강 + 어깨·복근',ex:[E('pushup','푸시업',3,'8~15회',90,'body'),E('bandrow','밴드 로우',3,'10~15회',90,'weight'),E('bandlat','밴드 레터럴 레이즈',2,'12~20회',60,'weight'),E('bandcurl','밴드 컬',2,'10~15회',60,'weight'),E('revcrunch','리버스 크런치',2,'12~15회',60,'body')]},
  homelower:{name:'홈트 코어',desc:'수요일 · 저피로 하체와 코어',ex:[E('squat','템포 스쿼트',2,'10~15회',90,'body'),E('bridge','글루트 브리지',2,'12~15회',75,'body'),E('calfb','카프 레이즈',2,'15~20회',60,'body'),E('deadbugh','데드버그 (좌우 각)',2,'10회',45,'body'),E('brisk','빠른 걷기',1,'15~20분',0,'cardio')]},
- recover:{name:'회복·유산소',desc:'월요일 휴식, 일요일 회복 우선',ex:[E('walkslow','걷기 (선택)',1,'20~30분',0,'cardio'),E('stretch','스트레칭 (선택)',1,'5~10분',0,'cardio')]}
+ recover:{name:'회복·유산소',desc:'월요일 휴식, 일요일 회복 우선',ex:[E('walkslow','걷기 (선택)',1,'20~30분',0,'cardio'),E('stretch','스트레칭 (선택)',1,'5~10분',0,'cardio')]},
+ vitality:{name:'활력 개선',desc:'선택형 · 약 20~35분 · 체력·순환·회복 중심 · 저~중강도',ex:[
+  E('vitality-cardio','빠르게 걷기 / 실내 자전거',1,'15~20분 · 대화 가능한 강도',0,'cardio'),
+  E('vitality-bridge','글루트 브리지',2,'10~12회 · 통증 없는 범위',60,'body'),
+  E('vitality-deadbug','데드버그 (좌우 각)',2,'8~10회 · 천천히',45,'body'),
+  E('vitality-breath','복식호흡과 전신 이완',1,'120초 · 힘 빼고 호흡',0,'seconds'),
+  E('vitality-pelvic','골반저근 수축·완전 이완 (선택)',1,'60초 · 호흡 유지 · 통증 시 중단',0,'seconds')
+ ]}
 };
 const machines=[['가슴','체스트 프레스'],['가슴','인클라인 체스트 프레스'],['가슴','펙덱 플라이'],['가슴','스미스 머신'],['가슴','인클라인 벤치 프레스'],['가슴','플레이트 로드 체스트 프레스'],['등','랫풀다운'],['등','프론트 랫풀다운'],['등','ISO 래터럴 로우'],['등','시티드 로우'],['등','로우 로우'],['등','하이 로우'],['등','체스트 서포티드 로우'],['등','풀오버'],['등','어시스트 친업'],['하체','레그프레스'],['하체','앵글 레그프레스'],['하체','레그 익스텐션'],['하체','시티드 레그 컬'],['하체','라잉 레그 컬'],['하체','핵 스쿼트'],['하체','V-스쿼트'],['하체','힙 어브덕션'],['하체','힙 어덕션'],['하체','힙 쓰러스트'],['하체','카프 레이즈'],['어깨','숄더 프레스'],['어깨','레터럴 레이즈'],['어깨','리버스 펙덱'],['팔','바이셉 컬 머신'],['팔','트라이셉스 익스텐션'],['팔','케이블 푸시다운'],['복근','앱 크런치 머신'],['복근','디클라인 복근 벤치'],['유산소','트레드밀'],['유산소','실내 자전거'],['유산소','스텝퍼'],['기타','케이블 머신']];
 const DBKEY='fit5_all_v3';let idb=null, idbSerial=Promise.resolve(), storeMode='pending', persistOK=true;let db={sessions:{},templates:{},bodyComp:{},meta:{},version:6};let state={date:'',plan:'chest',idx:0,view:'log',report:'week',reportDate:''};let rest={base:90,remaining:90,end:0,interval:null,running:false};const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1734,7 +1775,7 @@ $('fit18RepeatMeals').onclick=e=>{
 const fit18PrevPlans=renderPlans;
 renderPlans=function(){
  fit18PrevPlans();
- const planCat={chest:'가슴',legs:'하체',back:'등',arms:'어깨',abs:'복근',homeupper:'가슴',homelower:'하체',recover:'유산소'};
+ const planCat={chest:'가슴',legs:'하체',back:'등',arms:'어깨',abs:'복근',homeupper:'가슴',homelower:'하체',recover:'유산소',vitality:'유산소'};
  $('plans').querySelectorAll('[data-plan]').forEach(b=>{
   const color=fit18MuscleColor(planCat[b.dataset.plan]);
   b.style.borderLeft='4px solid '+color;
