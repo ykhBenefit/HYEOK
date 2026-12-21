@@ -2133,6 +2133,73 @@ $('cycleEraseAll').onclick=()=>{
  save();renderCycle();toast('기기 내 생리 기록과 설정 삭제 완료');
 };
 
+
+// FIT5 V2.0 — dedicated vitality routine guidance and quick start.
+// Separate plan key means existing workout days and their sets are never overwritten.
+const FIT20_VITALITY_TIPS={
+ 'vitality-cardio':{
+  label:'심폐 지구력 · 약 15~20분',
+  body:'걸으면서 짧은 대화가 가능한 강도로 시작하세요. 15분부터 기록해도 충분합니다. 피로한 날에는 시간을 줄이세요.'
+ },
+ 'vitality-bridge':{
+  label:'둔근·골반 주변 근육 · 2세트',
+  body:'발바닥을 바닥에 두고 엉덩이를 천천히 올렸다가 내립니다. 허리를 과하게 꺾거나 통증을 참고 버티지 마세요.'
+ },
+ 'vitality-deadbug':{
+  label:'코어 안정성 · 2세트',
+  body:'등을 바닥에 편안히 두고 반대쪽 팔과 다리를 천천히 움직입니다. 허리 불편함이 있으면 움직임 범위를 줄이세요.'
+ },
+ 'vitality-breath':{
+  label:'호흡·긴장 완화 · 120초',
+  body:'편하게 앉거나 누워서 숨을 참지 않고 들이쉬고 내쉽니다. 복부에 불필요한 힘을 주지 말고 2분 정도 천천히 이어가세요.'
+ },
+ 'vitality-pelvic':{
+  label:'선택: 골반저근 수축과 완전한 이완 · 약 60초',
+  body:'가볍게 2~3초 수축한 뒤 5~6초 충분히 이완하는 방식으로 반복할 수 있습니다. 복부·엉덩이에 힘을 과도하게 주거나 숨을 참지 마세요. 골반 통증·긴장감이 있다면 이 항목은 생략하고 전문가에게 상담하세요. 소변 줄기를 끊는 연습으로 대신하지 마세요.'
+ }
+};
+const fit20OldRenderPlans=renderPlans;
+renderPlans=function(){
+ fit20OldRenderPlans();
+ const guide=$('fit20VitalityGuide');
+ if(guide)guide.classList.toggle('hidden',state.plan!=='vitality');
+};
+const fit20OldRenderEditor=renderEditor;
+renderEditor=function(){
+ fit20OldRenderEditor();
+ const selected=session().exercises[state.idx];
+ if(!selected||state.plan!=='vitality')return;
+ const info=FIT20_VITALITY_TIPS[selected.id];
+ if(!info)return;
+ const tags=$('editor').querySelector('.tags');
+ if(!tags)return;
+ const note=document.createElement('div');
+ note.className='fit20-vitality-tip';
+ const heading=document.createElement('strong');
+ heading.textContent=info.label;
+ const paragraph=document.createElement('p');
+ paragraph.textContent=info.body;
+ note.appendChild(heading);note.appendChild(paragraph);
+ tags.insertAdjacentElement('afterend',note);
+ // The global recorder uses seconds for timed activities, so "weight" is irrelevant.
+ if(selected.kind==='seconds'){
+  $('setArea').querySelectorAll('[data-kg]').forEach(input=>{
+   const replacement=document.createElement('span');
+   replacement.className='mini';
+   replacement.style.textAlign='center';
+   replacement.textContent='시간 기록';
+   input.replaceWith(replacement);
+  });
+ }
+};
+$('fit20GoVitality').onclick=()=>{
+ state.plan='vitality';
+ state.idx=0;
+ switchView('log');
+ renderAll();
+ toast('활력 개선 루틴 선택 · 쉬운 강도로 시작하세요');
+};
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
 $('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
