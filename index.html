@@ -191,7 +191,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 
 /* FIT5 V1.8.1 — touch-friendly reorder handles, active drop placeholder, and floating drag preview */
 .routine-edit-item{grid-template-columns:43px minmax(0,1fr) 36px 36px 36px;position:relative;gap:4px}
-.routine-edit-item .fit19-handle{min-width:41px;min-height:47px;font-size:22px}
+.routine-edit-item .fit19-handle{min-width:41px;min-height:47px;font-size:22px;background:#2d405b;border-color:#6884a2;color:#e4f0ff}
 .supp-head .fit19-handle{min-width:38px;min-height:49px;flex:0 0 auto}
 .fit19-handle{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;border:1px solid #637f9e;border-radius:11px;background:linear-gradient(160deg,#2d405b,#233248);color:#e4f0ff;font-weight:900;line-height:1;padding:4px;display:inline-flex;align-items:center;justify-content:center}
 .fit19-handle:active{background:#405574}
@@ -1680,7 +1680,7 @@ function fit19ConnectDrag(root,rowSelector,handleType,onReorder){
   else root.appendChild(d.item);
  }
  function autoScroll(d){
-  if(!d.started)return;
+  if(!d.started||Math.abs(d.y-d.startY)<18)return;
   const height=window.innerHeight||document.documentElement.clientHeight||800;
   const speed=d.y<95?-14:d.y>height-108?14:0;
   if(speed){window.scrollBy(0,speed);adjustPlacement(d)}
