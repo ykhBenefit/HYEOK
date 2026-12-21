@@ -209,7 +209,7 @@
   <button class="btn small" id="proteinNext" type="button" aria-label="다음 날 보기">▶</button>
  </div>
  <div class="protein-stats" style="margin-top:12px">
-  <div class="protein-stat"><strong id="proteinTotal">0g</strong><span>오늘 기록</span></div>
+  <div class="protein-stat"><strong id="proteinTotal">0g</strong><span>선택일 섭취량</span></div>
   <div class="protein-stat"><strong id="proteinGoalDisplay">125g</strong><span>하루 목표</span></div>
   <div class="protein-stat"><strong id="proteinRemaining">125g</strong><span>목표까지</span></div>
  </div>
@@ -1129,7 +1129,7 @@ $('fitCalendarExport').onclick=()=>{if(confirm('영양제 반복 일정을 캘�
 // FIT5 v1.7 protein intake journal - all entries live exclusively in the existing local IndexedDB snapshot.
 const PROTEIN_PRESETS=[
  {name:'프로틴 1회',grams:30},{name:'도시락 1개',grams:26},
- {name:'두유 1팩',grams:12},{name:'계란 1개',grams:6},
+ {name:'두유 1팩',grams:12},{name:'계란 2개',grams:12},
  {name:'닭가슴살 1팩',grams:30},{name:'일반식 1회',grams:30}
 ]; // These are editable examples, not a nutrition database.
 let proteinEditingId=null;
@@ -1183,7 +1183,7 @@ function renderProtein(){
  const progress=Math.min(100,Math.max(0,total/goal*100));
  $('proteinProgressFill').style.width=progress+'%';
  $('proteinProgress').setAttribute('aria-valuenow',String(Math.round(progress)));
- $('proteinProgressText').textContent=list.length===0?'아직 기록이 없습니다. 음식 하나부터 추가해 보세요.':total>=goal?'오늘 입력한 단백질 목표를 달성했습니다.':'목표의 '+Math.round(total/goal*100)+'% · '+proteinFormat(remain)+' 남았습니다.';
+ $('proteinProgressText').textContent=list.length===0?'아직 기록이 없습니다. 음식 하나부터 추가해 보세요.':total>=goal?'선택한 날짜의 단백질 목표를 달성했습니다.':'목표의 '+Math.round(total/goal*100)+'% · '+proteinFormat(remain)+' 남았습니다.';
  $('proteinPresets').innerHTML=PROTEIN_PRESETS.map((item,i)=>
   '<button type="button" data-protein-preset="'+i+'">'+escape(item.name)+'<small>＋ '+proteinFormat(item.grams)+'</small></button>').join('');
  const byTime=list.slice().sort((a,b)=>String(a.time||a.createdAt||'').localeCompare(String(b.time||b.createdAt||'')));
