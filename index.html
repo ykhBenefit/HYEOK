@@ -139,6 +139,12 @@
 @media(max-width:360px){.protein-presets{gap:6px}.protein-presets button{font-size:12px}.protein-row{gap:5px}.protein-stat strong{font-size:17px}}
 
 /* FIT5 V1.8 — functional color, not visual noise */
+.nav-menu-grid [data-dest="home"]{border-left:3px solid var(--mint)}
+.nav-menu-grid [data-dest="log"]{border-left:3px solid #ff9f91}
+.nav-menu-grid [data-dest="protein"]{border-left:3px solid #ffd08a}
+.nav-menu-grid [data-dest="sleep"]{border-left:3px solid #c4a3ff}
+.nav-menu-grid [data-dest="supplements"]{border-left:3px solid #7fe4bd}
+.nav-menu-grid [data-dest="body"]{border-left:3px solid #85b9ff}
 :root{--fit18-blue:#85b9ff;--fit18-coral:#ff9f91;--fit18-violet:#c4a3ff;--fit18-amber:#ffd08a;--fit18-green:#7fe4bd}
 body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,154,.13),transparent 85%),var(--bg)}
 .head{box-shadow:0 5px 18px #03081424}
@@ -1070,7 +1076,7 @@ function fitInspectBackup(x){
   if(!Array.isArray(x.proteinFavorites)||x.proteinFavorites.length>60)throw Error('음식 즐겨찾기 목록이 올바르지 않습니다.');
   const ids=new Set();
   for(const fav of x.proteinFavorites){
-   if(!plain(fav)||typeof fav.id!=='string'||!fav.id||fav.id.length>100||ids.has(fav.id)||
+   if(!plain(fav)||typeof fav.id!=='string'||!fav.id||fav.id.length>100||ids.has(fav.id)||['__proto__','constructor','prototype'].includes(fav.id)||
       typeof fav.name!=='string'||!fav.name.trim()||fav.name.length>65||
       !Number.isFinite(Number(fav.grams))||Number(fav.grams)<0.1||Number(fav.grams)>300||
       (fav.note!==undefined&&(typeof fav.note!=='string'||fav.note.length>100))||
