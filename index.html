@@ -1042,7 +1042,7 @@ function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle')cycleUnlo
  $('viewCrumb').innerHTML=`${escape(title||'')} <span>· 아래 메뉴에서 다른 화면 선택</span>`;
  if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();if(v==='cycle')renderCycle();window.scrollTo({top:0,behavior:'smooth'});
 }
-function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
+function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();const backupData=JSON.parse(JSON.stringify(db));if(!backupData.cycleTracker?.includeInBackup)delete backupData.cycleTracker;let blob=new Blob([JSON.stringify(backupData,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
 $('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x.sessions&&x.records){let out={};const mapping={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'};for(let r of Object.values(x.records)){if(!r.date||!mapping[r.day]||!Array.isArray(r.exercises))continue;let plan=mapping[r.day];if(!r.exercises.some(ex=>ex.sets?.some(z=>z.done))&&r.rpe==null&&!r.memo)continue;let s=newSession(r.date,plan);s.time=r.time||'';s.exercises=r.exercises.map(ex=>({id:ex.id||ex.name,name:ex.name,goal:ex.range||'',rest:ex.rest||0,n:ex.goalSets||ex.sets.length,kind:ex.kind||'weight',sets:ex.sets.map(z=>({kg:String(z.kg??''),reps:String(z.reps??''),done:!!z.done}))}));s.rpe=r.rpe??null;s.condition=r.condition??null;s.pain=r.pain??null;s.memo=r.memo||'';out[r.date+'|'+plan]=s}x.sessions=out}if(!x.sessions||typeof x.sessions!=='object')throw Error('형식 오류');if(!confirm('백업 기록을 현재 저장된 기록에 합칠까요? 같은 날짜·루틴은 백업 기록이 우선합니다.'))return;db.sessions={...db.sessions,...x.sessions};if(x.templates&&typeof x.templates==='object'&&!Array.isArray(x.templates)){db.templates={...db.templates,...x.templates}}if(x.bodyComp&&typeof x.bodyComp==='object'&&!Array.isArray(x.bodyComp)){const incoming={};for(const [date,entry] of Object.entries(x.bodyComp))incoming[date]=parseBodyEntry(entry,date);normalizeBodyCompStore();db.bodyComp={...db.bodyComp,...incoming}}if(x.sleepRecords&&typeof x.sleepRecords==='object'&&!Array.isArray(x.sleepRecords))db.sleepRecords={...(db.sleepRecords||{}),...x.sleepRecords};if(Array.isArray(x.supplements))db.supplements=x.supplements;if(x.supplementLogs&&typeof x.supplementLogs==='object'&&!Array.isArray(x.supplementLogs))db.supplementLogs={...(db.supplementLogs||{}),...x.supplementLogs};db.version=7;if(!db.meta||typeof db.meta!=='object')db.meta={};save();renderAll();report();checkBackup();toast('백업을 불러왔습니다')}catch(err){toast('올바른 FIT5 백업 파일이 아닙니다')}finally{e.target.value=''}};
 function summary(){const s=session();let lines=[`FIT5 | ${s.date} | ${routines[s.plan]?.name||s.plan}`,`시작: ${s.time||'미기록'}`];s.exercises.forEach(x=>{let sets=x.sets.filter(t=>t.done);if(sets.length)lines.push(`${x.name}: ${sets.map(t=>`${t.kg?`${t.kg}kg×`:''}${t.reps}${x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회'}`).join(' / ')}`)});lines.push(`RPE: ${s.rpe??'미기록'}/10 | 컨디션: ${s.condition??'미기록'}/5 | 통증: ${s.pain==='yes'?'있음':s.pain==='none'?'없음':'미기록'}`);if(s.memo)lines.push('메모: '+s.memo);return lines.join('\n')}
@@ -1218,6 +1218,29 @@ function fitInspectBackup(x){
   }
  }
  if(x.proteinGoal!==undefined&&(!Number.isInteger(Number(x.proteinGoal))||Number(x.proteinGoal)<1||Number(x.proteinGoal)>300))throw Error('단백질 목표가 올바르지 않습니다.');
+ if(x.cycleTracker!==undefined){
+  const c=x.cycleTracker;
+  if(!plain(c)||typeof c.enabled!=='boolean'||typeof c.includeInBackup!=='boolean'||
+   !Number.isInteger(Number(c.baseLength))||Number(c.baseLength)<15||Number(c.baseLength)>60||
+   !Array.isArray(c.periods)||c.periods.length>500)throw Error('생리 기록 기본 구조가 올바르지 않습니다.');
+  const seen=new Set(),ranges=[];
+  for(const p of c.periods){
+   if(!plain(p)||typeof p.id!=='string'||!p.id||p.id.length>100||
+    ['__proto__','constructor','prototype'].includes(p.id)||seen.has(p.id)||
+    !validLocalDate(p.start)||(p.end!==''&&!validLocalDate(p.end))||
+    (p.end&&(p.end<p.start||cycleDayDiff(p.start,p.end)>30))||
+    !Object.prototype.hasOwnProperty.call({...CYCLE_FLOWS,'':true},p.flow)||
+    !Array.isArray(p.symptoms)||p.symptoms.length>6||
+    p.symptoms.some(z=>typeof z!=='string'||!Object.prototype.hasOwnProperty.call(CYCLE_SYMPTOMS,z))||
+    typeof p.note!=='string'||p.note.length>300||
+    (p.updatedAt!==undefined&&(typeof p.updatedAt!=='string'||p.updatedAt.length>60)))throw Error('생리 개별 기록이 올바르지 않습니다.');
+   seen.add(p.id);
+   const end=p.end||p.start;
+   if(ranges.some(r=>p.start<=r.end&&end>=r.start))throw Error('백업 안에 중복되는 생리 날짜가 있습니다.');
+   ranges.push({start:p.start,end});
+  }
+ }
+
  let proteinDays=0,proteinEntries=0;
  if(x.proteinLogs!==undefined){
   if(!plain(x.proteinLogs))throw Error('단백질 기록 구조가 올바르지 않습니다.');
@@ -1236,10 +1259,10 @@ function fitInspectBackup(x){
   if(proteinDays>15000||proteinEntries>200000)throw Error('단백질 기록이 너무 많습니다.');
  }
 
- return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,proteinDays,proteinEntries,favorites:(x.proteinFavorites||[]).length,bytes:JSON.stringify(x).length};
+ return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,proteinDays,proteinEntries,favorites:(x.proteinFavorites||[]).length,cycleRecords:x.cycleTracker?.periods?.length||0,cycleIncluded:!!x.cycleTracker,bytes:JSON.stringify(x).length};
 }
 function fitBackupSummary(r){
- return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n단백질 '+(r.proteinEntries||0)+'건 ('+(r.proteinDays||0)+'일) · 즐겨찾기 '+(r.favorites||0)+'개\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
+ return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n단백질 '+(r.proteinEntries||0)+'건 ('+(r.proteinDays||0)+'일) · 즐겨찾기 '+(r.favorites||0)+'개\n생리 기록 '+(r.cycleIncluded?(r.cycleRecords+'건 포함 · 민감정보'):'미포함')+'\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
 }
 function fitLegacySessions(records){
  const mapped={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'},out={};
@@ -1281,6 +1304,24 @@ function fitSafeMerge(x,r){
   if(merged.size>60)throw Error('복원 후 음식 즐겨찾기가 60개를 초과합니다.');
   next.proteinFavorites=[...merged.values()];
  }
+ if(x.cycleTracker!==undefined){
+  const current=next.cycleTracker&&Array.isArray(next.cycleTracker.periods)?next.cycleTracker:{enabled:false,includeInBackup:false,baseLength:28,periods:[]};
+  const merged=new Map(current.periods.map(p=>[p.id,p]));
+  for(const p of x.cycleTracker.periods)merged.set(p.id,{
+   id:p.id,start:p.start,end:p.end||'',flow:p.flow||'',
+   symptoms:[...p.symptoms],note:p.note||'',updatedAt:p.updatedAt||''
+  });
+  const values=[...merged.values()];
+  if(values.length>500)throw Error('복원 후 생리 기록은 500건을 넘을 수 없습니다.');
+  const sorted=values.slice().sort((a,b)=>a.start.localeCompare(b.start));
+  for(let i=1;i<sorted.length;i++){
+   if(sorted[i].start<=(sorted[i-1].end||sorted[i-1].start))
+    throw Error('기기 기록과 백업 생리 기록의 날짜가 겹칩니다. 원본 기록을 유지했습니다.');
+  }
+  // Always opt out on import, so future full-app backups never leak cycle records silently.
+  next.cycleTracker={enabled:current.enabled||x.cycleTracker.enabled,
+   includeInBackup:false,baseLength:Number(x.cycleTracker.baseLength),periods:values};
+ }
  return next;
 }
 async function fitReadBackup(file){
@@ -1302,8 +1343,8 @@ $('import').onchange=async e=>{
  try{
   const {x,result}=await fitReadBackup(file);
   if(!confirm('백업 검사 결과\n\n'+fitBackupSummary(result)+'\n\n검증된 기록만 현재 앱에 합칠까요?'))return;
-  const next=fitSafeMerge(x,result);db=next;ensureWellness();ensureProteinStore();fit18EnsureData();fit18ApplyTheme();normalizeBodyCompStore();db.version=10;save();
-  renderAll();report();renderSleep();renderSupplements();renderProtein();renderBody();checkBackup();toast('검사 후 백업 복원 완료');
+  const next=fitSafeMerge(x,result);db=next;ensureWellness();ensureProteinStore();fit18EnsureData();fit18ApplyTheme();ensureCycle();cycleUnlocked=false;normalizeBodyCompStore();db.version=11;save();
+  renderAll();report();renderSleep();renderSupplements();renderProtein();renderBody();renderCycle();checkBackup();toast('검사 후 백업 복원 완료');
  }catch(err){toast('백업 복원 실패 · 원본 유지');alert('백업을 복원할 수 없습니다.\n'+err.message)}
  finally{e.target.value=''}
 };
