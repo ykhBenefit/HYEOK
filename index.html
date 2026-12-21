@@ -376,7 +376,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
    <textarea id="cycleMemo" class="notes" maxlength="300" placeholder="당사자가 기록하기 원하는 사항만 적어주세요."></textarea>
    <div class="twobtn" style="margin-top:11px"><button type="button" class="btn primary" id="cycleSave">기록 저장</button><button type="button" class="btn" id="cycleClearForm">입력 초기화</button></div>
    <button type="button" class="btn small hidden" id="cycleDelete" style="width:100%;margin-top:9px">이 기록 삭제</button>
-   <div class="cyc-notice warning">예상 생리일은 피임 가능일·배란일 판단에 사용할 수 없습니다. 출혈량이 매우 많거나 통증이 심하고 지속되면 의료진과 상담하세요.</div>
+   <div class="cyc-notice warning">예상 생리일은 피임 가능일·배란일 판단에 사용할 수 없습니다. 응급피임약 복용, 스트레스, 건강 상태 변화 등으로 실제 생리일이 달라질 수 있습니다. 출혈량이 매우 많거나 통증이 심하고 지속되면 의료진과 상담하세요.</div>
   </section>
   <section class="panel">
    <h2 class="title">최근 기록</h2>
@@ -1035,7 +1035,7 @@ function checkSupplementDue(){if(!supplementReminderOn()||!('Notification'in win
 }
 function startSupplementReminders(){if(suppInterval)clearInterval(suppInterval);suppInterval=setInterval(checkSupplementDue,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSupplementDue();if(state.view==='supplements')renderSupplements()}});checkSupplementDue()}
 
-function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle')cycleUnlocked=false;if(v==='report'&&reportMode)state.report=reportMode;
+function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle'){cycleUnlocked=false;$('cycleHistory').innerHTML='';$('cycleCalendar').innerHTML='';$('cycleMemo').value='';}if(v==='report'&&reportMode)state.report=reportMode;
  state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home','cycle'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
  const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취',cycle:'생리 캘린더'}[v];
@@ -2005,7 +2005,7 @@ function renderCycle(){
  gate.classList.toggle('hidden',c.enabled);
  shield.classList.toggle('hidden',!c.enabled||cycleUnlocked);
  content.classList.toggle('hidden',!c.enabled||!cycleUnlocked);
- if(!c.enabled||!cycleUnlocked)return;
+ if(!c.enabled||!cycleUnlocked){$('cycleHistory').innerHTML='';$('cycleCalendar').innerHTML='';$('cycleMemo').value='';cycleEditingId=null;return}
  $('cycleBaseLength').value=c.baseLength;
  $('cycleIncludeBackup').checked=!!c.includeInBackup;
  cycleStatsRender();cycleCalendarRender();cycleHistoryRender();
