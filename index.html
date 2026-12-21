@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="FIT5"><meta name="description" content="짐박스 신림3호점 운동 기록장. 인터넷 없이 세트별 중량과 횟수를 기록합니다."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><title>FIT5 통합 운동 기록장 · 짐박스 신림3호점</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1012"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="FIT5"><meta name="description" content="짐박스 신림3호점 운동 기록장. 인터넷 없이 세트별 중량과 횟수를 기록합니다."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><title>FIT5 통합 운동 기록장 · 짐박스 신림3호점</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#161e31;--panel2:#232f46;--line:#394760;--txt:#f5f8ff;--muted:#adbad0;--mint:#75ebc7;--blue:#99bbff;--yellow:#ffd38c}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.42 system-ui,-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35}.app{max-width:440px;margin:0 auto;padding:0 12px 126px;min-height:100vh}.head{position:sticky;top:0;z-index:9;background:#0b1020f0;backdrop-filter:blur(9px);padding:calc(env(safe-area-inset-top) + 10px) 1px 10px;border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.brand{font-weight:900;font-size:19px;letter-spacing:.015em}.brand span{color:var(--mint)}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.55}.panel{margin-top:11px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px}.title{font-size:17px;font-weight:800;margin:0 0 8px}.field{background:var(--panel2);border:1px solid #56647c;border-radius:11px;width:100%;min-width:0;height:47px;color:var(--txt);font-size:16px;padding:8px 10px;outline:none}.field:focus{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}.label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.dategrid{display:grid;grid-template-columns:1.2fr .8fr;gap:8px}.chips{display:flex;overflow:auto;gap:7px;padding:5px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;border-radius:100px;border:1px solid #526178;background:var(--panel2);color:var(--txt);font-weight:700;font-size:14px;padding:10px 13px;min-height:43px;white-space:nowrap}.chip.selected{background:var(--mint);border-color:var(--mint);color:#0d2b24}.progress{height:7px;background:#334259;border-radius:10px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:var(--mint);width:0%;transition:width .2s}.mini{font-size:12px;color:var(--muted)}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--panel2);padding:10px 4px;text-align:center;border-radius:12px}.stat strong{font-size:20px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.btn{background:var(--panel2);color:var(--txt);border:1px solid #4a5b76;border-radius:12px;padding:10px 13px;min-height:46px;font-weight:750}.btn.primary{background:var(--mint);border-color:var(--mint);color:#102a25}.btn.small{font-size:12px;padding:7px 9px;min-height:38px}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}.tabs .btn{padding:9px 2px;font-size:13px}.tabs .on{background:var(--mint);color:#122b22}.exchips{display:flex;gap:6px;overflow:auto;padding:4px 0 7px;scrollbar-width:none}.exchips::-webkit-scrollbar{display:none}.exchip{flex:0 0 auto;max-width:220px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;min-height:44px;font-size:13px;font-weight:700}.exchip.active{border-color:var(--mint);color:var(--mint)}.exchip .sub{font-size:10px;color:var(--muted);margin-left:3px}.exname{font-size:22px;font-weight:850;line-height:1.2;margin:8px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{border:1px solid #485d71;border-radius:100px;color:var(--muted);font-size:12px;padding:4px 8px}.shead,.set{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,.9fr) 66px;gap:5px;align-items:center}.shead{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 6px}.set{margin:7px 0}.set input{text-align:center;padding:6px 2px;height:55px;font-size:20px;font-weight:750}.setno{text-align:center;font-weight:800;color:var(--muted)}.done{border-radius:10px;border:1px solid #627086;background:var(--panel2);color:var(--txt);height:55px;font-size:12px;font-weight:800}.done.yes{background:var(--mint);border-color:var(--mint);color:#123128}.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.timer{font-size:46px;line-height:1.15;letter-spacing:1px;font-weight:850;text-align:center;margin:5px 0 9px;font-variant-numeric:tabular-nums}.times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.times button{padding:8px 1px;font-size:12px;min-height:40px}.times .on{border-color:var(--mint);color:var(--mint)}.feedback{display:flex;flex-wrap:wrap;gap:5px}.feedback button{flex:1;min-width:39px;min-height:43px;border-radius:10px;background:var(--panel2);color:var(--txt);border:1px solid #526078;font-weight:750}.feedback button.selected{background:var(--mint);color:#112a22}.notes{width:100%;min-height:66px;background:var(--panel2);color:var(--txt);border:1px solid #51617b;border-radius:12px;padding:9px;font-size:15px;resize:vertical}.foot{position:fixed;z-index:10;bottom:0;left:0;right:0;pointer-events:none}.footin{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:auto;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b102000,#0b1020 15%,#0b1020);pointer-events:auto}.foot .btn{min-height:54px}.listitems{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.machine{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:54px;padding:8px;font-size:13px;color:var(--txt);text-align:left}.machine small{display:block;color:var(--muted);font-size:10px}.history{border-bottom:1px solid var(--line);padding:10px 0}.hidden{display:none!important}.toast{position:fixed;bottom:99px;left:50%;transform:translateX(-50%);background:#265748;color:#eafff6;border-radius:100px;padding:9px 14px;font-size:13px;z-index:19;white-space:nowrap;box-shadow:0 3px 14px #0009}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.toggle input{width:20px;height:20px;accent-color:var(--mint)}details{margin-top:11px}summary{cursor:pointer;list-style:none;font-weight:750;color:var(--blue);padding:10px 0}summary::-webkit-details-marker{display:none}summary::before{content:'＋ ';font-size:18px}.drow{display:flex;gap:8px}.drow>*{flex:1}.eval{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;line-height:1.5;background:var(--panel2)}.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:360px){.app{padding-left:9px;padding-right:9px}.panel{padding:10px}.shead,.set{grid-template-columns:26px minmax(0,1fr) minmax(0,.88fr) 58px;gap:4px}.done{font-size:11px}.set input{font-size:18px}.footin{padding-left:9px;padding-right:9px}}
 
@@ -256,13 +256,253 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 .fit20-vitality-cta:focus-visible{outline:2px solid #d3f9f1;outline-offset:2px}
 #plans [data-plan="vitality"]{border-color:#4aa99e;color:#bcf7ed}
 #plans [data-plan="vitality"].selected{background:#75ebc7;color:#102822;border-color:#75ebc7}
+
+/* FIT5 2.2 — adaptive mobile shell */
+:root{--bg:#0e1012;--panel:#191c1f;--panel2:#24282c;--line:#34383d;--txt:#f6f7f8;--muted:#adb4bc;--blue:#a1caff;--ink:#101517;--edge:clamp(14px,4.5vw,24px);--safe:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg);scroll-padding:84px 0 calc(95px + var(--safe))}
+body{background:var(--bg);letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+button,input,textarea,select{font-family:inherit;letter-spacing:inherit}
+button,summary{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+body :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.app{max-width:610px;padding:0 var(--edge) calc(105px + var(--safe))}
+.app>*{min-width:0}
+.f-icon{display:inline-block;flex-shrink:0;vertical-align:middle;width:21px;height:21px;pointer-events:none}
+.f-icon.f-next,.f-icon.f-prev{width:16px;height:16px}
+header.head{display:flex;align-items:center;justify-content:space-between;gap:6px;box-shadow:none;border:none;background:var(--bg);padding:calc(9px + env(safe-area-inset-top)) 0 7px}
+.f-tools,.f-logo,.f-backup,.f-tools .storage-banner{display:flex;align-items:center;justify-content:center}
+.f-logo,.f-backup,.f-tools .storage-banner,.f-link,.f-heading button,.f-days button,.f-metric,.f-vitality{background:none;border:0;padding:0;margin:0;min-height:44px;color:var(--txt);font-size:14px}
+.f-logo{min-width:70px;color:var(--txt)}
+.f-logo svg{width:84px}
+.f-tools{gap:10px}
+.f-tools .storage-banner{font-weight:560;font-size:12px;color:var(--muted);gap:6px;min-width:54px}
+.f-tools .storage-banner .dot{width:6px;height:6px;margin:0;background:var(--mint)}
+.f-tools .storage-banner.warn{color:#ffcf90}
+.f-tools .storage-banner.warn .dot{background:#ffcf90}
+.f-storage-note{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.app:has(.storage-banner.warn) .f-storage-note{position:static;width:auto;height:auto;clip-path:none;color:#ffcf90;padding:9px 0;font-size:13px}
+.f-backup{width:44px;color:var(--txt);background:var(--panel);border-radius:50%}
+.f-backup svg{width:19px;height:19px}
+#installApp{padding:6px 9px}
+.view-crumb{font-size:25px;letter-spacing:-.05em;line-height:1.25;margin:15px 0 18px}
+.f-date-row,.f-date-row>span,.f-heading,.f-heading button,.f-vitality,.f-metric,.f-metric-line,.f-secondary summary,#fit18GoWorkout{display:flex;align-items:center}
+.f-date-row,.f-heading,.f-metric-line,#fit18GoWorkout{justify-content:space-between}
+.f-date-row{margin:14px 0 17px;gap:8px}
+.f-date-row h1,.f-heading h2{font-weight:760;margin:0;letter-spacing:-.045em;line-height:1.25}
+.f-date-row h1{font-size:clamp(20px,5.5vw,26px)}
+.f-date-row>span,.f-heading>span{font-size:12px;color:var(--muted);gap:4px}
+.f-date-row .f-icon{width:15px;height:15px}
+.f-home-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:19px}
+.f-home-layout>*{min-width:0}
+.f-focus{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:var(--mint);color:var(--ink);padding:21px 20px;min-height:204px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;container-type:inline-size}
+.f-focus::before,.f-focus::after{content:"";position:absolute;border:1px solid #10151726;width:78%;aspect-ratio:1;right:-20%;top:-20%;border-radius:50%;z-index:-2;pointer-events:none}
+.f-focus::after{width:63%;right:-13%;top:-6%;border-color:#ffffff70}
+.f-art{pointer-events:none;position:absolute;z-index:-1;right:-3.5%;width:53%;height:100%;display:grid;place-items:center;top:0;color:var(--mint)}
+.f-weight{width:100%;height:100%;overflow:visible;display:block}
+.f-intro{display:grid;gap:6px;width:57%}
+.f-overline{font-weight:700;font-size:13px;color:#121b20;letter-spacing:-.02em}
+#fPlanName{font-size:clamp(25px,8.3cqi,39px);font-weight:900;margin:0;line-height:1.14;letter-spacing:-.062em}
+#fit18HomeWorkoutDetail{font-size:13px;color:#172126;font-weight:560;line-height:1.5}
+#fit18GoWorkout{background:#101517;color:white;border:none;border-radius:13px;font-size:15px;font-weight:760;min-height:48px;min-width:132px;gap:14px;padding:12px 16px;margin-top:23px}
+#fit18GoWorkout:focus-visible{outline-color:var(--ink)}
+#fit18GoWorkout .f-icon{color:var(--mint);width:19px}
+.f-track{display:block;height:5px;background:var(--line);overflow:hidden;border-radius:9px;margin-top:9px}
+.f-track[hidden]{display:none}
+.f-track i{display:block;height:100%;width:0;background:var(--tone,var(--mint));border-radius:inherit}
+#fWorkoutTrack{width:42%;background:#10151735;--tone:var(--ink)}
+#fWorkoutTrack:not([hidden])+#fit18GoWorkout{margin-top:14px}
+.f-vitality{border-radius:15px;background:var(--panel);gap:10px;padding:0 16px;width:100%;min-height:58px;margin-top:10px}
+.f-vitality strong{font-size:15px}
+.f-vitality .f-pulse{color:var(--mint)}
+.f-vitality span{font-size:12px;color:var(--muted);margin-left:auto}
+.f-vitality .f-next,.f-metric .f-next{color:var(--muted)}
+.f-lead .f-week{margin-top:17px}
+.f-heading{min-height:44px;margin-bottom:6px;gap:8px}
+.f-heading h2{font-size:19px}
+.f-heading button{color:var(--mint);font-size:13px;font-weight:650;gap:3px}
+.f-heading button .f-next{width:13px;height:13px}
+.f-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--panel);padding:9px 6px;border-radius:17px;gap:2px}
+.f-days button{display:grid;justify-items:center;align-content:center;row-gap:3px;min-height:65px;border-radius:12px;min-width:0;font-size:12px}
+.f-days span{color:var(--muted);font-weight:550}
+.f-days strong{font-size:16px;font-weight:680}
+.f-days i{width:5px;height:5px;border-radius:50%;background:transparent}
+.f-days button.logged i{background:var(--mint)}
+.f-days button[aria-current]{background:var(--mint);color:var(--ink)}
+.f-days button[aria-current] span{color:inherit}
+.f-days button.logged[aria-current] i{background:var(--ink)}
+.f-metrics{border-radius:18px;background:var(--panel);padding:0 17px}
+.f-metric{width:100%;gap:13px;text-align:left;min-height:83px;padding:15px 0;--tone:#ffcb84}
+.f-metric.sleep{--tone:#b9adff}
+.f-metric.supplements{--tone:var(--mint)}
+.f-metric+.f-metric{border-top:1px solid var(--line)}
+.f-metric-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;background:var(--panel2);background:color-mix(in srgb,var(--tone) 11%,var(--panel));border-radius:14px;color:var(--tone)}
+.f-metric-icon svg{width:23px;height:23px}
+.f-metric-body{flex:1;min-width:0}
+.f-metric-line{gap:6px;line-height:1.35;font-weight:700;font-size:15px}
+.f-metric-line strong{font-size:17px;text-align:right;letter-spacing:-.04em}
+.f-metric-info{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+.f-secondary{margin-top:15px}
+.f-secondary details{border:0;border-radius:0;border-bottom:1px solid var(--line);background:transparent;margin:0;padding:0}
+.f-secondary summary{list-style:none;gap:12px;min-height:55px;color:var(--txt);font-weight:600;font-size:14px}
+.f-secondary summary::before{display:none}
+.f-secondary summary .f-icon{color:var(--muted);width:19px}
+.f-secondary summary::after{content:"";margin:0 6px 3px auto;width:7px;height:7px;transform:rotate(45deg);border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted)}
+.f-secondary details[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.f-secondary details>div{padding:0 0 14px;font-size:14px;line-height:1.8}
+.f-secondary .fit18-swatches button{width:44px;height:44px;border-radius:50%;background:var(--panel2)}
+.f-secondary .fit18-swatches button span{border-radius:50%}
+#fit18ThemeName{font-size:12px;color:var(--mint)}
+.f-sign{font-size:12px;color:var(--muted);font-weight:750;text-align:right;margin-top:18px;letter-spacing:.02em}
+.f-sign span{font-weight:500;margin-left:4px}
+
+/* Recording surfaces */
+.panel{padding:16px;margin-top:13px;border-radius:18px;border:1px solid #ffffff08;box-shadow:none}
+.panel>.title,.panel .row>.title{font-weight:760;letter-spacing:-.04em;font-size:18px}
+.panel .title .f-icon{color:var(--mint);margin-right:4px}
+.panel .hint,.panel .label{font-size:13px;line-height:1.55}
+.panel .label{font-weight:600}
+.panel .field,.panel .notes,.panel .btn,.panel .chip,.panel .exchip,.panel .done,.panel .feedback button,.panel .fit-setkind,.panel .mini-buttons button,.panel .rir-options button,.panel .fit-muscle-stars button{border-color:#41474d;border-radius:12px}
+.panel .field,.panel .notes{background:#111416;max-width:100%}
+.panel .field{height:49px}
+.panel .field:focus{border-color:var(--mint)}
+.panel .btn.primary,.panel .done.yes,.panel .chip.selected{color:var(--ink);border-color:var(--mint);background:var(--mint)}
+.panel .btn.small,.panel .chip,.panel .feedback button,.panel .exchip,.panel .mini-buttons button,.panel .rir-options button,.panel .fit-muscle-stars button{min-height:44px}
+#logOverview{margin-top:5px}
+#progressText{color:var(--mint);white-space:nowrap}
+.progress{height:6px;background:var(--line)}
+#plans,#exTabs{padding:5px 2px 12px;scroll-padding-inline:5px;scroll-snap-type:x proximity}
+#plans .chip,#exTabs .exchip{scroll-snap-align:start}
+.panel .exchip.active{color:var(--mint);border-color:var(--mint);background:#101517}
+.panel .exchip .sub{font-size:12px}
+.panel .tag{border-color:var(--line);background:var(--panel2);color:var(--txt);font-size:12px}
+.panel .micro-ref{background:transparent;padding-inline:0;border:0;color:var(--muted)}
+#editor{padding-top:8px;scroll-margin-top:78px}
+#editor .exname{font-size:24px}
+#editor .shead,#editor .set{grid-template-columns:44px minmax(0,1fr) minmax(0,.91fr) 66px;gap:7px}
+#editor .shead{font-size:12px}
+#editor .set{margin:10px 0}
+#editor .set input,#editor .done{height:59px;padding-inline:2px}
+#editor .set input{font-size:21px;font-weight:720;font-variant-numeric:tabular-nums}
+#editor .setno{font-size:12px;gap:0}
+#editor .fit-setkind{min-height:44px;min-width:44px;border-radius:10px}
+#editor .fit-setkind.work{background:var(--panel2);color:var(--txt)}
+#editor .fit-setkind.warmup{background:#393125;color:#ffe0a8}
+#editor .done{font-size:13px}
+#editor .done:not(.yes){color:var(--mint);border-color:color-mix(in srgb,var(--mint) 42%,var(--panel));background:transparent}
+.timer{font-size:54px;letter-spacing:-.045em;color:var(--mint);margin:15px auto}
+.panel :is(.tools-inner,.report-daycard,.supp-item,.wellness-record,.protein-row,.fit-analysis,.routine-edit-item,.simple-chart,.stat,.bodychart,.wellness-stat,.protein-stat,.fit-backupcheck){background:#131619;border-color:var(--line)}
+.panel :is(.protein-presets,.fit18-fav,.fit18-recent,.routine-edit-item) button{background:var(--panel2);border-color:var(--line)}
+.panel .routine-edit-item button,.panel .fit18-recent button{min-height:44px}
+.report-top .title{font-size:17px}
+#viewReport .stat strong{font-variant-numeric:tabular-nums}
+.toast{width:max-content;max-width:calc(100vw - 28px);white-space:normal;text-align:center;bottom:calc(88px + var(--safe));background:var(--txt);color:var(--bg);font-weight:650;border-radius:14px;pointer-events:none}
+.foot{z-index:12;background:#141719;border-top:1px solid #303335}
+.foot .footin,.foot.nonlog .footin{display:grid;max-width:610px;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:none;gap:4px;padding:5px 10px calc(6px + var(--safe))}
+.foot:not(.nonlog) .footin{grid-template-columns:44px 1fr 1fr 44px;gap:8px}
+.foot:not(.nonlog) [data-route]:not([data-route="home"]){display:none}
+.foot .f-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border-radius:12px;font-size:11px;line-height:1.25;font-weight:630;color:var(--muted)}
+.foot .f-link .f-icon{width:22px;height:22px}
+.foot .f-link:is([aria-current],.f-current){color:var(--mint);font-weight:790}
+.foot .f-link[aria-current] svg{stroke-width:2.4}
+.foot .btn{min-height:47px;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 2px;font-size:14px;border-color:transparent}
+.foot.nonlog .btn{display:none}
+.foot .btn:disabled{opacity:.42}
+body.f-lock{overflow:hidden}
+.nav-overlay .nav-sheet{width:min(100%,610px);background:#16191b;border:1px solid var(--line);max-height:88dvh;overscroll-behavior:contain}
+.nav-sheet .nav-menu-grid{gap:8px}
+.nav-sheet .nav-menu-grid [data-dest]{color:var(--txt);background:var(--panel2);border:1px solid transparent;padding:12px;min-height:76px;font-size:15px;line-height:1.35}
+.nav-sheet .nav-menu-grid button.selected{border-color:var(--mint);color:var(--mint)}
+.nav-sheet .nav-menu-grid span{font-size:12px}
+.nav-menu-grid .f-icon{width:18px;height:18px;margin-right:3px;color:var(--mint)}
+#navClose{width:44px;height:44px;background:var(--panel2);border:0}
+@media(max-width:365px){
+ .app{padding-inline:12px}.panel{padding:12px}
+ .f-tools{gap:6px}.f-logo svg{width:72px}
+ .f-date-row h1{font-size:19px}
+ .f-focus{padding:18px 16px;min-height:192px}.f-metrics{padding:0 13px}.f-metric{gap:10px}
+ #fit18GoWorkout{padding:10px 13px;min-width:119px;gap:9px;font-size:14px}
+ #fPlanName{font-size:23px}.f-art{width:51%}
+ #editor .shead,#editor .set{grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr) 57px;gap:5px}
+ #editor .set input{font-size:18px}
+ .foot .btn{gap:1px;font-size:13px}
+ .nav-sheet .nav-menu-grid [data-dest]{padding:10px 8px;font-size:14px}
+}
+@media(min-width:500px){
+ .f-focus{padding:27px;min-height:252px}
+ .f-art{width:51%;right:0}
+ #fit18GoWorkout{min-width:154px;margin-top:30px}
+ .f-date-row{margin-top:21px}
+}
+@media(min-width:880px){
+ body[data-view="home"] .app,body[data-view="log"] .app{max-width:1050px}
+ header.head{padding-block:17px 14px;border-bottom:1px solid var(--line)}
+ .f-home-layout{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:36px}
+ .f-date-row{margin:34px 0 25px}
+ .f-date-row h1{font-size:30px}
+ .f-focus{min-height:285px;padding:29px}
+ .f-art{width:53%;right:-2%}
+ #fit18GoWorkout{min-height:54px;font-size:16px}
+ .f-intro{gap:10px}
+ .f-heading h2{font-size:21px}
+ .f-records .f-heading{margin-top:-7px}
+ .f-metric{min-height:91px}
+ .f-lead .f-week{margin-top:21px}
+ .f-days button{min-height:80px}
+ .f-days{padding:12px}
+ .f-vitality{min-height:66px;margin-top:14px}
+ body[data-view="log"] .app{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.25fr);align-content:start;align-items:start;gap:16px 23px}
+ body[data-view="log"] .app>*{grid-column:1/-1}
+ body[data-view="log"] .app>#viewLog{display:contents}
+ body[data-view="log"] .app>#logOverview{margin:0;grid-column:1;grid-row:auto}
+ body[data-view="log"] #viewLog>section{margin-top:0;grid-column:1}
+ body[data-view="log"] #viewLog>section:first-child{grid-column:2;grid-row:span 3}
+ body[data-view="log"] .app>.f-storage-note{display:none}
+ body[data-view="log"] .app:has(.storage-banner.warn)>.f-storage-note{display:block}
+ .nav-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .foot .footin,.foot.nonlog .footin{max-width:640px}
+}
+@media(hover:hover) and (pointer:fine){
+ .f-metric:hover .f-metric-line,.f-link:hover,.f-vitality:hover strong,.f-secondary summary:hover{color:var(--mint)}
+ .f-days button:not([aria-current]):hover,.nav-menu-grid [data-dest]:hover{background:#2f353a}
+ .btn:hover:not(:disabled),.done:hover,#fit18GoWorkout:hover{filter:brightness(1.1)}
+}
+@media(prefers-reduced-motion:no-preference){
+ button:not(.fit19-handle){transition:transform .14s ease-out,background-color .14s,color .14s,border-color .14s}
+ button:not(:disabled,.fit19-handle,.nav-screen):active{transform:scale(.976)}
+ .nav-sheet{animation:fit-in .19s cubic-bezier(.2,.75,.25,1)}
+ @keyframes fit-in{from{transform:translateY(16px);opacity:.4}to{transform:translateY(0);opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#viewCrumb{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#viewHome .f-date-row>span{white-space:nowrap}
+.f-lead,.f-aside,.f-week,.f-records,.f-metrics,.f-metric-line,.report-gridrow>*{min-width:0}
+#fPlanName{font-size:clamp(22px,8cqi,38px)}
+#fit18GoWorkout{max-width:57%}
+.f-icon.f-lead .f-week{margin:0}
+#viewLog .panel,.app #viewLog>section{min-width:0}
+#editor .set input[type=number]{-moz-appearance:textfield;appearance:textfield}
+#editor .set input::-webkit-inner-spin-button{appearance:none}
+#logOverview .dategrid>div{min-width:0}
+#logOverview input{max-width:100%}
+@media(max-width:365px){.f-date-row>span{font-size:11px}.f-logo svg{width:70px}#fPlanName{font-size:22px}}
+@media(max-width:330px){.f-date-row{flex-wrap:wrap}.f-tools{gap:4px}.f-tools .storage-banner{font-size:11px}.f-tools .btn.small{font-size:11px}}
+
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V2.1</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
-<div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
-<div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
-<section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div>
+<header class="head">
+ <button class="f-logo" type="button" id="homeLink" aria-label="FIT5 홈"><svg viewBox="0 0 108 32" aria-hidden="true" width="92" height="30"><g transform="translate(9 2) skewX(-13)"><path fill="currentColor" d="M0 0H25V7H9V12H22V18H9V28H0ZM28 0H37V28H28ZM40 0H67V7H58V28H49V7H40Z"/><path fill="var(--mint)" d="M70 0H96V7H78V11H87Q96 11 96 19Q96 28 87 28H68V21H84Q87 21 87 19T84 17H70Z"/></g></svg></button>
+ <div class="f-tools">
+ <button id="installApp" type="button" class="btn small">앱 설치</button>
+ <button id="saveStatus" type="button" class="storage-banner" aria-label="저장 상태 및 설정" aria-describedby="storageText"><span class="dot"></span><span id="saveStamp">자동 저장</span></button>
+ <button id="exportTop" type="button" class="f-backup" aria-label="전체 기록 백업" title="전체 기록 백업"><svg class="f-icon f-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></button>
+ </div>
+</header>
+<div id="storageText" role="status" class="f-storage-note">기기 저장소 연결 중…</div>
+<div id="updateBanner" class="update-banner hidden">FIT5 V2.2가 준비됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
+
+<section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">오늘의 루틴</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText" aria-live="polite">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div>
  <div id="fit20VitalityGuide" class="fit20-vitality-guide hidden">
-  <span class="fit20-eyebrow">🌿 VITALITY · 선택형 루틴</span>
+  <span class="fit20-eyebrow">활력 개선 운동</span>
   <strong>20~35분 · 숨은 차지만 대화 가능한 강도</strong>
   <p>전반적인 지구력과 회복 습관을 위한 가벼운 루틴입니다. 기존 근력 운동을 대체해야 하는 것은 아닙니다. 피로한 날에는 걷기·호흡만 선택해도 됩니다.</p>
   <details>
@@ -278,60 +518,83 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
   </details>
  </div>
  </section>
-<div class="view-crumb" id="viewCrumb">운동 기록 <span>· 아래 메뉴에서 보고서 선택</span></div>
+<h1 class="view-crumb" id="viewCrumb">운동 기록</h1>
 
-<div id="viewHome" class="hidden">
- <section class="panel fit18-home-hero">
-  <div class="fit18-kicker">FIT5 PERSONAL WELLNESS</div>
-  <h2 class="fit18-home-heading">오늘의 컨디션</h2>
-  <p id="fit18TodayDate" class="fit18-home-hint">오늘의 운동·영양·회복 기록을 한눈에 확인합니다.</p>
-  <div class="fit18-dashboard-grid">
-   <button type="button" class="fit18-tile workout" data-fit18-go="log"><span class="fit18-tile-label"><i></i>🏋️ 운동</span><strong id="fit18HomeWorkout">—</strong><span class="fit18-tile-detail" id="fit18HomeWorkoutDetail">운동 기록 보기</span></button>
-   <button type="button" class="fit18-tile protein" data-fit18-go="protein"><span class="fit18-tile-label"><i></i>🥚 단백질</span><strong id="fit18HomeProtein">—</strong><span class="fit18-tile-detail" id="fit18HomeProteinDetail">목표 125g</span></button>
-   <button type="button" class="fit18-tile sleep" data-fit18-go="sleep"><span class="fit18-tile-label"><i></i>🌙 수면</span><strong id="fit18HomeSleep">—</strong><span class="fit18-tile-detail" id="fit18HomeSleepDetail">기상일 기준 기록</span></button>
-   <button type="button" class="fit18-tile supplements" data-fit18-go="supplements"><span class="fit18-tile-label"><i></i>💊 영양제</span><strong id="fit18HomeSupplements">—</strong><span class="fit18-tile-detail" id="fit18HomeSupplementsDetail">오늘 복용 현황</span></button>
+<main id="viewHome" class="hidden">
+ <div class="f-date-row"><h1 id="fit18TodayDate"></h1><span><svg class="f-icon f-place" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0zm-9 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0Z"/></svg>짐박스 신림3호점</span></div>
+ <div class="f-home-layout">
+  <div class="f-lead">
+   <section class="f-focus" aria-labelledby="fPlanName">
+    <div class="f-art"><svg viewBox="0 0 290 280" class="f-weight" aria-hidden="true" focusable="false">
+<defs><linearGradient id="rubber" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#10191b"/><stop offset="4%" stop-color="#566166"/><stop offset="10%" stop-color="#36454a"/><stop offset="23%" stop-color="#263036"/><stop offset="54%" stop-color="#11191b"/><stop offset="84%" stop-color="#04090b"/><stop offset="97%" stop-color="#121c20"/><stop offset="100%" stop-color="#03080b"/></linearGradient>
+<linearGradient id="face" x2=".5" y2="1"><stop offset="0%" stop-color="#4a5658"/><stop offset="25%" stop-color="#2a3436"/><stop offset="55%" stop-color="#172022"/><stop offset="100%" stop-color="#0a1013"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop offset="0%" stop-color="#889497"/><stop offset="14%" stop-color="#434e50"/><stop offset="65%" stop-color="#202a2c"/><stop offset="98%" stop-color="#384245"/><stop offset="100%" stop-color="#101719"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#26383e"/><stop offset="10%" stop-color="#b1bfc4"/><stop offset="20%" stop-color="#f6ffff"/><stop offset="32%" stop-color="#899396"/><stop offset="49%" stop-color="#4b5d63"/><stop offset="70%" stop-color="#1b252a"/><stop offset="82%" stop-color="#697d82"/><stop offset="90%" stop-color="#99a7a8"/><stop offset="100%" stop-color="#1b282d"/></linearGradient>
+<pattern id="knurl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5M5 0 0 5" stroke="#080e10" opacity=".6" stroke-width=".9"/></pattern>
+<radialGradient id="shade"><stop stop-color="#001b11" stop-opacity=".42"/><stop offset="1" stop-color="#001b11" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="139" cy="227" rx="125" ry="26" fill="url(#shade)" transform="rotate(-8 139 227)"/>
+<g transform="translate(148 135) rotate(-31)">
+<g transform="translate(104 0) scale(0.859375)"><path d="M0-64h21a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g><g transform="translate(81 0) scale(0.984375)"><path d="M0-64h25a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g><g transform="translate(60 0) scale(1)"><path d="M0-64h22a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g>
+<path fill="url(#steel)" d="M21-22H60Q70 0 60 22H21Z"/><ellipse cx="22" rx="10" ry="22" fill="url(#rim)"/>
+<path d="M-73-13H23Q31 0 23 13H-73Z" fill="url(#steel)"/><path d="M-65-12H16V12H-65Z" fill="url(#knurl)"/>
+<g transform="translate(-62 0) scale(1.0625)"><path d="M0-64h26a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g><g transform="translate(-85 0) scale(1.078125)"><path d="M0-64h23a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g><g transform="translate(-108 0) scale(0.953125)"><path d="M0-64h26a31 64 0 0 1 0 128H0Z" fill="url(#rubber)" stroke="#080f12" stroke-width="1.8"/><ellipse cx="0" rx="31" ry="64" fill="url(#rim)" stroke="#081113" stroke-width="1.8"/><ellipse rx="27" ry="59" fill="url(#face)" stroke="#111a1d" stroke-width="2"/><ellipse rx="23" ry="51" fill="none" stroke="#647076" stroke-width="1" opacity=".6"/><path d="M-26 16Q-33-49 0-60" stroke="#a6b0ad" stroke-width="1.3" fill="none" opacity=".7"/></g>
+<g transform="translate(-108) scale(.49 1)"><circle r="47" fill="#182022" stroke="#070d0f" stroke-width="3"/><circle r="43" stroke="currentColor" stroke-width="2.8" fill="none"/>
+<path d="M-13-19H15L13-10H-5L-6-4H4Q17-4 15 8Q13 20 1 20H-17L-15 11H1Q5 11 5 7Q5 4 2 4H-17Z" fill="currentColor"/><path d="M-12 29H11M-8-29H10" stroke="#9faba9" stroke-width="2"/></g></g></svg></div>
+    <div class="f-intro"><span class="f-overline" id="fit18HomeWorkout">오늘의 루틴</span>
+     <h2 id="fPlanName"></h2><span id="fit18HomeWorkoutDetail"></span>
+    </div>
+    <div id="fWorkoutTrack" class="f-track" hidden><i id="fWorkoutBar"></i></div>
+    <button id="fit18GoWorkout" type="button"><span id="fStart">운동 시작</span><svg class="f-icon f-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </section>
+   <button type="button" id="fit20GoVitality" class="f-vitality"><svg class="f-icon f-pulse" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><strong>활력 개선 루틴</strong><span>20~35분</span><svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+   <section class="f-week">
+    <div class="f-heading"><h2>이번 주 운동</h2><button type="button" id="fWeekly">주간 리포트 <svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="f-days" id="fDays"></div>
+   </section>
   </div>
-  <div class="fit18-home-actions">
-   <button type="button" id="fit18GoWorkout" class="btn primary">운동 기록 시작</button>
-   <button type="button" id="fit18GoProtein" class="btn">단백질 기록</button>
+  <div class="f-aside">
+   <section class="f-records">
+    <div class="f-heading"><h2>오늘의 기록</h2><span id="fJournalCount"></span></div>
+    <div class="f-metrics"><button type="button" class="f-metric protein" data-fit18-go="protein" id="fit18GoProtein">
+ <span class="f-metric-icon"><svg class="f-icon f-protein" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 1 0 16 0C20 8.6 15.5 2 12 2S4 8.6 4 13ZM8 14a4 4 0 0 0 3 3"/></svg></span><span class="f-metric-body"><span class="f-metric-line"><span>단백질</span><strong id="fit18HomeProtein">미기록</strong></span>
+ <span class="f-metric-info" id="fit18HomeProteinDetail"></span><span class="f-track"><i id="fProteinBar"></i></span></span><svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="f-metric sleep" data-fit18-go="sleep" >
+ <span class="f-metric-icon"><svg class="f-icon f-sleep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9.1 9.1 0 1 0 11.7 11.7ZM17 2v6m-3-3h6"/></svg></span><span class="f-metric-body"><span class="f-metric-line"><span>수면</span><strong id="fit18HomeSleep">미기록</strong></span>
+ <span class="f-metric-info" id="fit18HomeSleepDetail"></span></span><svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" class="f-metric supplements" data-fit18-go="supplements" >
+ <span class="f-metric-icon"><svg class="f-icon f-supplements" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a5 5 0 0 1 0-7l9-9a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7 0ZM8.5 8.5l7 7"/></svg></span><span class="f-metric-body"><span class="f-metric-line"><span>영양제</span><strong id="fit18HomeSupplements">미기록</strong></span>
+ <span class="f-metric-info" id="fit18HomeSupplementsDetail"></span></span><svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+   </section>
+   <div class="f-secondary">
+    <details><summary><svg class="f-icon f-week" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11m8 9V4m8 16V8"/></svg>최근 7일 요약</summary><div id="fit18HomeWeek" class="hint"></div></details>
+    <details><summary><svg class="f-icon f-check" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>오늘의 확인 사항</summary><div id="fit18HomeNotes" class="hint"></div></details>
+    <details><summary><svg class="f-icon f-settings" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm4 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>포인트 색상 <span id="fit18ThemeName"></span></summary><div id="fit18HomeThemes" class="fit18-swatches" role="group" aria-label="앱 포인트 색상 선택"></div></details>
+   </div>
+   <div class="f-sign">FIT5 <span>V2.2</span></div>
   </div>
-  <button type="button" id="fit20GoVitality" class="btn fit20-vitality-cta" style="margin-top:10px">🌿 활력 개선 운동 바로 시작</button>
-  <p class="fit18-home-hint">기록이 없는 항목은 '미기록'으로 표시합니다. 수면·영양 섭취 여부를 추측하지 않습니다.</p>
- </section>
- <section class="panel">
-  <div class="row between"><h2 class="title" style="margin:0">오늘의 확인 사항</h2><span class="mini">나만의 체크리스트</span></div>
-  <div id="fit18HomeNotes" class="hint" style="margin-top:11px"></div>
- </section>
- <section class="panel">
-  <div class="row between"><h2 class="title" style="margin:0">🎨 앱 포인트 컬러</h2><span id="fit18ThemeName" class="mini">민트</span></div>
-  <p class="fit18-panel-caption">배경을 어둡게 유지하고 강조 색상만 바꿉니다. 운동 부위별 색상은 고정되어 구분하기 쉽습니다.</p>
-  <div id="fit18HomeThemes" class="fit18-swatches" role="group" aria-label="앱 포인트 색상 선택"></div>
- </section>
- <section class="panel"><details>
-  <summary>이번 주 간단 요약</summary><div id="fit18HomeWeek" class="hint" style="margin-top:12px"></div>
- </details></section>
-</div>
+ </div>
+</main>
+
 <div id="viewLog"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 종목</h2><span id="exerciseCount" class="mini"></span></div><div id="exTabs" class="exchips"></div>
-<details id="routineEdit" class="routine-edit"><summary>✎ 운동 목록 편집 (선택)</summary>
+<details id="routineEdit" class="routine-edit"><summary>운동 목록 편집</summary>
 <p class="hint">변경은 현재 날짜·운동 부위에만 적용됩니다. 다음에도 사용하려면 아래의 '기본 루틴에 저장'을 누르세요.</p><div class="fit19-hint">≡ 손잡이를 약 0.4초 길게 누른 뒤 위아래로 끌어 놓으세요. 화살표 이동도 가능합니다.</div>
 <div class="row between"><strong class="mini" id="routineEditStatus">오늘만 변경</strong><button id="quickAdd" class="btn small primary">＋ 운동 추가</button></div>
 <div id="routineEditList" class="routine-edit-list"></div>
 <div class="twobtn"><button id="saveDefaultRoutine" class="btn primary">기본 루틴에 저장</button><button id="resetDefaultRoutine" class="btn">기본 루틴 초기화</button></div>
 <button id="restoreTodayRoutine" class="btn" style="width:100%;margin-top:8px">오늘 목록을 기본 루틴으로 다시 채우기</button></details><div id="editor"></div></section>
-<section class="panel"><div class="row between"><h2 class="title" style="margin:0">⏱ 휴식 타이머</h2><span class="mini">앱 실행 중 알림 지원</span></div><div class="timer" id="timerClock">01:30</div><div id="timerPresets" class="times"></div><div class="twobtn"><button id="timerStart" class="btn primary">시작</button><button id="timerReset" class="btn">초기화</button></div><label class="toggle" style="margin-top:12px"><input type="checkbox" checked id="autoTimer">세트 완료 시 휴식 타이머 시작</label><div class="rest-alert-options"><button class="btn" id="enableRestAlerts" type="button">🔔 휴식 종료 알림 켜기</button><div class="hint" id="alertStatus" role="status">알림 사용 여부 확인 중...</div></div><p class="hint">알림 권한을 허용하면 휴식 종료 시 휴대폰 알림과 진동을 시도합니다. <strong>화면 잠금·앱 종료 시 브라우저가 타이머를 중단할 수 있으므로 정시 알림은 보장되지 않습니다.</strong></p></section>
-<section class="panel"><details id="postSessionDetails"><summary>운동 후 평가 · 필요할 때 펼치기</summary><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><details class="extra-tools"><summary>회복 기록 (선택)</summary>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0"><svg class="f-icon f-timer" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M9 2h6m2.5 5.5L20 5M12 9v5l3 1M4 14a8 8 0 1 1 16 0 8 8 0 0 1-16 0Z"/></svg> 휴식 타이머</h2><span class="mini">앱 실행 중 알림 지원</span></div><div class="timer" id="timerClock">01:30</div><div id="timerPresets" class="times"></div><div class="twobtn"><button id="timerStart" class="btn primary">시작</button><button id="timerReset" class="btn">초기화</button></div><label class="toggle" style="margin-top:12px"><input type="checkbox" checked id="autoTimer">세트 완료 시 휴식 타이머 시작</label><div class="rest-alert-options"><button class="btn" id="enableRestAlerts" type="button">🔔 휴식 종료 알림 켜기</button><div class="hint" id="alertStatus" role="status">알림 사용 여부 확인 중...</div></div><p class="hint">알림 권한을 허용하면 휴식 종료 시 휴대폰 알림과 진동을 시도합니다. <strong>화면 잠금·앱 종료 시 브라우저가 타이머를 중단할 수 있으므로 정시 알림은 보장되지 않습니다.</strong></p></section>
+<section class="panel"><details id="postSessionDetails"><summary>운동 후 평가</summary><div class="label">운동 전체 체감 난이도 (RPE 1~10)</div><div class="feedback" id="rpe"></div><div class="label" style="margin-top:13px">오늘 컨디션 (1: 나쁨, 5: 좋음)</div><div class="feedback" id="condition"></div><div class="label" style="margin-top:13px">운동 중 통증</div><div class="feedback" id="pain"></div><details class="extra-tools"><summary>회복 기록 (선택)</summary>
 <div class="label">오늘 피로도 · 1 낮음, 5 높음</div><div id="fatigue" class="feedback"></div>
 <p class="hint">수면은 하단 메뉴의 「수면·회복」에서 자세히 기록할 수 있습니다. 아래 항목은 기존 기록 호환용 간편 입력입니다.</p><div class="label" style="margin-top:9px">간편 수면시간 (선택)</div><select class="field" id="sleepHours"><option value="">선택하지 않음</option><option value="5">5시간 이하</option><option value="6">6시간</option><option value="7">7시간</option><option value="8">8시간</option><option value="9">9시간 이상</option></select>
 </details><label class="label" style="margin-top:13px" for="memo">메모 · 근육통 · 기구 난도</label><textarea id="memo" class="notes" placeholder="예: 레그프레스 마지막 세트 2회 여유, 무릎 통증 없음"></textarea><div class="eval" id="evaluation" style="margin-top:10px">수행 횟수와 운동 강도를 입력하면 다음 운동의 조정 방향이 표시됩니다.</div><div class="twobtn"><button class="btn" id="copySummary">기록 텍스트 복사</button><button class="btn primary" id="downloadBackup">전체 기록 저장</button></div><p class="hint">ChatGPT에는 자동 전송되지 않습니다. 분석을 원할 때 기록 텍스트를 복사해 채팅에 붙여넣으세요.</p></details></section></div>
 <div id="viewReport" class="hidden">
-<section class="panel report-top"><div class="row between"><h2 class="title" id="reportTitle">운동 리포트</h2><button id="reportChange" class="btn small" type="button">☰ 보고서 메뉴</button></div>
-<div class="report-period"><button id="reportPrev" class="btn" type="button" aria-label="이전 기간">◀</button><div id="reportRange" class="report-period-label">기간 선택</div><button id="reportNext" class="btn" type="button" aria-label="다음 기간">▶</button></div>
+<section class="panel report-top"><div class="row between"><h2 class="title" id="reportTitle">운동 리포트</h2><button id="reportChange" class="btn small" type="button">리포트 메뉴</button></div>
+<div class="report-period"><button id="reportPrev" class="btn" type="button" aria-label="이전 기간"><svg class="f-icon f-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><div id="reportRange" class="report-period-label">기간 선택</div><button id="reportNext" class="btn" type="button" aria-label="다음 기간"><svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
 <label class="label" for="reportDate">조회 기준 날짜</label><input id="reportDate" class="field" type="date"><p id="reportIntro" class="hint">완료한 세트만 집계하며 쉬는 날은 실패로 처리하지 않습니다.</p></section>
 <section class="panel"><h2 class="title">핵심 지표</h2><div id="stats" class="statgrid report-statgrid"></div><div id="reportComparison" class="report-compare"></div></section>
-<section class="panel"><details class="insights-accordion" id="fitSmartAnalysis"><summary>🧠 스마트 분석 · 다음 운동 제안</summary><p class="hint">실제 기록의 계산과 규칙에 근거합니다. 건강 진단이나 운동 자세 자동 판별은 아닙니다.</p><div id="fitAnalysisResults"></div></details></section>
-<section class="panel"><details class="insights-accordion"><summary>🥚 단백질 섭취 요약</summary><div id="proteinReportSummary"></div></details></section><section class="panel"><h2 class="title" id="reportBreakdownTitle">운동량 상세</h2><div id="reportBreakdown"></div></section>
+<section class="panel"><details class="insights-accordion" id="fitSmartAnalysis"><summary>스마트 분석 · 다음 운동 제안</summary><p class="hint">실제 기록의 계산과 규칙에 근거합니다. 건강 진단이나 운동 자세 자동 판별은 아닙니다.</p><div id="fitAnalysisResults"></div></details></section>
+<section class="panel"><details class="insights-accordion"><summary>단백질 섭취 요약</summary><div id="proteinReportSummary"></div></details></section><section class="panel"><h2 class="title" id="reportBreakdownTitle">운동량 상세</h2><div id="reportBreakdown"></div></section>
 <section class="panel"><h2 class="title" id="reportListTitle">운동별 기록</h2><div id="reports"></div></section>
-<section class="panel"><details id="insightDrawer" class="insights-accordion"><summary>📈 성장 그래프 · 근육별 세트 · 운동 달력 · 회복</summary>
+<section class="panel"><details id="insightDrawer" class="insights-accordion"><summary>성장 그래프 · 근육별 세트 · 운동 달력 · 회복</summary>
 <div class="label">성장 추적할 운동 선택</div><select id="trendExercise" class="field" aria-label="성장 추적 운동 선택"></select>
 <div id="trendChart" class="simple-chart"></div>
 <div class="tool-title" style="margin-top:16px">기간별 근육별 직접 운동 세트</div><div id="muscleSets"></div>
@@ -341,7 +604,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 </div>
 
 <div id="viewSleep" class="hidden">
-<section class="panel"><div class="row between"><h2 class="title" style="margin:0">🌙 수면·회복</h2><span class="mini">기상일 기준 기록</span></div>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">수면·회복</h2><span class="mini">기상일 기준 기록</span></div>
 <p class="hint">운동하지 않는 날도 기록할 수 있습니다. 시간과 만족도를 기록하면 추세가 자동 계산됩니다.</p>
 <label class="label" for="sleepDate">기상 날짜</label><input id="sleepDate" class="field" type="date">
 <div class="wellness-grid" style="margin-top:10px"><label>잠자리에 든 시각<input type="time" class="field" id="sleepBed" value="01:00"></label><label>기상 시각<input type="time" class="field" id="sleepWake" value="07:30"></label><label>잠드는 데 걸린 시간(분)<input type="number" class="field" id="sleepLatency" min="0" max="180" step="5" value="10"></label><label>중간에 깨어 있던 시간(분)<input type="number" class="field" id="sleepAwake" min="0" max="180" step="5" value="0"></label></div>
@@ -356,14 +619,14 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 
 <div id="viewCycle" class="hidden">
  <section class="panel cyc-gate" id="cycleGate">
-  <div class="row between"><h2 class="title" style="margin:0">🌸 생리 캘린더</h2><span class="mini">선택 기능 · 기기 내부 저장</span></div>
+  <div class="row between"><h2 class="title" style="margin:0">생리 캘린더</h2><span class="mini">선택 기능 · 기기 내부 저장</span></div>
   <p class="hint">본인의 기록이 아닌 경우 당사자의 동의를 받고 사용하세요. 다른 사람의 생리·증상 기록은 민감한 건강정보입니다.</p>
   <label style="display:flex;align-items:center;gap:9px;margin:13px 0;font-size:13px"><input id="cycleConsent" type="checkbox" style="width:19px;height:19px;accent-color:#e9a3c6"> 당사자의 동의를 받고 기록합니다.</label>
   <button type="button" class="btn primary" id="cycleEnable" style="width:100%">동의 후 기록 기능 켜기</button>
   <div class="cyc-notice warning">기록은 이 휴대폰의 브라우저 저장소에 보관됩니다. 서버에 자동 전송하지 않지만, 이 기기를 사용하는 사람은 앱에서 볼 수 있습니다. 비밀번호·암호화 잠금 기능은 없습니다.</div>
  </section>
  <section class="panel cyc-gate hidden" id="cycleShield">
-  <div class="row between"><h2 class="title" style="margin:0">🌸 생리 캘린더</h2><span class="mini">개인정보 화면 가림</span></div>
+  <div class="row between"><h2 class="title" style="margin:0">생리 캘린더</h2><span class="mini">개인정보 화면 가림</span></div>
   <p class="hint">민감한 기록이 바로 보이지 않도록 가려뒀습니다. 이 버튼은 화면 가림 기능이며 본인 인증은 아닙니다.</p>
   <button type="button" class="btn primary" id="cycleReveal" style="width:100%">기록 보기</button>
  </section>
@@ -428,12 +691,12 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
  </div>
 </div>
 <div id="viewSupplements" class="hidden">
-<section class="panel"><div class="row between"><h2 class="title" style="margin:0">💊 영양제 일정</h2><span class="mini">개인 기기에만 저장</span></div>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">영양제 일정</h2><span class="mini">개인 기기에만 저장</span></div>
 <p class="hint">기존 복용 목록을 바탕으로 한 <strong>임시 시간표</strong>입니다. 실제 복용 중인 제품과 식사·취침 시간에 맞춰 수정하세요. 복용량은 이 앱에서 새로 정하지 않습니다.</p><div class="fit19-hint">≡ 손잡이를 길게 누르고 끌어 목록 순서를 바꾸세요. 알림 시각은 기존 설정을 유지합니다.</div>
 <label class="label" for="suppDate">확인 날짜</label><input type="date" id="suppDate" class="field">
 <div id="suppSummary" class="wellness-summary"></div><div id="suppList"></div>
 </section>
-<section class="panel"><div class="row between"><h2 class="title" style="margin:0">🔔 복용 알림</h2><button type="button" class="btn small" id="suppNotifyToggle">알림 켜기</button></div>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">복용 알림</h2><button type="button" class="btn small" id="suppNotifyToggle">알림 켜기</button></div>
 <p id="suppNotifyStatus" class="hint">시간표를 저장하고 알림을 허용하면 앱 실행 중 정해진 시간에 알림을 보냅니다.</p>
 <p class="wellness-note">중요: 웹앱 방식은 휴대폰 화면 잠금·앱 완전 종료·절전 상태에서 정시 알림을 보장하지 않습니다. 중요한 정시 복용 알람은 갤럭시 알람이나 캘린더에도 설정하세요. 늦게 앱을 켠 경우 지난 알람을 몰아서 보내지 않습니다.</p>
 <button type="button" class="btn" id="suppTestNotify" style="width:100%;margin-top:9px">테스트 알림 보내기</button>
@@ -443,7 +706,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 
 <div id="viewProtein" class="hidden">
 <section class="panel">
- <div class="row between"><h2 class="title" style="margin:0">🥚 단백질 섭취 기록</h2><span class="mini">기기 내부 자동 저장</span></div>
+ <div class="row between"><h2 class="title" style="margin:0">단백질 섭취 기록</h2><span class="mini">기기 내부 자동 저장</span></div>
  <p class="hint">먹은 음식의 단백질 양(g)을 기록합니다. 상품마다 함량이 다르므로 실제 영양정보를 확인해 수정하세요.</p>
  <div class="row" style="margin-top:10px">
   <button class="btn small" id="proteinPrev" type="button" aria-label="전날 보기">◀</button>
@@ -462,7 +725,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
  </details>
 </section>
 <section class="panel" id="fit18FavoriteSection">
- <div class="row between"><h2 class="title" style="margin:0">⭐ 나만의 음식 즐겨찾기</h2><span class="mini">원터치 기록</span></div>
+ <div class="row between"><h2 class="title" style="margin:0">나만의 음식 즐겨찾기</h2><span class="mini">원터치 기록</span></div>
  <p class="hint">실제 제품의 단백질 함량으로 수정해 사용하세요. 많이 입력한 음식이 앞에 나타납니다.</p>
  <div id="fit18FavoriteQuick" class="fit18-fav"></div>
  <details id="fit18FavoriteManager" class="extra-tools" style="margin-top:10px">
@@ -498,7 +761,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 <p class="hint">기록하지 않은 날은 0g을 섭취했다고 가정하지 않습니다. 평균은 기록이 있는 날만 계산합니다.</p></section>
 </div>
 <div id="viewBody" class="hidden">
-<section class="panel"><div class="row between"><h2 class="title" style="margin:0">📊 인바디 변화 기록</h2><span class="mini">개인 기기 저장 · 월별 추적</span></div>
+<section class="panel"><div class="row between"><h2 class="title" style="margin:0">인바디 변화 기록</h2><span class="mini">개인 기기 저장 · 월별 추적</span></div>
 <p class="hint">측정값은 본인 기기에서만 저장됩니다. 친구에게 공유되는 공개 앱 코드에는 개인 측정값을 넣지 않았습니다.</p>
 <div id="bodyLatest" class="body-latest"><p class="hint">아직 저장된 인바디 측정값이 없습니다.</p></div>
 <div id="bodyDelta" class="hint" style="margin-top:8px"></div>
@@ -528,9 +791,11 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 </div>
 <div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
-</div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button><button class="btn menu-main" id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false">☰ 메뉴</button></div></div>
-<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="home" type="button">🏠 오늘 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="cycle" type="button">🌸 생리 캘린더<span>동의 기반 · 별도 기록</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button">🥚 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
-<div class="toast hidden" id="toast"></div>
+</div><nav id="bottom" class="foot nonlog" aria-label="주요 메뉴"><div class="footin"><button type="button" class="f-link" data-route="home"><svg class="f-icon f-home" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>홈</button><button type="button" class="f-link" data-route="log"><svg class="f-icon f-log" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3-3 3 5 5 3-3Zm10 10-3 3 5 5 3-3ZM9.5 9.5l5 5M2 2l2.5 2.5m15 15L22 22M1 8l5 5m12-2 5 5"/></svg>운동</button><button type="button" class="f-link" data-route="protein"><svg class="f-icon f-protein" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 1 0 16 0C20 8.6 15.5 2 12 2S4 8.6 4 13ZM8 14a4 4 0 0 0 3 3"/></svg>단백질</button><button type="button" class="f-link" data-route="week"><svg class="f-icon f-week" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11m8 9V4m8 16V8"/></svg>리포트</button>
+<button class="btn" id="prev" type="button"><svg class="f-icon f-prev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>이전 종목</button><button class="btn primary" id="next" type="button">다음 종목<svg class="f-icon f-next" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+<button class="f-link" id="menuToggle" type="button" aria-haspopup="dialog" aria-controls="navOverlay" aria-expanded="false"><svg class="f-icon f-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6.5v6.5H3zM14.5 3H21v6.5h-6.5zM3 14.5h6.5V21H3zM14.5 14.5H21V21h-6.5z"/></svg>전체</button></div></nav>
+<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" aria-label="닫기" type="button"><svg class="f-icon f-close" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div><div class="nav-menu-grid"><button data-dest="home" type="button"><svg class="f-icon f-home" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg> 오늘 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button"><svg class="f-icon f-log" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3-3 3 5 5 3-3Zm10 10-3 3 5 5 3-3ZM9.5 9.5l5 5M2 2l2.5 2.5m15 15L22 22M1 8l5 5m12-2 5 5"/></svg> 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button"><svg class="f-icon f-day" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></svg> 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button"><svg class="f-icon f-week" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11m8 9V4m8 16V8"/></svg> 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button"><svg class="f-icon f-month" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18m-13 0v11m8-11v11M3 14h18"/></svg> 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button"><svg class="f-icon f-sleep" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.2A9 9 0 0 1 8.8 3.5a9.1 9.1 0 1 0 11.7 11.7ZM17 2v6m-3-3h6"/></svg> 수면·회복<span>수면 기록·추세</span></button><button data-dest="cycle" type="button"><svg class="f-icon f-cycle" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7a8 8 0 1 1-1 8M5 2v5h5m2 2v4l3 1"/></svg> 생리 캘린더<span>동의 기반 · 별도 기록</span></button><button data-dest="supplements" type="button"><svg class="f-icon f-supplements" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20a5 5 0 0 1 0-7l9-9a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7 0ZM8.5 8.5l7 7"/></svg> 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button"><svg class="f-icon f-protein" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 1 0 16 0C20 8.6 15.5 2 12 2S4 8.6 4 13ZM8 14a4 4 0 0 0 3 3"/></svg> 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button"><svg class="f-icon f-body" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v15H3zM8 9q4-2 8 0l-2 4h-4ZM12 13l2-3"/></svg> 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button"><svg class="f-icon f-settings" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h5m4 0h7M4 17h9m4 0h3M9 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0Zm4 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg> 기구·백업<span>종목·기록 관리</span></button></div></div></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);
 const E=(id,name,n,goal,rest,kind='weight')=>({id,name,n,goal,rest,kind});
@@ -745,7 +1010,7 @@ function checkBackup(){const node=$('backupStatus');if(!node)return;const when=d
  const completed=Object.values(db.sessions).filter(s=>s&&s.exercises?.some(x=>x.sets?.some(z=>z.done))).length;
  node.textContent=completed<3?'아직 운동 기록이 적습니다. 여러 번 운동한 뒤 JSON 백업을 보관해 주세요.':days>14?'저장된 운동 기록이 있습니다. 데이터 유실에 대비해 JSON 백업 파일을 보관해 주세요.':`최근 백업 다운로드 요청: ${String(when).slice(0,10)} · 실제 파일 저장 여부는 기기에서 확인하세요.`;
 }
-function renderPlans(){$('plans').innerHTML=Object.entries(routines).map(([id,p])=>`<button class="chip ${state.plan===id?'selected':''}" data-plan="${id}">${escape(p.name)}</button>`).join('');$('planDesc').textContent=routines[state.plan].desc;progress()}
+function renderPlans(){$('plans').innerHTML=Object.entries(routines).map(([id,p])=>`<button class="chip ${state.plan===id?'selected':''}" data-plan="${id}" aria-pressed="${state.plan===id}">${escape(p.name)}</button>`).join('');$('planDesc').textContent=routines[state.plan].desc;progress()}
 function progress(){
  const allExercises=session().exercises;
  const ex=state.plan==='vitality'?allExercises.filter(x=>x.id!=='vitality-pelvic'):allExercises;
@@ -754,13 +1019,13 @@ function progress(){
  $('progressText').textContent=`${done}/${all}세트`+(optional?' · 선택 '+optional.sets.filter(z=>z.done).length+'/'+optional.sets.length:'');
  $('progressFill').style.width=all?`${done/all*100}%`:'0%';
 }
-function renderTabs(){let ex=session().exercises;if(state.idx>=ex.length)state.idx=Math.max(0,ex.length-1);$('exerciseCount').textContent=`${ex.length}종목`;$('exTabs').innerHTML=ex.map((x,i)=>`<button data-ex="${i}" class="exchip ${state.idx===i?'active':''}">${escape(movementLabel(x))} <span class="sub">${x.sets.filter(s=>s.done).length}/${x.sets.length}</span></button>`).join('')}
+function renderTabs(){let ex=session().exercises;if(state.idx>=ex.length)state.idx=Math.max(0,ex.length-1);$('exerciseCount').textContent=`${ex.length}종목`;$('exTabs').innerHTML=ex.map((x,i)=>`<button data-ex="${i}" aria-pressed="${state.idx===i}" class="exchip ${state.idx===i?'active':''}">${escape(movementLabel(x))} <span class="sub">${x.sets.filter(s=>s.done).length}/${x.sets.length}</span></button>`).join('')}
 function renderRoutineEditor(){
  const list=$('routineEditList'),s=session(),arr=s.exercises;
  $('routineEditStatus').textContent=db.templates?.[state.plan]?'사용자 기본 루틴 저장됨 · 오늘 변경은 별도':'오늘만 변경 · 기본 루틴 미수정';
  list.innerHTML=arr.length?arr.map((x,i)=>`<div class="routine-edit-item"><button type="button" class="fit19-handle" data-fit19-drag="exercise" aria-label="${escape(movementLabel(x))} 길게 눌러 순서 이동" title="길게 눌러 끌어 이동">≡</button><div class="routine-edit-name">${escape(movementLabel(x))}<small>${x.sets.length}세트 · ${x.sets.filter(v=>v.done).length}세트 완료</small></div><button data-edit="up" data-index="${i}" aria-label="${escape(movementLabel(x))} 위로 이동" ${i===0?'disabled':''}>↑</button><button data-edit="down" data-index="${i}" aria-label="${escape(movementLabel(x))} 아래로 이동" ${i===arr.length-1?'disabled':''}>↓</button><button data-edit="remove" data-index="${i}" class="delete" aria-label="${escape(movementLabel(x))} 삭제">×</button></div>`).join(''):'<p class="hint">운동 목록이 비어 있습니다. 운동을 추가해 주세요.</p>';
 }
-function renderEditor(){let x=session().exercises[state.idx];$('prev').disabled=state.idx===0;$('next').disabled=state.idx>=session().exercises.length-1;if(!x){$('editor').innerHTML='<p class="hint">오늘 운동이 없습니다.</p>';return}let unit=x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회';let rows=x.sets.map((s,i)=>`<div class="set"><div class="setno">${i+1}</div>${x.kind!=='weight'?`<div class="mini" style="text-align:center">${x.kind==='cardio'?'유산소':x.kind==='seconds'?'시간':'맨몸'}</div>`:`<input class="field" type="number" inputmode="decimal" min="0" step="0.01" data-kg="${i}" placeholder="kg" aria-label="${i+1}세트 ${isAssisted(x)?'보조 중량':'중량'}" value="${escape(s.kg)}">`}<input class="field" type="number" inputmode="numeric" min="0" step="1" data-reps="${i}" placeholder="${unit}" aria-label="${i+1}세트 ${unit}" value="${escape(s.reps)}"><button data-done="${i}" class="done ${s.done?'yes':''}" aria-label="${i+1}세트 완료">${s.done?'✓ 완료':'완료'}</button></div>`).join('');$('editor').innerHTML=`<div class="exname" style="overflow-wrap:anywhere">${escape(movementLabel(x))}</div><div class="tags"><span class="tag">${x.sets.length}세트 × ${escape(x.goal)}</span><span class="tag">휴식 ${x.rest?x.rest+'초':'자율'}</span></div>${isAssisted(x)?'<p class="hint">기구의 보조 중량을 입력하세요. 보조가 클수록 동작이 쉬워집니다.</p>':''}<div id="previousHint" class="micro-ref"></div><div class="shead"><span>세트</span><span>${x.kind!=='weight'?'종류':isAssisted(x)?'보조 kg':'중량 kg'}</span><span>${unit}</span><span>완료</span></div><div id="setArea">${rows}</div><div class="twobtn"><button class="btn" id="addSet">＋ 세트</button><button class="btn" id="dropSet" ${x.sets.length<=1?'disabled':''}>－ 마지막 세트</button></div><details class="extra-tools" id="exerciseExtraDetails"><summary>${x.kind==='weight'?'기구 설정 · 빠른 조정 · RIR':x.kind==='body'?'빠른 조정 · RIR':'시간 조정'} (선택)</summary><div id="exerciseHelp"></div></details>
+function renderEditor(){let x=session().exercises[state.idx];$('prev').disabled=state.idx===0;$('next').disabled=state.idx>=session().exercises.length-1;if(!x){$('editor').innerHTML='<p class="hint">오늘 운동이 없습니다.</p>';return}let unit=x.kind==='cardio'?'분':x.kind==='seconds'?'초':'회';let rows=x.sets.map((s,i)=>`<div class="set"><div class="setno">${i+1}</div>${x.kind!=='weight'?`<div class="mini" style="text-align:center">${x.kind==='cardio'?'유산소':x.kind==='seconds'?'시간':'맨몸'}</div>`:`<input class="field" type="number" inputmode="decimal" min="0" step="0.01" data-kg="${i}" placeholder="kg" aria-label="${i+1}세트 ${isAssisted(x)?'보조 중량':'중량'}" value="${escape(s.kg)}">`}<input class="field" type="number" inputmode="numeric" min="0" step="1" data-reps="${i}" placeholder="${unit}" aria-label="${i+1}세트 ${unit}" value="${escape(s.reps)}"><button data-done="${i}" class="done ${s.done?'yes':''}" aria-label="${i+1}세트 완료" aria-pressed="${!!s.done}">${s.done?'✓ 완료':'완료'}</button></div>`).join('');$('editor').innerHTML=`<div class="exname" style="overflow-wrap:anywhere">${escape(movementLabel(x))}</div><div class="tags"><span class="tag">${x.sets.length}세트 × ${escape(x.goal)}</span><span class="tag">휴식 ${x.rest?x.rest+'초':'자율'}</span></div>${isAssisted(x)?'<p class="hint">기구의 보조 중량을 입력하세요. 보조가 클수록 동작이 쉬워집니다.</p>':''}<div id="previousHint" class="micro-ref"></div><div class="shead"><span>세트</span><span>${x.kind!=='weight'?'종류':isAssisted(x)?'보조 kg':'중량 kg'}</span><span>${unit}</span><span>완료</span></div><div id="setArea">${rows}</div><div class="twobtn"><button class="btn" id="addSet">＋ 세트</button><button class="btn" id="dropSet" ${x.sets.length<=1?'disabled':''}>－ 마지막 세트</button></div><details class="extra-tools" id="exerciseExtraDetails"><summary>${x.kind==='weight'?'기구 설정 · 빠른 조정 · RIR':x.kind==='body'?'빠른 조정 · RIR':'시간 조정'} (선택)</summary><div id="exerciseHelp"></div></details>
  <p class="hint">${x.kind==='weight'?'중량·횟수':x.kind==='body'?'횟수':'시간'} 입력 → 완료. 세트마다 자동 저장됩니다.</p>`;
  $('setArea').oninput=e=>{let el=e.target;let idx=el.dataset.kg??el.dataset.reps;if(idx===undefined)return;const s=x.sets[Number(idx)];if(el.dataset.kg!==undefined)s.kg=el.value;if(el.dataset.reps!==undefined)s.reps=el.value;commit()};
  $('setArea').onclick=e=>{let el=e.target.closest('[data-done]');if(!el)return;let i=Number(el.dataset.done),v=x.sets[i];if(!v.done&&(!v.reps||Number(v.reps)<=0)){toast('횟수 또는 시간을 입력해 주세요');return}v.done=!v.done;if(!v.done)delete v.rir;if(x.kind==='weight'&&v.done&&i+1<x.sets.length&&!x.sets[i+1].kg&&v.kg!=='')x.sets[i+1].kg=v.kg;commit();renderTabs();renderEditor();if(v.done&&x.rest&&$('autoTimer').checked){setRest(x.rest);startRest();toast('완료 저장 · 휴식 타이머 시작')}else toast(v.done?'완료 저장':'완료 해제')};
@@ -772,6 +1037,11 @@ function renderEvaluation(){let s=session(),done=s.exercises.flatMap(x=>x.sets).
 function renderAll(){renderPlans();renderTabs();renderEditor();renderRoutineEditor();renderFeedback();let active=session();if(!active.time&&state.date===localDate()){active.time=localTime();save()}$('time').value=active.time||'';let x=session().exercises[state.idx];if(x&&x.rest&&!rest.running)setRest(x.rest)}
 $('date').onchange=e=>{if(!e.target.value)return;state.date=e.target.value;state.plan=suggested(state.date);state.idx=0;renderAll()};$('time').onchange=e=>{session().time=e.target.value;commit()};$('plans').onclick=e=>{let b=e.target.closest('[data-plan]');if(!b)return;state.plan=b.dataset.plan;state.idx=0;renderAll()};$('exTabs').onclick=e=>{let b=e.target.closest('[data-ex]');if(!b)return;state.idx=Number(b.dataset.ex);renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)};
 $('prev').onclick=()=>{if(state.idx>0){state.idx--;renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)}};$('next').onclick=()=>{if(state.idx<session().exercises.length-1){state.idx++;renderTabs();renderEditor();let x=session().exercises[state.idx];if(x?.rest&&!rest.running)setRest(x.rest)}};
+for(const id of ['prev','next','exTabs','plans','date'])$(id).addEventListener(id==='date'?'change':'click',revealChoice);
+for(const id of ['next','prev'])$(id).addEventListener('click',()=>{
+ const editor=$('editor'),rect=editor.getBoundingClientRect();
+ if(rect.top<76||rect.top>window.innerHeight-240)editor.scrollIntoView({block:'start',behavior:'instant'});
+});
 function fmtTime(x){return `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
 const REST_NOTIFY_KEY='fit5_rest_notification_v14';let soundContext=null;
 function restAlertsEnabled(){try{return localStorage.getItem(REST_NOTIFY_KEY)==='yes'}catch(e){return false}}
@@ -1082,10 +1352,11 @@ function renderBody(){
 
 function toggleNav(open){const sheet=$('navOverlay'),willOpen=typeof open==='boolean'?open:sheet.classList.contains('hidden');sheet.classList.toggle('hidden',!willOpen);sheet.setAttribute('aria-hidden',String(!willOpen));$('menuToggle').setAttribute('aria-expanded',String(willOpen));
  const current=state.view==='report'?state.report:state.view;sheet.querySelectorAll('[data-dest]').forEach(b=>b.classList.toggle('selected',b.dataset.dest===current));
+ document.querySelector('.app').inert=willOpen;$('bottom').inert=willOpen;document.body.classList.toggle('f-lock',willOpen);
  if(willOpen)$('navClose').focus();else $('menuToggle').focus();
 }
 $('menuToggle').onclick=()=>toggleNav();$('navClose').onclick=()=>toggleNav(false);$('navBackdrop').onclick=()=>toggleNav(false);
-$('navOverlay').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(!b)return;const to=b.dataset.dest;toggleNav(false);if(['day','week','month'].includes(to))switchView('report',to);else switchView(to)});
+$('navOverlay').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(!b)return;const to=b.dataset.dest;toggleNav(false);if(['day','week','month'].includes(to))switchView('report',to);else if(to==='log'){switchView('log');renderAll();revealChoice()}else switchView(to)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('navOverlay').classList.contains('hidden'))toggleNav(false)});
 
 // FIT5 v1.5 wellness: precise sleep journal and opt-in per-device supplement reminders.
@@ -1182,8 +1453,13 @@ function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle'){cycleUnl
  state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home','cycle'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
  const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취',cycle:'생리 캘린더'}[v];
- $('viewCrumb').innerHTML=`${escape(title||'')} <span>· 아래 메뉴에서 다른 화면 선택</span>`;
- if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();if(v==='cycle')renderCycle();window.scrollTo({top:0,behavior:'smooth'});
+ $('viewCrumb').textContent=title||'';$('viewCrumb').classList.toggle('hidden',v==='home'||v==='log');
+ document.body.dataset.view=v;
+ document.querySelectorAll('#bottom [data-route]').forEach(b=>{
+  if(b.dataset.route===(v==='report'?'week':v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ });
+ $('menuToggle').classList.toggle('f-current',!['home','log','report','protein'].includes(v));
+ if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();if(v==='cycle')renderCycle();if(v==='log')revealChoice();window.scrollTo({top:0,behavior:'instant'});
 }
 function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();const backupData=JSON.parse(JSON.stringify(db));if(!backupData.cycleTracker?.includeInBackup)delete backupData.cycleTracker;let blob=new Blob([JSON.stringify(backupData,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
@@ -1749,28 +2025,30 @@ function fit18DailyWorkout(date){
 function fit18RenderHome(){
  fit18EnsureData();fit18ApplyTheme();
  const today=localDate(),date=new Date(today+'T12:00:00');
- $('fit18TodayDate').textContent=new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(date)+' · 기기에 저장된 기록';
+ $('fit18TodayDate').textContent=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(date);
  const workout=fit18DailyWorkout(today),restDay=date.getDay()===1;
- $('fit18HomeWorkout').textContent=workout.done>0?(workout.total>0&&workout.done>=workout.total?'완료':workout.done+'세트'):(restDay?'회복일':'미시작');
- $('fit18HomeWorkoutDetail').textContent=workout.total>0?workout.done+' / '+workout.total+'세트 완료':(restDay?'월요일 휴식 · 가벼운 회복 가능':routines[suggested(today)]?.name||'오늘 루틴 보기');
+ renderHomePlan(today,date,workout);
+
  const protein=Array.isArray(db.proteinLogs?.[today])?db.proteinLogs[today]:[];
  const grams=protein.reduce((v,x)=>v+(Number(x.grams)||0),0),goal=Number(db.proteinGoal)||125;
  $('fit18HomeProtein').textContent=protein.length?proteinFormat(grams):'미기록';
- $('fit18HomeProteinDetail').textContent=protein.length?'목표 '+proteinFormat(goal)+' · '+Math.round(grams/goal*100)+'% 달성':'목표 '+proteinFormat(goal)+' · 입력 시작';
+ $('fit18HomeProteinDetail').textContent=protein.length?'목표 '+proteinFormat(goal)+' · '+Math.round(grams/goal*100)+'%':'하루 목표 '+proteinFormat(goal);
+ $('fProteinBar').style.width=(goal>0?Math.min(100,Math.max(0,grams/goal*100)):0)+'%';
  const sleep=db.sleepRecords?.[today],sleepMinutes=sleep?wellnessDuration(sleep):null;
  $('fit18HomeSleep').textContent=sleepMinutes!=null?Math.floor(sleepMinutes/60)+'시간 '+String(sleepMinutes%60).padStart(2,'0')+'분':'미기록';
  $('fit18HomeSleepDetail').textContent=sleepMinutes!=null?'만족도 '+(sleep.quality||'—')+'/5 · 기상일 기준':'지난밤 수면시간 기록';
  const due=(db.supplements||[]).filter(x=>supplementAllowed(x,today));
  const taken=due.filter(x=>supplementTaken(x,today)).length;
  $('fit18HomeSupplements').textContent=due.length?taken+' / '+due.length:'예정 없음';
- $('fit18HomeSupplementsDetail').textContent=due.length?('복용 체크 '+taken+'건 · 미체크 '+(due.length-taken)+'건'):'오늘 활성화된 시간표 없음';
+ $('fit18HomeSupplementsDetail').textContent=due.length?(taken===due.length?'오늘 일정 완료':'남은 일정 '+(due.length-taken)+'건'):'오늘 일정 없음';
+ $('fJournalCount').textContent=[protein.length>0,sleepMinutes!=null,taken>0].filter(Boolean).length+' / 3 기록';
  const notes=[];
- if(workout.done>0)notes.push('🏋️ 운동 완료 '+workout.done+'세트를 기록했습니다.');
- else if(restDay)notes.push('🏋️ 월요일은 계획상 회복일입니다. 쉬는 날도 정상적인 일정입니다.');
- else notes.push('🏋️ 오늘 운동 기록은 아직 시작되지 않았습니다.');
- notes.push(protein.length?'🥚 단백질 '+proteinFormat(grams)+' 기록 · 목표 '+proteinFormat(goal):'🥚 먹은 단백질은 기록하지 않으면 알 수 없습니다.');
- notes.push(sleepMinutes!=null?('🌙 수면 '+shortDuration(sleepMinutes)+' 기록'):'🌙 오늘 수면 기록 없음');
- if(due.length)notes.push('💊 영양제 복용 체크 '+taken+' / '+due.length+' · 미체크는 미복용 확정이 아닙니다.');
+ if(workout.done>0)notes.push('운동 완료 '+workout.done+'세트를 기록했습니다.');
+ else if(restDay)notes.push('월요일은 계획상 회복일입니다. 쉬는 날도 정상적인 일정입니다.');
+ else notes.push('오늘 운동 기록은 아직 시작되지 않았습니다.');
+ notes.push(protein.length?'단백질 '+proteinFormat(grams)+' 기록 · 목표 '+proteinFormat(goal):'먹은 단백질은 기록하지 않으면 알 수 없습니다.');
+ notes.push(sleepMinutes!=null?('수면 '+shortDuration(sleepMinutes)+' 기록'):'오늘 수면 기록 없음');
+ if(due.length)notes.push('영양제 복용 체크 '+taken+' / '+due.length+' · 미체크는 미복용 확정이 아닙니다.');
  $('fit18HomeNotes').innerHTML=notes.map(x=>'<div style="padding:7px 0;border-bottom:1px solid #334560">'+escape(x)+'</div>').join('');
  const days=[];for(let i=6;i>=0;i--){const d=new Date(date);d.setDate(d.getDate()-i);days.push(dateFmt(d))}
  const workouts=days.filter(x=>fit18DailyWorkout(x).done>0).length;
@@ -1783,10 +2061,78 @@ function fit18RenderHome(){
   '<p class="hint">미기록일은 단백질 0g, 수면 0시간으로 계산하지 않습니다.</p>';
 }
 $('viewHome').onclick=e=>{
- const b=e.target.closest('[data-fit18-go]');if(b)switchView(b.dataset.fit18Go);
+ const b=e.target.closest('[data-fit18-go]');if(!b)return;const v=b.dataset.fit18Go;
+ if(v==='protein'&&$('proteinDate').value!==localDate()){$('proteinDate').value=localDate();proteinResetForm()}
+ if(v==='sleep')$('sleepDate').value=localDate();
+ if(v==='supplements')$('suppDate').value=localDate();
+ switchView(v);
 };
-$('fit18GoWorkout').onclick=()=>switchView('log');
-$('fit18GoProtein').onclick=()=>switchView('protein');
+$('fit18GoWorkout').onclick=()=>openTodayPlan();
+
+// FIT5 2.2 • route the dashboard to the same session the user sees.
+function homePlan(day){
+ const choices=Object.values(db.sessions||{}).filter(s=>s&&s.date===day&&Object.prototype.hasOwnProperty.call(routines,s.plan)&&
+  s.exercises?.some(e=>e.sets?.some(z=>z.done)));
+ return choices.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0]?.plan||suggested(day);
+}
+function openTodayPlan(chosen){
+ const day=localDate(),plan=chosen||homePlan(day);
+ const same=state.date===day&&state.plan===plan;
+ state.date=day;state.plan=plan;$('date').value=day;
+ const items=session().exercises;
+ if(!same||!items[state.idx]||!items[state.idx].sets.some(z=>!z.done)){
+  state.idx=Math.max(0,items.findIndex(x=>x.id!=='vitality-pelvic'&&x.sets.some(z=>!z.done)));
+ }
+ switchView('log');renderAll();revealChoice();
+}
+function revealChoice(){
+ for(const [id,selected] of [['plans','.selected'],['exTabs','.active']]){
+  const list=$(id),chip=list.querySelector(selected);if(!chip)continue;
+  const frame=list.getBoundingClientRect(),r=chip.getBoundingClientRect();
+  if(r.left<frame.left||r.right>frame.right)list.scrollLeft+=r.left-frame.left-(frame.width-r.width)/2;
+ }
+}
+function renderHomePlan(day,date,workout){
+ const current=homePlan(day),p=routines[current],done=workout.done,finished=done>0&&done===workout.total;
+ const rest=current==='recover',choice=rest&&!done;
+ const list=db.sessions[day+'|'+current]?.exercises||db.templates?.[current]||p.ex;
+ const n=list.filter(x=>x.id!=='vitality-pelvic').length;
+ $('fit18HomeWorkout').textContent=done?(finished?'오늘 운동 완료':'운동 중'):choice?'오늘은 회복일':'오늘의 루틴';
+ $('fPlanName').textContent=p.name;
+ $('fit18HomeWorkoutDetail').textContent=done?'오늘 총 '+done+' / '+workout.total+'세트':choice?'걷기와 스트레칭':(current.startsWith('home')?'집에서':'헬스장')+' · '+n+'종목';
+ $('fStart').textContent=done?(finished?'기록 확인':'이어서 기록'):choice?'루틴 보기':'운동 시작';
+ $('fWorkoutTrack').hidden=!done;
+ $('fWorkoutBar').style.width=(workout.total?Math.min(100,done/workout.total*100):0)+'%';
+ const monday=new Date(date);monday.setDate(date.getDate()-(date.getDay()+6)%7);
+ const completed=new Set(Object.values(db.sessions||{}).filter(s=>s?.exercises?.some(x=>x.sets?.some(z=>z.done))).map(s=>s.date));
+ $('fDays').innerHTML=Array.from('월화수목금토일',(label,i)=>{
+  const d=new Date(monday);d.setDate(monday.getDate()+i);
+  const key=dateFmt(d),logged=completed.has(key),today=day===key;
+  const desc=(d.getMonth()+1)+'월 '+d.getDate()+'일 '+label+'요일'+(logged?', 운동 기록 있음':'')+' 일간 리포트';
+  return '<button type="button" data-day="'+key+'" aria-label="'+desc+'" '+(today?'aria-current="date" ':'')+(logged?'class="logged" ':'')+'><span>'+label+'</span><strong>'+d.getDate()+'</strong><i></i></button>'
+ }).join('');
+}
+$('fDays').onclick=e=>{const b=e.target.closest('[data-day]');if(b){state.reportDate=b.dataset.day;switchView('report','day')}};
+$('fWeekly').onclick=()=>{state.reportDate=localDate();switchView('report','week')};
+$('homeLink').onclick=()=>switchView('home');
+$('saveStatus').onclick=()=>switchView('settings');
+$('bottom').addEventListener('click',e=>{
+ const route=e.target.closest('[data-route]')?.dataset.route;
+ if(route==='week')$('fWeekly').onclick();
+ if(route==='home')switchView('home');
+ if(route==='log'){if(state.date===localDate()){switchView('log');renderAll();revealChoice()}else openTodayPlan()}
+ if(route==='protein'){
+  if($('proteinDate').value!==localDate()){$('proteinDate').value=localDate();proteinResetForm()}
+  switchView('protein');
+ }
+});
+$('navOverlay').addEventListener('keydown',e=>{
+ if(e.key!=='Tab')return;
+ const btns=$('navOverlay').querySelectorAll('.nav-sheet button'),first=btns[0],last=btns[btns.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+
 function fit18FavoritesOrdered(){
  fit18EnsureData();return db.proteinFavorites.slice().sort((a,b)=>(Number(b.useCount)||0)-(Number(a.useCount)||0));
 }
@@ -2281,13 +2627,7 @@ renderEditor=function(){
  tags.insertAdjacentElement('afterend',note);
 
 };
-$('fit20GoVitality').onclick=()=>{
- state.plan='vitality';
- state.idx=0;
- switchView('log');
- renderAll();
- toast('활력 개선 루틴 선택 · 쉬운 강도로 시작하세요');
-};
+$('fit20GoVitality').onclick=()=>openTodayPlan('vitality');
 
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
