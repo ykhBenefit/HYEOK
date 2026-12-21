@@ -161,7 +161,7 @@
 <label class="label" for="reportDate">조회 기준 날짜</label><input id="reportDate" class="field" type="date"><p id="reportIntro" class="hint">완료한 세트만 집계하며 쉬는 날은 실패로 처리하지 않습니다.</p></section>
 <section class="panel"><h2 class="title">핵심 지표</h2><div id="stats" class="statgrid report-statgrid"></div><div id="reportComparison" class="report-compare"></div></section>
 <section class="panel"><details class="insights-accordion" id="fitSmartAnalysis"><summary>🧠 스마트 분석 · 다음 운동 제안</summary><p class="hint">실제 기록의 계산과 규칙에 근거합니다. 건강 진단이나 운동 자세 자동 판별은 아닙니다.</p><div id="fitAnalysisResults"></div></details></section>
-<section class="panel"><h2 class="title" id="reportBreakdownTitle">운동량 상세</h2><div id="reportBreakdown"></div></section>
+<section class="panel"><details class="insights-accordion"><summary>🥚 단백질 섭취 요약</summary><div id="proteinReportSummary"></div></details></section><section class="panel"><h2 class="title" id="reportBreakdownTitle">운동량 상세</h2><div id="reportBreakdown"></div></section>
 <section class="panel"><h2 class="title" id="reportListTitle">운동별 기록</h2><div id="reports"></div></section>
 <section class="panel"><details id="insightDrawer" class="insights-accordion"><summary>📈 성장 그래프 · 근육별 세트 · 운동 달력 · 회복</summary>
 <div class="label">성장 추적할 운동 선택</div><select id="trendExercise" class="field" aria-label="성장 추적 운동 선택"></select>
@@ -971,10 +971,29 @@ function fitInspectBackup(x){
  }
  for(const field of ['bodyComp','sleepRecords','supplementLogs','templates','meta'])if(x[field]!==undefined&&!plain(x[field]))throw Error(field+' 필드 형식이 잘못됐습니다.');
  if(x.supplements!==undefined&&(!Array.isArray(x.supplements)||x.supplements.length>100))throw Error('영양제 목록 형식이 잘못됐습니다.');
- return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,bytes:JSON.stringify(x).length};
+ if(x.proteinGoal!==undefined&&(!Number.isInteger(Number(x.proteinGoal))||Number(x.proteinGoal)<1||Number(x.proteinGoal)>300))throw Error('단백질 목표가 올바르지 않습니다.');
+ let proteinDays=0,proteinEntries=0;
+ if(x.proteinLogs!==undefined){
+  if(!plain(x.proteinLogs))throw Error('단백질 기록 구조가 올바르지 않습니다.');
+  for(const [date,entries] of Object.entries(x.proteinLogs)){
+   if(!validLocalDate(date)||!Array.isArray(entries)||entries.length>80)throw Error('단백질 날짜 또는 기록 개수가 올바르지 않습니다.');
+   proteinDays++;
+   const uniqueIds=new Set();
+   for(const entry of entries){
+    if(!plain(entry)||typeof entry.id!=='string'||entry.id.length>100||!entry.id||
+       uniqueIds.has(entry.id)||typeof entry.name!=='string'||!entry.name.trim()||entry.name.length>65||
+       !Number.isFinite(Number(entry.grams))||Number(entry.grams)<0.1||Number(entry.grams)>300||
+       (entry.time&&toMinute(entry.time)===null))throw Error('단백질 개별 기록이 올바르지 않습니다.');
+    uniqueIds.add(entry.id);proteinEntries++;
+   }
+  }
+  if(proteinDays>15000||proteinEntries>200000)throw Error('단백질 기록이 너무 많습니다.');
+ }
+
+ return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,proteinDays,proteinEntries,bytes:JSON.stringify(x).length};
 }
 function fitBackupSummary(r){
- return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
+ return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n단백질 '+(r.proteinEntries||0)+'건 ('+(r.proteinDays||0)+'일)\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
 }
 function fitLegacySessions(records){
  const mapped={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'},out={};
@@ -996,6 +1015,16 @@ function fitSafeMerge(x,r){
  if(x.sleepRecords){if(!next.sleepRecords)next.sleepRecords={};for(const [d,v] of Object.entries(x.sleepRecords)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!v||typeof v!=='object'||Array.isArray(v))throw Error('수면 기록 구조가 잘못됐습니다.');next.sleepRecords[d]=v}}
  if(x.supplements){next.supplements=x.supplements.filter(z=>z&&typeof z.id==='string'&&typeof z.name==='string'&&typeof z.time==='string'&&Array.isArray(z.days))}
  if(x.supplementLogs){if(!next.supplementLogs)next.supplementLogs={};for(const [k,v] of Object.entries(x.supplementLogs))if(!['__proto__','constructor','prototype'].includes(k))next.supplementLogs[k]=v}
+ if(x.proteinGoal!==undefined)next.proteinGoal=Number(x.proteinGoal);
+ if(x.proteinLogs){
+  if(!next.proteinLogs||typeof next.proteinLogs!=='object'||Array.isArray(next.proteinLogs))next.proteinLogs={};
+  for(const [date,incoming] of Object.entries(x.proteinLogs)){
+   const existing=Array.isArray(next.proteinLogs[date])?next.proteinLogs[date]:[];
+   const merged=new Map(existing.map(e=>[e.id,e]));
+   for(const e of incoming)merged.set(e.id,{id:e.id,name:e.name,grams:Number(e.grams),time:e.time||'',createdAt:e.createdAt||''});
+   next.proteinLogs[date]=[...merged.values()];
+  }
+ }
  return next;
 }
 async function fitReadBackup(file){
@@ -1017,8 +1046,8 @@ $('import').onchange=async e=>{
  try{
   const {x,result}=await fitReadBackup(file);
   if(!confirm('백업 검사 결과\n\n'+fitBackupSummary(result)+'\n\n검증된 기록만 현재 앱에 합칠까요?'))return;
-  const next=fitSafeMerge(x,result);db=next;ensureWellness();normalizeBodyCompStore();db.version=8;save();
-  renderAll();report();renderSleep();renderSupplements();renderBody();checkBackup();toast('검사 후 백업 복원 완료');
+  const next=fitSafeMerge(x,result);db=next;ensureWellness();ensureProteinStore();normalizeBodyCompStore();db.version=9;save();
+  renderAll();report();renderSleep();renderSupplements();renderProtein();renderBody();checkBackup();toast('검사 후 백업 복원 완료');
  }catch(err){toast('백업 복원 실패 · 원본 유지');alert('백업을 복원할 수 없습니다.\n'+err.message)}
  finally{e.target.value=''}
 };
