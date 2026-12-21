@@ -1613,6 +1613,123 @@ renderInsights=function(){
  });
 };
 
+
+// FIT5 V1.8.1 — manual supplement display order, preserving the old time order on first upgrade.
+function fit19EnsureSuppOrder(){
+ ensureWellness();
+ if(db.meta.supplementManualOrderV181===true)return;
+ db.supplements=db.supplements.map((item,index)=>({item,index}))
+  .sort((a,b)=>String(a.item.time||'').localeCompare(String(b.item.time||''))||a.index-b.index)
+  .map(entry=>entry.item);
+ db.meta.supplementManualOrderV181=true;save();
+}
+function fit19MoveExercise(from,to){
+ const exercises=session().exercises;
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||from<0||to<0||from>=exercises.length||to>=exercises.length)return false;
+ const selected=exercises[state.idx],moved=exercises.splice(from,1)[0];
+ exercises.splice(to,0,moved);
+ state.idx=Math.max(0,exercises.indexOf(selected));
+ commit();renderAll();
+ toast('운동 순서 저장 · 기본 루틴은 별도 저장');
+ return true;
+}
+function fit19MoveSupplement(from,to){
+ fit19EnsureSuppOrder();
+ const items=db.supplements;
+ if(!Number.isInteger(from)||!Number.isInteger(to)||from===to||from<0||to<0||from>=items.length||to>=items.length)return false;
+ items.splice(to,0,items.splice(from,1)[0]);
+ save();renderSupplements();
+ toast('영양제 목록 순서 저장 · 알림 시간 그대로');
+ return true;
+}
+// Long-press gesture with Pointer Events. The handle alone disables touch scrolling;
+// the remaining row remains scrollable and all traditional move buttons still work.
+function fit19ConnectDrag(root,rowSelector,handleType,onReorder){
+ if(!root)return;
+ const rows=()=>Array.from(root.children).filter(el=>el.matches(rowSelector));
+ let drag=null,hold=null;
+ const clearHold=()=>{if(hold!==null){clearTimeout(hold);hold=null}};
+ function restore(d){
+  for(const item of d.initialNodes)if(item.parentElement===root)root.appendChild(item);
+ }
+ function removeGhost(d){
+  if(d.ghost){d.ghost.remove();d.ghost=null}
+  d.item.classList.remove('fit19-placeholder');
+  document.body.classList.remove('fit19-dragging');
+ }
+ function finish(accept){
+  if(!drag)return;
+  const d=drag;drag=null;clearHold();
+  if(d.scrollTimer){clearInterval(d.scrollTimer);d.scrollTimer=null}
+  if(!d.started)return;
+  const newIndex=rows().indexOf(d.item);
+  if(!accept)restore(d);
+  removeGhost(d);
+  if(accept&&newIndex!==d.startIndex&&newIndex>=0)onReorder(d.startIndex,newIndex);
+ }
+ function positionGhost(d){
+  if(d.ghost)d.ghost.style.transform='translate3d(0,'+(d.y-d.startY)+'px,0)';
+ }
+ function adjustPlacement(d){
+  const others=rows().filter(el=>el!==d.item);
+  const next=others.find(el=>{
+   const r=el.getBoundingClientRect();
+   return d.y < r.top+r.height*.5;
+  });
+  if(next)root.insertBefore(d.item,next);
+  else root.appendChild(d.item);
+ }
+ function autoScroll(d){
+  if(!d.started)return;
+  const height=window.innerHeight||document.documentElement.clientHeight||800;
+  const speed=d.y<95?-14:d.y>height-108?14:0;
+  if(speed){window.scrollBy(0,speed);adjustPlacement(d)}
+ }
+ function activate(d){
+  if(drag!==d||d.started||!d.item.isConnected)return;
+  d.started=true;
+  const rect=d.item.getBoundingClientRect(),ghost=d.item.cloneNode(true);
+  ghost.classList.add('fit19-ghost');
+  ghost.style.left=rect.left+'px';ghost.style.top=rect.top+'px';
+  ghost.style.width=rect.width+'px';ghost.style.height=Math.min(rect.height,130)+'px';
+  ghost.style.margin='0';
+  d.ghost=ghost;document.body.appendChild(ghost);
+  d.item.classList.add('fit19-placeholder');document.body.classList.add('fit19-dragging');
+  positionGhost(d);
+  d.scrollTimer=setInterval(()=>autoScroll(d),65);
+ }
+ root.addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('[data-fit19-drag="'+handleType+'"]');
+  if(!handle||!root.contains(handle)||e.button!==0||drag)return;
+  const item=handle.closest(rowSelector);
+  if(!item||item.parentElement!==root)return;
+  const list=rows(),index=list.indexOf(item);
+  if(index<0||list.length<2)return;
+  drag={pointerId:e.pointerId,item,startIndex:index,initialNodes:list,
+   startX:e.clientX,startY:e.clientY,y:e.clientY,started:false,ghost:null,scrollTimer:null};
+  const current=drag;hold=setTimeout(()=>{hold=null;activate(current)},390);
+ });
+ window.addEventListener('pointermove',e=>{
+  if(!drag||drag.pointerId!==e.pointerId)return;
+  const d=drag;d.y=e.clientY;
+  if(!d.started){
+   if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>14)finish(false);
+   return;
+  }
+  if(e.cancelable)e.preventDefault();
+  positionGhost(d);adjustPlacement(d);
+ },{passive:false});
+ window.addEventListener('pointerup',e=>{if(drag&&drag.pointerId===e.pointerId)finish(true)});
+ window.addEventListener('pointercancel',e=>{if(drag&&drag.pointerId===e.pointerId)finish(false)});
+ window.addEventListener('blur',()=>finish(false));
+ root.addEventListener('contextmenu',e=>{
+  if(e.target.closest('[data-fit19-drag="'+handleType+'"]'))e.preventDefault();
+ });
+}
+// Bind only once to the stable parent containers. Their child rows may re-render freely.
+fit19ConnectDrag($('routineEditList'),'.routine-edit-item','exercise',fit19MoveExercise);
+fit19ConnectDrag($('suppList'),'.supp-item','supplement',fit19MoveSupplement);
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
 $('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
