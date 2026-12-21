@@ -1843,6 +1843,214 @@ function fit19ConnectDrag(root,rowSelector,handleType,onReorder){
 fit19ConnectDrag($('routineEditList'),'.routine-edit-item','exercise',fit19MoveExercise);
 fit19ConnectDrag($('suppList'),'.supp-item','supplement',fit19MoveSupplement);
 
+
+// FIT5 V1.9 — opt-in third-party menstrual journal. Never place actual entries in repository code.
+const CYCLE_SYMPTOMS={cramp:'복통·생리통',fatigue:'피로',headache:'두통',mood:'기분 변화',backpain:'허리 통증',other:'기타 증상'};
+const CYCLE_FLOWS={light:'적음',medium:'보통',heavy:'많음',varies:'변동 있음'};
+let cycleUnlocked=false,cycleEditingId=null,cycleViewMonth=localDate().slice(0,7);
+function ensureCycle(write=false){
+ let changed=false;
+ if(!db.cycleTracker||typeof db.cycleTracker!=='object'||Array.isArray(db.cycleTracker)){
+  db.cycleTracker={enabled:false,includeInBackup:false,baseLength:28,periods:[]};changed=true;
+ }
+ const c=db.cycleTracker;
+ if(!Array.isArray(c.periods)){c.periods=[];changed=true}
+ if(!Number.isInteger(Number(c.baseLength))||Number(c.baseLength)<15||Number(c.baseLength)>60){c.baseLength=28;changed=true}
+ if(typeof c.enabled!=='boolean'){c.enabled=false;changed=true}
+ if(typeof c.includeInBackup!=='boolean'){c.includeInBackup=false;changed=true}
+ if(write&&changed)save();
+ return c;
+}
+function cycleDayNumber(date){
+ if(!validLocalDate(date))return null;
+ return Date.UTC(Number(date.slice(0,4)),Number(date.slice(5,7))-1,Number(date.slice(8,10)))/86400000;
+}
+function cycleDayDiff(start,end){return cycleDayNumber(end)-cycleDayNumber(start)}
+function cycleShift(date,delta){
+ const day=cycleDayNumber(date);if(day===null)return null;
+ const d=new Date((day+delta)*86400000);
+ return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+}
+function cycleRecords(){return ensureCycle().periods.slice().sort((a,b)=>a.start.localeCompare(b.start))}
+function cyclePrediction(){
+ const periods=cycleRecords();if(!periods.length)return null;
+ const last=periods.at(-1),intervals=[];
+ for(let i=1;i<periods.length;i++){
+  const gap=cycleDayDiff(periods[i-1].start,periods[i].start);
+  if(gap>=15&&gap<=60)intervals.push(gap);
+ }
+ const recent=intervals.slice(-6),nominal=Number(ensureCycle().baseLength)||28;
+ const avg=recent.length?Math.round(recent.reduce((a,b)=>a+b,0)/recent.length):nominal;
+ const variation=recent.length>1?Math.max(...recent)-Math.min(...recent):0;
+ const range=recent.length>=2?Math.max(3,Math.min(12,Math.ceil(variation/2)+3)):5;
+ const predicted=cycleShift(last.start,avg);
+ if(!predicted)return null;
+ const forecastDaysOld=cycleDayDiff(predicted,localDate());
+ return {avg,range,source:recent.length,variation,last,predicted,lower:cycleShift(predicted,-range),upper:cycleShift(predicted,range),overdue:forecastDaysOld>0};
+}
+function cycleResetForm(date=localDate()){
+ cycleEditingId=null;
+ $('cycleStart').value=validLocalDate(date)?date:localDate();
+ $('cycleEnd').value='';$('cycleFlow').value='';$('cycleMemo').value='';
+ $('cycleSymptoms').querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=false);
+ $('cycleSave').textContent='기록 저장';$('cycleDelete').classList.add('hidden');
+}
+function cycleFillForm(rec){
+ cycleEditingId=rec.id;
+ $('cycleStart').value=rec.start;$('cycleEnd').value=rec.end||'';
+ $('cycleFlow').value=rec.flow||'';$('cycleMemo').value=rec.note||'';
+ $('cycleSymptoms').querySelectorAll('input[type="checkbox"]').forEach(x=>x.checked=(rec.symptoms||[]).includes(x.value));
+ $('cycleSave').textContent='변경 저장';$('cycleDelete').classList.remove('hidden');
+}
+function cycleStatsRender(){
+ const info=cyclePrediction();
+ $('cycleAvg').textContent=info?info.avg+'일':'—';
+ if(!info){
+  $('cycleNext').textContent='기록 필요';
+  $('cycleEstimateNote').textContent='실제 생리 시작일을 기록하면 다음 시작일의 참고 예상 범위가 표시됩니다. 배란·피임 판단용이 아닙니다.';
+  return;
+ }
+ $('cycleNext').textContent=info.predicted.slice(5).replace('-','/')+' 전후';
+ let note='예상 시작 범위 '+info.lower+' ~ '+info.upper+' · ';
+ if(!info.source)note+='실제 주기 간격이 없어 '+info.avg+'일 기본 설정을 적용한 임시 추정입니다.';
+ else if(info.source===1)note+='기록된 주기 간격이 1개라 오차가 클 수 있습니다.';
+ else note+='최근 주기 간격 '+info.source+'개를 바탕으로 계산했습니다.';
+ if(info.variation>=10)note+=' 최근 주기 변동이 커서 신뢰도가 낮습니다.';
+ if(info.overdue)note+=' 예상일이 지났습니다. 새 출혈 기록 여부와 개인 상황을 확인하세요.';
+ $('cycleEstimateNote').textContent=note+' 임신 가능성이나 피임 가능일은 이 달력으로 판단할 수 없습니다.';
+}
+function cycleMonthData(month){
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return [];
+ const [year,m]=month.split('-').map(Number);
+ const first=new Date(Date.UTC(year,m-1,1)),offset=first.getUTCDay();
+ const dayCount=new Date(Date.UTC(year,m,0)).getUTCDate();
+ const periods=cycleRecords(),prediction=cyclePrediction(),today=localDate();
+ const days=Array.from({length:offset},()=>({blank:true}));
+ for(let d=1;d<=dayCount;d++){
+  const day=month+'-'+String(d).padStart(2,'0');
+  const actual=periods.find(p=>day>=p.start&&day<=(p.end||p.start));
+  const predicted=prediction&&day>=prediction.lower&&day<=prediction.upper&&!actual&&day>prediction.last.start;
+  days.push({day,d,actual:actual||null,predicted:!!predicted,today:day===today});
+ }
+ return days;
+}
+function cycleCalendarRender(){
+ const [y,m]=cycleViewMonth.split('-').map(Number);
+ $('cycleMonthTitle').textContent=y+'년 '+m+'월';
+ const headers=['일','월','화','수','목','금','토'].map(x=>'<div class="cyc-weeklabel">'+x+'</div>');
+ const cells=cycleMonthData(cycleViewMonth).map(x=>{
+  if(x.blank)return '<div aria-hidden="true"></div>';
+  const type=x.actual?' 실제 생리 기록':x.predicted?' 시작 예상 범위':'';
+  const aria=x.day+type+(x.today?' 오늘':'');
+  return '<button type="button" class="cyc-day'+(x.actual?' actual':'')+(x.predicted?' forecast':'')+(x.today?' today':'')+
+   (cycleEditingId&&cycleRecords().some(p=>p.id===cycleEditingId&&x.day===p.start)?' selected':'')+
+   '" data-cycle-day="'+x.day+'" aria-label="'+escape(aria)+'">'+x.d+
+   '<small>'+(x.actual?'기록':x.predicted?'예상':x.today?'오늘':'&nbsp;')+'</small></button>';
+ });
+ $('cycleCalendar').innerHTML=headers.join('')+cells.join('');
+}
+function cycleHistoryRender(){
+ const periods=cycleRecords().reverse().slice(0,24);
+ $('cycleHistory').innerHTML=periods.length?periods.map(p=>{
+  const duration=p.end?cycleDayDiff(p.start,p.end)+1:null;
+  const tags=(p.symptoms||[]).map(x=>CYCLE_SYMPTOMS[x]).filter(Boolean).join(' · ');
+  return '<div class="cyc-history-row"><div><strong>'+escape(p.start)+' ~ '+escape(p.end||'진행 중 / 종료 미기록')+'</strong><small>'+
+   (duration?duration+'일':'종료일 미기록')+' · '+(CYCLE_FLOWS[p.flow]||'출혈량 미기록')+
+   (tags?' · '+escape(tags):'')+'</small></div><button type="button" class="btn small" data-cycle-edit="'+escape(p.id)+'">수정</button></div>';
+ }).join(''):'<p class="hint">아직 입력된 생리 기록이 없습니다. 당사자의 동의를 받은 기록만 추가하세요.</p>';
+}
+function renderCycle(){
+ const c=ensureCycle(),gate=$('cycleGate'),shield=$('cycleShield'),content=$('cycleContent');
+ gate.classList.toggle('hidden',c.enabled);
+ shield.classList.toggle('hidden',!c.enabled||cycleUnlocked);
+ content.classList.toggle('hidden',!c.enabled||!cycleUnlocked);
+ if(!c.enabled||!cycleUnlocked)return;
+ $('cycleBaseLength').value=c.baseLength;
+ $('cycleIncludeBackup').checked=!!c.includeInBackup;
+ cycleStatsRender();cycleCalendarRender();cycleHistoryRender();
+}
+$('cycleEnable').onclick=()=>{
+ if(!$('cycleConsent').checked){toast('당사자의 동의 확인이 필요합니다');return}
+ const c=ensureCycle();c.enabled=true;cycleUnlocked=true;save();cycleResetForm();renderCycle();
+};
+$('cycleReveal').onclick=()=>{cycleUnlocked=true;cycleResetForm();renderCycle()};
+$('cycleHide').onclick=()=>{cycleUnlocked=false;renderCycle()};
+$('cycleMonthPrev').onclick=()=>{
+ const [y,m]=cycleViewMonth.split('-').map(Number);
+ const d=new Date(Date.UTC(y,m-2,1));cycleViewMonth=d.toISOString().slice(0,7);cycleCalendarRender();
+};
+$('cycleMonthNext').onclick=()=>{
+ const [y,m]=cycleViewMonth.split('-').map(Number);
+ const d=new Date(Date.UTC(y,m,1));cycleViewMonth=d.toISOString().slice(0,7);cycleCalendarRender();
+};
+$('cycleToday').onclick=()=>{cycleViewMonth=localDate().slice(0,7);cycleCalendarRender()};
+$('cycleCalendar').onclick=e=>{
+ const b=e.target.closest('[data-cycle-day]');if(!b)return;
+ const day=b.dataset.cycleDay,rec=cycleRecords().find(p=>day>=p.start&&day<=(p.end||p.start));
+ if(rec)cycleFillForm(rec);else cycleResetForm(day);
+ cycleCalendarRender();
+ $('cycleStart').scrollIntoView({block:'center',behavior:'smooth'});
+};
+$('cycleHistory').onclick=e=>{
+ const b=e.target.closest('[data-cycle-edit]');if(!b)return;
+ const rec=cycleRecords().find(p=>p.id===b.dataset.cycleEdit);
+ if(!rec)return;
+ cycleFillForm(rec);cycleViewMonth=rec.start.slice(0,7);cycleCalendarRender();
+ $('cycleStart').scrollIntoView({block:'center',behavior:'smooth'});
+};
+$('cycleSave').onclick=()=>{
+ if(!ensureCycle().enabled||!cycleUnlocked)return;
+ const start=$('cycleStart').value,end=$('cycleEnd').value,note=$('cycleMemo').value.trim(),
+  flow=$('cycleFlow').value,symptoms=Array.from($('cycleSymptoms').querySelectorAll('input:checked')).map(x=>x.value);
+ if(!validLocalDate(start)||(end&&!validLocalDate(end))||start>localDate()||
+   (end&&(end<start||end>localDate()||cycleDayDiff(start,end)>30))||
+   !Object.prototype.hasOwnProperty.call({...CYCLE_FLOWS,'':true},flow)||
+   note.length>300||symptoms.some(x=>!Object.prototype.hasOwnProperty.call(CYCLE_SYMPTOMS,x))){
+  toast('시작·종료 날짜, 출혈량, 메모를 확인하세요');return;
+ }
+ const list=ensureCycle().periods;
+ const overlapping=list.some(p=>p.id!==cycleEditingId&&start<=(p.end||p.start)&&(end||start)>=p.start);
+ const duplicateStart=list.some(p=>p.id!==cycleEditingId&&p.start===start);
+ if(overlapping||duplicateStart){toast('이미 기록된 생리 기간과 날짜가 겹칩니다');return}
+ const previous=list.find(x=>x.id===cycleEditingId);
+ const item={id:previous?.id||'cyc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),
+  start,end,flow,symptoms,note,updatedAt:new Date().toISOString()};
+ if(previous)Object.assign(previous,item);
+ else{
+  if(list.length>=500){toast('최대 500개 기록까지 저장할 수 있습니다');return}
+  list.push(item);
+ }
+ save();cycleViewMonth=start.slice(0,7);cycleResetForm(start);renderCycle();toast('생리 기록 저장 완료');
+};
+$('cycleClearForm').onclick=()=>{cycleResetForm();cycleCalendarRender()};
+$('cycleDelete').onclick=()=>{
+ if(!cycleEditingId)return;
+ const c=ensureCycle(),p=c.periods.find(x=>x.id===cycleEditingId);if(!p)return;
+ if(!confirm(p.start+' 생리 기록을 삭제할까요?'))return;
+ c.periods=c.periods.filter(x=>x.id!==p.id);save();cycleResetForm();renderCycle();toast('해당 기록 삭제 완료');
+};
+$('cycleBaseSave').onclick=()=>{
+ const v=Number($('cycleBaseLength').value);
+ if(!Number.isInteger(v)||v<15||v>60){toast('기본 주기를 15~60일 사이의 정수로 입력하세요');return}
+ const c=ensureCycle();c.baseLength=v;save();renderCycle();toast('임시 주기 기준 변경');
+};
+$('cycleIncludeBackup').onchange=e=>{
+ const c=ensureCycle();
+ if(e.target.checked&&!confirm('JSON 백업 파일은 암호화되지 않습니다. 생리 시작일·증상·메모를 FIT5 전체 백업에 포함할까요?')){
+  e.target.checked=false;return;
+ }
+ c.includeInBackup=!!e.target.checked;save();
+ toast(c.includeInBackup?'민감 정보 백업 포함 설정':'일반 백업에서 생리 기록 제외');
+};
+$('cycleEraseAll').onclick=()=>{
+ const count=ensureCycle().periods.length;
+ if(!confirm('생리 기록 '+count+'건과 설정을 삭제하고 기능을 끌까요? 이 기기에서 복구할 수 없습니다.'))return;
+ if(!confirm('최종 확인: 모든 생리 기록을 삭제하시겠습니까?'))return;
+ db.cycleTracker={enabled:false,includeInBackup:false,baseLength:28,periods:[]};
+ cycleUnlocked=false;cycleEditingId=null;$('cycleConsent').checked=false;
+ save();renderCycle();toast('기기 내 생리 기록과 설정 삭제 완료');
+};
+
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').classList.add('show')});
 $('installApp').onclick=async()=>{if(!installPrompt){toast('브라우저 메뉴에서 앱 설치를 선택하세요');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').classList.remove('show')};
