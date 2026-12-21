@@ -137,12 +137,88 @@
 .protein-week-fill{width:100%;min-height:2px;border-radius:5px;background:var(--mint)}
 .protein-week-day small{display:block;margin-top:4px;font-size:10px}
 @media(max-width:360px){.protein-presets{gap:6px}.protein-presets button{font-size:12px}.protein-row{gap:5px}.protein-stat strong{font-size:17px}}
+
+/* FIT5 V1.8 — functional color, not visual noise */
+:root{--fit18-blue:#85b9ff;--fit18-coral:#ff9f91;--fit18-violet:#c4a3ff;--fit18-amber:#ffd08a;--fit18-green:#7fe4bd}
+body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,154,.13),transparent 85%),var(--bg)}
+.head{box-shadow:0 5px 18px #03081424}
+.panel{box-shadow:0 7px 22px #04091216}
+.fit18-home-hero{padding:16px 14px;background:linear-gradient(145deg,#1d2b48,#18253b 68%,#19313a);border:1px solid #496584}
+.fit18-kicker{font-size:11px;font-weight:800;color:var(--fit18-blue);letter-spacing:.07em}
+.fit18-home-heading{font-size:23px;line-height:1.2;letter-spacing:-.025em;font-weight:900;margin:6px 0}
+.fit18-home-hint{color:#c5d4e7;font-size:12px;line-height:1.6;margin:6px 0 0}
+.fit18-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.fit18-tile{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;min-height:128px;border-radius:15px;border:1px solid #45546f;padding:12px 11px;color:var(--txt);background:var(--panel2);gap:7px;transition:transform .12s ease,border-color .12s ease}
+.fit18-tile:active{transform:scale(.987)}
+.fit18-tile:focus-visible,.fit18-swatches button:focus-visible,.fit18-fav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fit18-tile.workout{background:linear-gradient(155deg,#322d3f,#2a2840);border-color:#855a68;--fit18-category:var(--fit18-coral)}
+.fit18-tile.protein{background:linear-gradient(155deg,#343126,#302d2a);border-color:#776141;--fit18-category:var(--fit18-amber)}
+.fit18-tile.sleep{background:linear-gradient(155deg,#302c48,#2a2940);border-color:#735b9a;--fit18-category:var(--fit18-violet)}
+.fit18-tile.supplements{background:linear-gradient(155deg,#22373a,#23343d);border-color:#427a79;--fit18-category:var(--fit18-green)}
+.fit18-tile-label{font-size:12px;color:#c9d5e6;font-weight:700;display:flex;align-items:center;gap:6px}
+.fit18-tile-label i{width:7px;height:7px;flex:none;border-radius:100%;background:var(--fit18-category)}
+.fit18-tile strong{font-size:20px;line-height:1.15;font-weight:900;letter-spacing:-.02em;color:var(--fit18-category);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fit18-tile-detail{font-size:11px;color:#c0cadb;line-height:1.42}
+.fit18-home-actions{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.fit18-home-actions button{flex:1;min-width:0}
+.fit18-panel-caption{font-size:11px;color:#b0bdd2;margin:0 0 9px}
+.fit18-swatches{display:flex;gap:8px;flex-wrap:wrap}
+.fit18-swatches button{width:42px;height:42px;border-radius:13px;border:2px solid transparent;background:#2e3b51;display:flex;align-items:center;justify-content:center;padding:6px}
+.fit18-swatches button span{width:22px;height:22px;border-radius:8px;background:var(--swatch);display:block}
+.fit18-swatches button.selected{border-color:#fff;background:#34455e}
+.fit18-swatches button.selected::after{content:'✓';position:absolute;color:#101f2b;font-size:13px;font-weight:900}
+.fit18-swatches button{position:relative}
+.fit18-fav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fit18-fav button{min-width:0;min-height:63px;border:1px solid #56617b;background:#2a3549;color:var(--txt);border-radius:13px;padding:9px 10px;text-align:left;font-weight:800;font-size:13px;overflow-wrap:anywhere}
+.fit18-fav button small{color:var(--mint);display:block;margin-top:4px;font-size:11px}
+.fit18-fav-list{display:grid;gap:7px;margin-top:10px}
+.fit18-fav-row{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fit18-fav-row>div{flex:1;min-width:0}.fit18-fav-row strong{font-size:13px;display:block;overflow-wrap:anywhere}.fit18-fav-row small{display:block;font-size:11px;color:var(--muted)}
+.fit18-fav-row button{min-height:36px;padding:5px 8px}
+.fit18-recent{display:flex;gap:7px;flex-wrap:wrap}
+.fit18-recent button{min-height:39px;border:1px solid #52647f;border-radius:10px;background:#27364a;color:var(--txt);padding:6px 9px;font-size:11px;max-width:100%}
+.fit18-muscle-dot{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:5px;vertical-align:middle}
+.fit18-muscletag{display:inline-flex;gap:5px;align-items:center;padding:4px 9px;margin:6px 0;border-radius:99px;font-weight:800;font-size:11px;background:color-mix(in srgb,var(--fit18-muscle) 17%,#27344a);border:1px solid color-mix(in srgb,var(--fit18-muscle) 48%,#34445f);color:var(--fit18-muscle)}
+.fit18-ex-name{border-left:4px solid var(--fit18-muscle);padding-left:9px;border-radius:3px}
+@media(max-width:355px){.fit18-tile{padding:10px 9px;min-height:118px}.fit18-tile strong{font-size:17px}.fit18-home-heading{font-size:21px}.fit18-fav button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fit18-tile{transition:none}}
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.7</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.8</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
 <div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
 <div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
 <section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
 <div class="view-crumb" id="viewCrumb">운동 기록 <span>· 아래 메뉴에서 보고서 선택</span></div>
+
+<div id="viewHome" class="hidden">
+ <section class="panel fit18-home-hero">
+  <div class="fit18-kicker">FIT5 PERSONAL WELLNESS</div>
+  <h2 class="fit18-home-heading">오늘의 컨디션</h2>
+  <p id="fit18TodayDate" class="fit18-home-hint">오늘의 운동·영양·회복 기록을 한눈에 확인합니다.</p>
+  <div class="fit18-dashboard-grid">
+   <button type="button" class="fit18-tile workout" data-fit18-go="log"><span class="fit18-tile-label"><i></i>🏋️ 운동</span><strong id="fit18HomeWorkout">—</strong><span class="fit18-tile-detail" id="fit18HomeWorkoutDetail">운동 기록 보기</span></button>
+   <button type="button" class="fit18-tile protein" data-fit18-go="protein"><span class="fit18-tile-label"><i></i>🥚 단백질</span><strong id="fit18HomeProtein">—</strong><span class="fit18-tile-detail" id="fit18HomeProteinDetail">목표 125g</span></button>
+   <button type="button" class="fit18-tile sleep" data-fit18-go="sleep"><span class="fit18-tile-label"><i></i>🌙 수면</span><strong id="fit18HomeSleep">—</strong><span class="fit18-tile-detail" id="fit18HomeSleepDetail">기상일 기준 기록</span></button>
+   <button type="button" class="fit18-tile supplements" data-fit18-go="supplements"><span class="fit18-tile-label"><i></i>💊 영양제</span><strong id="fit18HomeSupplements">—</strong><span class="fit18-tile-detail" id="fit18HomeSupplementsDetail">오늘 복용 현황</span></button>
+  </div>
+  <div class="fit18-home-actions">
+   <button type="button" id="fit18GoWorkout" class="btn primary">운동 기록 시작</button>
+   <button type="button" id="fit18GoProtein" class="btn">단백질 기록</button>
+  </div>
+  <p class="fit18-home-hint">기록이 없는 항목은 '미기록'으로 표시합니다. 수면·영양 섭취 여부를 추측하지 않습니다.</p>
+ </section>
+ <section class="panel">
+  <div class="row between"><h2 class="title" style="margin:0">오늘의 확인 사항</h2><span class="mini">나만의 체크리스트</span></div>
+  <div id="fit18HomeNotes" class="hint" style="margin-top:11px"></div>
+ </section>
+ <section class="panel">
+  <div class="row between"><h2 class="title" style="margin:0">🎨 앱 포인트 컬러</h2><span id="fit18ThemeName" class="mini">민트</span></div>
+  <p class="fit18-panel-caption">배경을 어둡게 유지하고 강조 색상만 바꿉니다. 운동 부위별 색상은 고정되어 구분하기 쉽습니다.</p>
+  <div id="fit18HomeThemes" class="fit18-swatches" role="group" aria-label="앱 포인트 색상 선택"></div>
+ </section>
+ <section class="panel"><details>
+  <summary>이번 주 간단 요약</summary><div id="fit18HomeWeek" class="hint" style="margin-top:12px"></div>
+ </details></section>
+</div>
 <div id="viewLog"><section class="panel"><div class="row between"><h2 class="title" style="margin:0">운동 종목</h2><span id="exerciseCount" class="mini"></span></div><div id="exTabs" class="exchips"></div>
 <details id="routineEdit" class="routine-edit"><summary>✎ 운동 목록 편집 (선택)</summary>
 <p class="hint">변경은 현재 날짜·운동 부위에만 적용됩니다. 다음에도 사용하려면 아래의 '기본 루틴에 저장'을 누르세요.</p>
@@ -233,6 +309,24 @@
  <p class="hint">음식·제품의 실제 단백질 함량을 기준으로 입력해 주세요. 단백질 양만 집계하며 총 열량은 계산하지 않습니다.</p>
  </details>
 </section>
+
+<section class="panel" id="fit18FavoriteSection">
+ <div class="row between"><h2 class="title" style="margin:0">⭐ 나만의 음식 즐겨찾기</h2><span class="mini">원터치 기록</span></div>
+ <p class="hint">실제 제품의 단백질 함량으로 수정해 사용하세요. 많이 입력한 음식이 앞에 나타납니다.</p>
+ <div id="fit18FavoriteQuick" class="fit18-fav"></div>
+ <details id="fit18FavoriteManager" class="extra-tools" style="margin-top:10px">
+  <summary>즐겨찾기 등록 · 수정</summary>
+  <label class="label" for="fit18FavoriteName">제품·음식 이름</label><input id="fit18FavoriteName" class="field" maxlength="65" placeholder="예: 성풍 ISP 1스쿱">
+  <div class="wellness-grid" style="margin-top:9px">
+   <label>단백질(g)<input id="fit18FavoriteGrams" class="field" type="number" inputmode="decimal" step="0.1" min="0.1" max="300" placeholder="예: 30"></label>
+   <label>메모(선택)<input id="fit18FavoriteNote" class="field" maxlength="100" placeholder="예: 제품 40g 기준"></label>
+  </div>
+  <div class="twobtn"><button id="fit18FavoriteSave" class="btn primary" type="button">즐겨찾기 추가</button><button id="fit18FavoriteCancel" class="btn" type="button">취소</button></div>
+  <div id="fit18FavoriteList" class="fit18-fav-list"></div>
+ </details>
+ <div class="tool-title" style="margin-top:13px">최근 먹은 음식 다시 기록</div>
+ <div id="fit18RepeatMeals" class="fit18-recent"></div>
+</section>
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">섭취 내역</h2><span id="proteinEntryCount" class="mini"></span></div><div id="proteinEntries"></div></section>
 <section class="panel"><h2 class="title">최근 7일 기록</h2><div id="proteinWeekStats" class="wellness-summary"></div><div id="proteinWeekBars" class="protein-week"></div>
 <p class="hint">기록하지 않은 날은 0g을 섭취했다고 가정하지 않습니다. 평균은 기록이 있는 날만 계산합니다.</p></section>
@@ -269,7 +363,7 @@
 <div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
 </div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button><button class="btn menu-main" id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false">☰ 메뉴</button></div></div>
-<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button">🥚 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
+<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="home" type="button">🏠 오늘 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button">🥚 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
 <div class="toast hidden" id="toast"></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);
@@ -804,11 +898,11 @@ function checkSupplementDue(){if(!supplementReminderOn()||!('Notification'in win
 function startSupplementReminders(){if(suppInterval)clearInterval(suppInterval);suppInterval=setInterval(checkSupplementDue,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSupplementDue();if(state.view==='supplements')renderSupplements()}});checkSupplementDue()}
 
 function switchView(v,reportMode){if(v==='report'&&reportMode)state.report=reportMode;
- state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
+ state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
- const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취'}[v];
+ const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취'}[v];
  $('viewCrumb').innerHTML=`${escape(title||'')} <span>· 아래 메뉴에서 다른 화면 선택</span>`;
- if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();window.scrollTo({top:0,behavior:'smooth'});
 }
 function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
