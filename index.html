@@ -1065,6 +1065,20 @@ function fitInspectBackup(x){
  }
  for(const field of ['bodyComp','sleepRecords','supplementLogs','templates','meta'])if(x[field]!==undefined&&!plain(x[field]))throw Error(field+' 필드 형식이 잘못됐습니다.');
  if(x.supplements!==undefined&&(!Array.isArray(x.supplements)||x.supplements.length>100))throw Error('영양제 목록 형식이 잘못됐습니다.');
+ if(x.uiTheme!==undefined&&!Object.prototype.hasOwnProperty.call(FIT18_THEMES,x.uiTheme))throw Error('앱 색상 설정이 올바르지 않습니다.');
+ if(x.proteinFavorites!==undefined){
+  if(!Array.isArray(x.proteinFavorites)||x.proteinFavorites.length>60)throw Error('음식 즐겨찾기 목록이 올바르지 않습니다.');
+  const ids=new Set();
+  for(const fav of x.proteinFavorites){
+   if(!plain(fav)||typeof fav.id!=='string'||!fav.id||fav.id.length>100||ids.has(fav.id)||
+      typeof fav.name!=='string'||!fav.name.trim()||fav.name.length>65||
+      !Number.isFinite(Number(fav.grams))||Number(fav.grams)<0.1||Number(fav.grams)>300||
+      (fav.note!==undefined&&(typeof fav.note!=='string'||fav.note.length>100))||
+      (fav.useCount!==undefined&&(!Number.isFinite(Number(fav.useCount))||Number(fav.useCount)<0||Number(fav.useCount)>100000000)))
+    throw Error('음식 즐겨찾기 형식이 올바르지 않습니다.');
+   ids.add(fav.id);
+  }
+ }
  if(x.proteinGoal!==undefined&&(!Number.isInteger(Number(x.proteinGoal))||Number(x.proteinGoal)<1||Number(x.proteinGoal)>300))throw Error('단백질 목표가 올바르지 않습니다.');
  let proteinDays=0,proteinEntries=0;
  if(x.proteinLogs!==undefined){
@@ -1084,10 +1098,10 @@ function fitInspectBackup(x){
   if(proteinDays>15000||proteinEntries>200000)throw Error('단백질 기록이 너무 많습니다.');
  }
 
- return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,proteinDays,proteinEntries,bytes:JSON.stringify(x).length};
+ return {oldFormat,sessions:entries.length,sets,duplicates,body:Object.keys(x.bodyComp||{}).length,sleep:Object.keys(x.sleepRecords||{}).length,supplements:(x.supplements||[]).length,proteinDays,proteinEntries,favorites:(x.proteinFavorites||[]).length,bytes:JSON.stringify(x).length};
 }
 function fitBackupSummary(r){
- return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n단백질 '+(r.proteinEntries||0)+'건 ('+(r.proteinDays||0)+'일)\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
+ return '운동 '+r.sessions+'회 · 세트 '+r.sets+'개\n인바디 '+r.body+'건 · 수면 '+r.sleep+'일 · 영양제 '+r.supplements+'개\n단백질 '+(r.proteinEntries||0)+'건 ('+(r.proteinDays||0)+'일) · 즐겨찾기 '+(r.favorites||0)+'개\n기존 운동 기록과 겹침 '+r.duplicates+'건'+(r.oldFormat?'\n예전 FIT5 형식: 호환 변환을 시도합니다.':'')+'\n\n중복 날짜·루틴의 백업 내용이 우선합니다. 기존 기록을 유지하려면 복원 전에 현재 백업을 저장하세요.';
 }
 function fitLegacySessions(records){
  const mapped={mon:'recover',tue:'homeupper',wed:'homelower',thu:'chest',fri:'legs',sat:'back',sun:'recover'},out={};
@@ -1119,6 +1133,16 @@ function fitSafeMerge(x,r){
    next.proteinLogs[date]=[...merged.values()];
   }
  }
+ if(x.uiTheme!==undefined)next.uiTheme=x.uiTheme;
+ if(x.proteinFavorites!==undefined){
+  const existing=Array.isArray(next.proteinFavorites)?next.proteinFavorites:[];
+  const merged=new Map(existing.map(a=>[a.id,a]));
+  for(const fav of x.proteinFavorites)merged.set(fav.id,{
+   id:fav.id,name:fav.name,grams:Number(fav.grams),note:fav.note||'',useCount:Number(fav.useCount)||0
+  });
+  if(merged.size>60)throw Error('복원 후 음식 즐겨찾기가 60개를 초과합니다.');
+  next.proteinFavorites=[...merged.values()];
+ }
  return next;
 }
 async function fitReadBackup(file){
@@ -1140,7 +1164,7 @@ $('import').onchange=async e=>{
  try{
   const {x,result}=await fitReadBackup(file);
   if(!confirm('백업 검사 결과\n\n'+fitBackupSummary(result)+'\n\n검증된 기록만 현재 앱에 합칠까요?'))return;
-  const next=fitSafeMerge(x,result);db=next;ensureWellness();ensureProteinStore();normalizeBodyCompStore();db.version=9;save();
+  const next=fitSafeMerge(x,result);db=next;ensureWellness();ensureProteinStore();fit18EnsureData();fit18ApplyTheme();normalizeBodyCompStore();db.version=10;save();
   renderAll();report();renderSleep();renderSupplements();renderProtein();renderBody();checkBackup();toast('검사 후 백업 복원 완료');
  }catch(err){toast('백업 복원 실패 · 원본 유지');alert('백업을 복원할 수 없습니다.\n'+err.message)}
  finally{e.target.value=''}
