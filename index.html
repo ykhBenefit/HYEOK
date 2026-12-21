@@ -201,8 +201,47 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 .fit19-placeholder{outline:2px dashed var(--mint)!important;background:#2f4c55!important;opacity:.48}
 .fit19-dragging *{-webkit-user-select:none!important;user-select:none!important}
 @media(max-width:360px){.routine-edit-item{grid-template-columns:40px minmax(0,1fr) 32px 32px 32px;gap:3px}.routine-edit-item .fit19-handle{min-width:38px}.supp-head{gap:6px}.supp-head .fit19-handle{min-width:36px;min-height:46px}.supp-main strong{font-size:14px}}
+
+/* FIT5 V1.9 — opt-in private menstrual calendar, accessible 7-column month grid */
+.cyc-hero{background:linear-gradient(146deg,#362c43,#26263d 68%,#202d40);border-color:#746080}
+.cyc-label{font-size:11px;color:#e2bfd7;font-weight:800;letter-spacing:.06em}
+.cyc-statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.cyc-stat{background:#342c48;border:1px solid #534668;border-radius:12px;padding:12px 9px}
+.cyc-stat strong{display:block;font-size:19px;color:#ffb4d2;line-height:1.4;overflow-wrap:anywhere}
+.cyc-stat span{font-size:11px;color:#cbbedb}
+.cyc-disclaimer{font-size:12px;line-height:1.6;color:#d6c6dc;margin:10px 0 0}
+.cyc-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:11px}
+.cyc-weeklabel{text-align:center;font-weight:800;font-size:11px;color:#bdb5ca;padding:7px 0}
+.cyc-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:46px;padding:5px 1px;background:#283348;color:#ecf2ff;border:1px solid #3b4961;border-radius:10px;font-size:13px;font-weight:850}
+.cyc-day.actual{background:#753853;border-color:#e08baa;color:#fff2fa}
+.cyc-day.forecast{border:2px dashed #d3a6ec;background:#382f4a;color:#eacfff}
+.cyc-day.today{box-shadow:inset 0 0 0 1px #f3df94}
+.cyc-day.selected{outline:2px solid #fff;outline-offset:1px}
+.cyc-day:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cyc-day small{font-size:9px;font-weight:750;line-height:1.1}
+.cyc-calendar-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:#d4d8e6}
+.cyc-calendar-legend span{display:inline-flex;align-items:center;gap:5px}
+.cyc-legend-dot{width:10px;height:10px;border-radius:3px;background:#b96e91;display:inline-block}
+.cyc-legend-dot.predict{background:transparent;border:2px dashed #bb9bdb}
+.cyc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cyc-toolbar strong{font-size:17px;font-weight:900}
+.cyc-toolbar .btn{min-width:43px}
+.cyc-gate{background:#2b3045;border-color:#645777}
+.cyc-notice{background:#242e44;border-left:3px solid #d2a0c7;border-radius:8px;padding:9px 11px;margin-top:11px;font-size:12px;color:#d3c9dc;line-height:1.6}
+.cyc-notice.warning{border-left-color:#f4bc8c}
+.cyc-history{display:grid;gap:7px}
+.cyc-history-row{display:flex;align-items:center;gap:10px;padding:10px 9px;background:#283348;border-radius:11px;border:1px solid #42516a}
+.cyc-history-row>div{flex:1;min-width:0}
+.cyc-history-row strong{font-size:13px;display:block}
+.cyc-history-row small{font-size:11px;color:#bfc6d7;display:block;margin-top:3px}
+.cyc-history-row button{min-width:49px}
+.cyc-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cyc-checks label{display:flex;gap:8px;align-items:center;min-height:43px;padding:7px 8px;border-radius:10px;background:#29354a;border:1px solid #455570;font-size:12px}
+.cyc-checks input{width:17px;height:17px;accent-color:#edb0cc}
+.cyc-small-note{font-size:11px;color:#bfc3d2;line-height:1.55}
+@media(max-width:360px){.cyc-day{min-height:41px;font-size:12px}.cyc-calendar{gap:3px}.cyc-stat strong{font-size:17px}.cyc-checks{gap:5px}}
 </style></head><body><div class="app">
-<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.8.1</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
+<header class="head"><div class="row between"><div><div class="brand">FIT<span>5</span> <span class="mini">ALL-IN-ONE · V1.9</span></div><div class="mini">짐박스 신림3호점 · 모바일 기록장</div></div><button id="installApp" class="btn small">앱 설치</button><button id="exportTop" class="btn small">백업</button></div></header>
 <div id="updateBanner" class="update-banner hidden">✨ 새 버전이 설치됐습니다. <button id="applyUpdate" class="btn small primary">업데이트 적용</button></div>
 <div id="saveStatus" class="storage-banner"><span><span class="dot"></span><strong id="storageText">기기 저장소 연결 중…</strong></span><span id="saveStamp">자동 저장</span></div>
 <section class="panel" id="logOverview"><div class="dategrid"><div><label class="label" for="date">운동 날짜</label><input class="field" id="date" type="date"></div><div><label class="label" for="time">시작 시간</label><input class="field" id="time" type="time"></div></div><div class="label" style="margin-top:10px">운동 부위 선택 · 날짜와 관계없이 변경 가능</div><div id="plans" class="chips"></div><div class="row between"><span id="planDesc" class="mini"></span><strong class="mini" id="progressText">0/0세트</strong></div><div class="progress"><div id="progressFill"></div></div></section>
@@ -279,6 +318,80 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 </section>
 <section class="panel"><h2 class="title">수면 추세</h2><div id="sleepStats" class="wellness-summary"></div><div id="sleepBars" class="sleep-chart"></div><div id="sleepAnalysis" class="hint"></div></section>
 <section class="panel"><h2 class="title">최근 수면 기록</h2><div id="sleepHistory"></div></section>
+</div>
+
+<div id="viewCycle" class="hidden">
+ <section class="panel cyc-gate" id="cycleGate">
+  <div class="row between"><h2 class="title" style="margin:0">🌸 생리 캘린더</h2><span class="mini">선택 기능 · 기기 내부 저장</span></div>
+  <p class="hint">본인의 기록이 아닌 경우 당사자의 동의를 받고 사용하세요. 다른 사람의 생리·증상 기록은 민감한 건강정보입니다.</p>
+  <label style="display:flex;align-items:center;gap:9px;margin:13px 0;font-size:13px"><input id="cycleConsent" type="checkbox" style="width:19px;height:19px;accent-color:#e9a3c6"> 당사자의 동의를 받고 기록합니다.</label>
+  <button type="button" class="btn primary" id="cycleEnable" style="width:100%">동의 후 기록 기능 켜기</button>
+  <div class="cyc-notice warning">기록은 이 휴대폰의 브라우저 저장소에 보관됩니다. 서버에 자동 전송하지 않지만, 이 기기를 사용하는 사람은 앱에서 볼 수 있습니다. 비밀번호·암호화 잠금 기능은 없습니다.</div>
+ </section>
+ <section class="panel cyc-gate hidden" id="cycleShield">
+  <div class="row between"><h2 class="title" style="margin:0">🌸 생리 캘린더</h2><span class="mini">개인정보 화면 가림</span></div>
+  <p class="hint">민감한 기록이 바로 보이지 않도록 가려뒀습니다. 이 버튼은 화면 가림 기능이며 본인 인증은 아닙니다.</p>
+  <button type="button" class="btn primary" id="cycleReveal" style="width:100%">기록 보기</button>
+ </section>
+ <div id="cycleContent" class="hidden">
+  <section class="panel cyc-hero">
+   <div class="row between"><span class="cyc-label">🌸 CYCLE JOURNAL</span><button type="button" id="cycleHide" class="btn small">기록 가리기</button></div>
+   <h2 class="title" style="margin-top:9px">주기 기록과 예상일</h2>
+   <div class="cyc-statgrid">
+    <div class="cyc-stat"><span>다음 시작 예상</span><strong id="cycleNext">기록 필요</strong></div>
+    <div class="cyc-stat"><span>최근 주기 평균</span><strong id="cycleAvg">—</strong></div>
+   </div>
+   <div class="cyc-disclaimer" id="cycleEstimateNote">예상일은 참고용입니다.</div>
+  </section>
+  <section class="panel">
+   <div class="cyc-toolbar">
+    <button type="button" class="btn small" id="cycleMonthPrev" aria-label="이전 달">‹</button>
+    <strong id="cycleMonthTitle">달력</strong>
+    <button type="button" class="btn small" id="cycleMonthNext" aria-label="다음 달">›</button>
+   </div>
+   <div class="cyc-calendar" id="cycleCalendar" aria-label="생리 월별 달력"></div>
+   <div class="cyc-calendar-legend"><span><i class="cyc-legend-dot"></i> 실제 기록</span><span><i class="cyc-legend-dot predict"></i> 시작 예상 범위</span></div>
+   <p class="cyc-small-note">날짜를 누르면 해당 날을 시작일로 입력하거나, 기존 기록을 수정할 수 있습니다.</p>
+   <button type="button" id="cycleToday" class="btn small" style="width:100%">이번 달로 이동</button>
+  </section>
+  <section class="panel">
+   <h2 class="title">생리 기록 추가·수정</h2>
+   <p class="hint">시작일은 실제 출혈이 시작된 날을 입력하세요. 아직 진행 중이면 종료일을 비워둡니다.</p>
+   <div class="wellness-grid">
+    <label>시작일<input type="date" id="cycleStart" class="field"></label>
+    <label>종료일 (선택)<input type="date" id="cycleEnd" class="field"></label>
+   </div>
+   <label class="label" for="cycleFlow" style="margin-top:10px">출혈량 (선택)</label>
+   <select class="field" id="cycleFlow"><option value="">기록 안 함</option><option value="light">적음</option><option value="medium">보통</option><option value="heavy">많음</option><option value="varies">날마다 다름</option></select>
+   <div class="label" style="margin-top:13px">증상 (선택)</div>
+   <div class="cyc-checks" id="cycleSymptoms">
+    <label><input type="checkbox" value="cramp"> 복통·생리통</label>
+    <label><input type="checkbox" value="fatigue"> 피로</label>
+    <label><input type="checkbox" value="headache"> 두통</label>
+    <label><input type="checkbox" value="mood"> 기분 변화</label>
+    <label><input type="checkbox" value="backpain"> 허리 통증</label>
+    <label><input type="checkbox" value="other"> 기타 증상</label>
+   </div>
+   <label class="label" for="cycleMemo" style="margin-top:12px">메모 (선택)</label>
+   <textarea id="cycleMemo" class="notes" maxlength="300" placeholder="당사자가 기록하기 원하는 사항만 적어주세요."></textarea>
+   <div class="twobtn" style="margin-top:11px"><button type="button" class="btn primary" id="cycleSave">기록 저장</button><button type="button" class="btn" id="cycleClearForm">입력 초기화</button></div>
+   <button type="button" class="btn small hidden" id="cycleDelete" style="width:100%;margin-top:9px">이 기록 삭제</button>
+   <div class="cyc-notice warning">예상 생리일은 피임 가능일·배란일 판단에 사용할 수 없습니다. 출혈량이 매우 많거나 통증이 심하고 지속되면 의료진과 상담하세요.</div>
+  </section>
+  <section class="panel">
+   <h2 class="title">최근 기록</h2>
+   <div id="cycleHistory" class="cyc-history"></div>
+  </section>
+  <section class="panel">
+   <h2 class="title">설정 · 개인정보</h2>
+   <label class="label" for="cycleBaseLength">기록이 적을 때 사용할 임시 주기 길이</label>
+   <div class="row"><input class="field" type="number" id="cycleBaseLength" inputmode="numeric" min="15" max="60" step="1"><span class="mini" style="white-space:nowrap">일</span><button type="button" id="cycleBaseSave" class="btn small">저장</button></div>
+   <p class="hint">초기값은 28일이며, 충분한 실제 기록이 생기면 최근 주기 간격을 우선 반영합니다.</p>
+   <label style="display:flex;align-items:center;gap:9px;margin-top:12px;font-size:12px"><input type="checkbox" id="cycleIncludeBackup" style="width:19px;height:19px;accent-color:#e9a3c6"> 일반 FIT5 JSON 백업에 이 민감한 기록 포함</label>
+   <p class="cyc-small-note">기본은 제외입니다. 포함할 경우 백업 파일을 가진 사람은 내용을 읽을 수 있습니다. 암호화되지 않은 JSON이므로 공유에 주의하세요.</p>
+   <button type="button" class="btn small" id="cycleEraseAll" style="width:100%;margin-top:10px;color:#ffd2d2">생리 기록 전체 삭제 및 기능 끄기</button>
+  </section>
+ </div>
 </div>
 <div id="viewSupplements" class="hidden">
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">💊 영양제 일정</h2><span class="mini">개인 기기에만 저장</span></div>
@@ -382,7 +495,7 @@ body{background:radial-gradient(ellipse 480px 350px at 50% -130px,rgba(77,102,15
 <div id="viewSettings" class="hidden"><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력"><div class="twobtn"><select class="field" id="customType"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
 </div><div id="bottom" class="foot"><div class="footin"><button class="btn" id="prev">◀ 이전 종목</button><button class="btn primary" id="next">다음 종목 ▶</button><button class="btn menu-main" id="menuToggle" type="button" aria-haspopup="dialog" aria-expanded="false">☰ 메뉴</button></div></div>
-<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="home" type="button">🏠 오늘 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button">🥚 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
+<div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기 ✕</button></div><div class="nav-menu-grid"><button data-dest="home" type="button">🏠 오늘 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button">🏋️ 오늘 운동<span>세트 기록</span></button><button data-dest="day" type="button">📅 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button">📊 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button">📈 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button">🌙 수면·회복<span>수면 기록·추세</span></button><button data-dest="cycle" type="button">🌸 생리 캘린더<span>동의 기반 · 별도 기록</span></button><button data-dest="supplements" type="button">💊 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button">🥚 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button">⚖️ 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button">⚙️ 기구·백업<span>종목·기록 관리</span></button></div></div></div>
 <div class="toast hidden" id="toast"></div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);
@@ -922,12 +1035,12 @@ function checkSupplementDue(){if(!supplementReminderOn()||!('Notification'in win
 }
 function startSupplementReminders(){if(suppInterval)clearInterval(suppInterval);suppInterval=setInterval(checkSupplementDue,25000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSupplementDue();if(state.view==='supplements')renderSupplements()}});checkSupplementDue()}
 
-function switchView(v,reportMode){if(v==='report'&&reportMode)state.report=reportMode;
- state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
+function switchView(v,reportMode){if(state.view==='cycle'&&v!=='cycle')cycleUnlocked=false;if(v==='report'&&reportMode)state.report=reportMode;
+ state.view=v;for(let x of ['log','report','body','settings','sleep','supplements','protein','home','cycle'])$('view'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',v!==x);
  $('logOverview').classList.toggle('hidden',v!=='log');$('bottom').classList.toggle('nonlog',v!=='log');
- const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취'}[v];
+ const title=v==='report'?{day:'일간 리포트',week:'주간 리포트',month:'월간 리포트'}[state.report]:{home:'오늘 홈',log:'운동 기록',body:'인바디 관리',settings:'기구·백업',sleep:'수면·회복',supplements:'영양제 일정',protein:'단백질 섭취',cycle:'생리 캘린더'}[v];
  $('viewCrumb').innerHTML=`${escape(title||'')} <span>· 아래 메뉴에서 다른 화면 선택</span>`;
- if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='report')report();if(v==='body')renderBody();if(v==='settings')renderMachines();if(v==='sleep')renderSleep();if(v==='supplements')renderSupplements();if(v==='protein')renderProtein();if(v==='home')fit18RenderHome();if(v==='cycle')renderCycle();window.scrollTo({top:0,behavior:'smooth'});
 }
 function exportFile(){if(!db.meta||typeof db.meta!=='object')db.meta={};db.meta.backupAt=new Date().toISOString();save();checkBackup();let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let uri=URL.createObjectURL(blob);let a=document.createElement('a');a.href=uri;a.download='FIT5_backup_'+localDate()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(uri),5000);toast('백업 파일을 저장했습니다')}
 $('exportTop').onclick=exportFile;$('export').onclick=exportFile;$('downloadBackup').onclick=exportFile;
