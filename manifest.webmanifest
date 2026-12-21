@@ -2,7 +2,7 @@
   "id": "./",
   "name": "FIT5 운동 기록장 | 짐박스 신림3호점",
   "short_name": "FIT5",
-  "description": "근력운동 중량·횟수·휴식 기록을 스마트폰 내부에 자동 저장합니다.",
+  "description": "운동·인바디·수면·영양제·단백질 섭취 기록을 스마트폰 내부에 저장하는 FIT5 개인 건강 기록장입니다.",
   "lang": "ko",
   "start_url": "./?source=pwa",
   "scope": "./",
