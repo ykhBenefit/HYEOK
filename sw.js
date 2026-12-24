@@ -1,6 +1,6 @@
 // FIT5. Cache only validated app pages and public interface assets.
 // All workout records stay in the original IndexedDB database.
-const BUILD='2.3.4', CACHE='fit5-hyeok-v'+BUILD;
+const BUILD='2.4.0', CACHE='fit5-hyeok-v'+BUILD;
 const BASE=new URL('./',self.location.href);
 const INDEX=new URL('index.html',BASE).href;
 const FILES=['icon-192.png','icon-512.png','fit5.webp','pretendard.woff2','manifest.webmanifest'].map(p=>new URL(p,BASE).href);

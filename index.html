@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c1014"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="FIT5"><meta name="description" content="짐박스 신림3호점 운동 기록장. 인터넷 없이 세트별 중량과 횟수를 기록합니다."><link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="fit5-build" content="2.3.4"><title>FIT5 · 운동 기록장</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c1014"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="FIT5"><meta name="description" content="짐박스 신림3호점 운동 기록장. 인터넷 없이 세트별 중량과 횟수를 기록합니다."><link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials"><link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="fit5-build" content="2.4.0"><title>FIT5 · 운동 기록장</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#161e31;--panel2:#232f46;--line:#394760;--txt:#f5f8ff;--muted:#adbad0;--mint:#75ebc7;--blue:#99bbff;--yellow:#ffd38c}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.42 system-ui,-apple-system,'Noto Sans KR','Malgun Gothic',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.35}.app{max-width:440px;margin:0 auto;padding:0 12px 126px;min-height:100vh}.head{position:sticky;top:0;z-index:9;background:#0b1020f0;backdrop-filter:blur(9px);padding:calc(env(safe-area-inset-top) + 10px) 1px 10px;border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.brand{font-weight:900;font-size:19px;letter-spacing:.015em}.brand span{color:var(--mint)}.muted,.hint{color:var(--muted)}.hint{font-size:12px;line-height:1.55}.panel{margin-top:11px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:13px}.title{font-size:17px;font-weight:800;margin:0 0 8px}.field{background:var(--panel2);border:1px solid #56647c;border-radius:11px;width:100%;min-width:0;height:47px;color:var(--txt);font-size:16px;padding:8px 10px;outline:none}.field:focus{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}.label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.dategrid{display:grid;grid-template-columns:1.2fr .8fr;gap:8px}.chips{display:flex;overflow:auto;gap:7px;padding:5px 1px 7px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto;border-radius:100px;border:1px solid #526178;background:var(--panel2);color:var(--txt);font-weight:700;font-size:14px;padding:10px 13px;min-height:43px;white-space:nowrap}.chip.selected{background:var(--mint);border-color:var(--mint);color:#0d2b24}.progress{height:7px;background:#334259;border-radius:10px;overflow:hidden;margin-top:8px}.progress>div{height:100%;background:var(--mint);width:0%;transition:width .2s}.mini{font-size:12px;color:var(--muted)}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:var(--panel2);padding:10px 4px;text-align:center;border-radius:12px}.stat strong{font-size:20px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.btn{background:var(--panel2);color:var(--txt);border:1px solid #4a5b76;border-radius:12px;padding:10px 13px;min-height:46px;font-weight:750}.btn.primary{background:var(--mint);border-color:var(--mint);color:#102a25}.btn.small{font-size:12px;padding:7px 9px;min-height:38px}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}.tabs .btn{padding:9px 2px;font-size:13px}.tabs .on{background:var(--mint);color:#122b22}.exchips{display:flex;gap:6px;overflow:auto;padding:4px 0 7px;scrollbar-width:none}.exchips::-webkit-scrollbar{display:none}.exchip{flex:0 0 auto;max-width:220px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;min-height:44px;font-size:13px;font-weight:700}.exchip.active{border-color:var(--mint);color:var(--mint)}.exchip .sub{font-size:10px;color:var(--muted);margin-left:3px}.exname{font-size:22px;font-weight:850;line-height:1.2;margin:8px 0}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{border:1px solid #485d71;border-radius:100px;color:var(--muted);font-size:12px;padding:4px 8px}.shead,.set{display:grid;grid-template-columns:32px minmax(0,1fr) minmax(0,.9fr) 66px;gap:5px;align-items:center}.shead{text-align:center;color:var(--muted);font-size:11px;margin:13px 0 6px}.set{margin:7px 0}.set input{text-align:center;padding:6px 2px;height:55px;font-size:20px;font-weight:750}.setno{text-align:center;font-weight:800;color:var(--muted)}.done{border-radius:10px;border:1px solid #627086;background:var(--panel2);color:var(--txt);height:55px;font-size:12px;font-weight:800}.done.yes{background:var(--mint);border-color:var(--mint);color:#123128}.twobtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.timer{font-size:46px;line-height:1.15;letter-spacing:1px;font-weight:850;text-align:center;margin:5px 0 9px;font-variant-numeric:tabular-nums}.times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.times button{padding:8px 1px;font-size:12px;min-height:40px}.times .on{border-color:var(--mint);color:var(--mint)}.feedback{display:flex;flex-wrap:wrap;gap:5px}.feedback button{flex:1;min-width:39px;min-height:43px;border-radius:10px;background:var(--panel2);color:var(--txt);border:1px solid #526078;font-weight:750}.feedback button.selected{background:var(--mint);color:#112a22}.notes{width:100%;min-height:66px;background:var(--panel2);color:var(--txt);border:1px solid #51617b;border-radius:12px;padding:9px;font-size:15px;resize:vertical}.foot{position:fixed;z-index:10;bottom:0;left:0;right:0;pointer-events:none}.footin{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px;margin:auto;padding:9px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#0b102000,#0b1020 15%,#0b1020);pointer-events:auto}.foot .btn{min-height:54px}.listitems{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.machine{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:54px;padding:8px;font-size:13px;color:var(--txt);text-align:left}.machine small{display:block;color:var(--muted);font-size:10px}.history{border-bottom:1px solid var(--line);padding:10px 0}.hidden{display:none!important}.toast{position:fixed;bottom:99px;left:50%;transform:translateX(-50%);background:#265748;color:#eafff6;border-radius:100px;padding:9px 14px;font-size:13px;z-index:19;white-space:nowrap;box-shadow:0 3px 14px #0009}.toggle{display:flex;gap:8px;align-items:center;font-size:13px}.toggle input{width:20px;height:20px;accent-color:var(--mint)}details{margin-top:11px}summary{cursor:pointer;list-style:none;font-weight:750;color:var(--blue);padding:10px 0}summary::-webkit-details-marker{display:none}summary::before{content:'＋ ';font-size:18px}.drow{display:flex;gap:8px}.drow>*{flex:1}.eval{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;line-height:1.5;background:var(--panel2)}.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:360px){.app{padding-left:9px;padding-right:9px}.panel{padding:10px}.shead,.set{grid-template-columns:26px minmax(0,1fr) minmax(0,.88fr) 58px;gap:4px}.done{font-size:11px}.set input{font-size:18px}.footin{padding-left:9px;padding-right:9px}}
 
@@ -513,7 +513,7 @@ summary{cursor:pointer}
 .fc button{font:inherit;font-weight:650;font-size:.9rem;border-radius:10px;min-height:44px;background:#25333b}
 .fc .fc-play{min-width:70px;color:var(--mint)}
 .fc-controls input{min-width:0;flex:1;width:50%;height:44px;cursor:pointer;accent-color:var(--mint);margin:0}
-.fc-phase{font-size:.86rem;color:#c8d4dd;text-align:right;min-width:55px}
+
 .fc-inside p{margin:8px 0;font-size:1rem;color:#e5edf2}
 .fc .fc-check b{color:var(--yellow);margin-right:3px}
 .fc-links{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:#b7c8d3;font-size:.86rem}
@@ -545,6 +545,28 @@ html:has(#guideDialog[open]){overflow:hidden}
 #guideScroll .fc-inside{padding-top:12px}
 #guideSelect{margin:0;width:100%;height:48px;font:inherit;font-weight:640}
 #closeGuide{color:var(--mint);min-width:44px;min-height:44px;font-size:1rem;font-weight:620}
+.fc .fc-visual{background:#0e1c26;border-radius:14px;overflow:hidden;border:1px solid #304350}
+.fc .fc-visual canvas{max-width:none;background:none}
+.fc .fc-key{font-size:.83rem;line-height:1.35;padding:9px 10px 10px;gap:4px 10px}
+.fc-key span+span{color:#ffce8d;display:flex;align-items:center;gap:5px;font-weight:600}
+.fc-key span+span:before{content:'';width:8px;height:8px;border:2px solid #ffc46e;border-radius:50%;box-sizing:border-box}
+.fc .fc-controls{gap:6px;margin:7px 0}
+.fc .fc-controls button{min-width:44px;padding:0 7px;display:grid;place-items:center;line-height:1;color:#dce7f0}
+.fc .fc-controls .fc-play{background:var(--mint);color:#0a2222;padding:0;width:44px}
+.fc-play svg{width:21px;height:21px;fill:currentColor}
+.fc .fc-controls button[aria-pressed=true]{background:#15443e;color:#62f7d4}
+.fc .fc-controls input{width:0;min-width:36px;accent-color:#6ee8ca}
+.fc .fc-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0b151c;border:1px solid #31404a;border-radius:11px;margin:0 0 12px}
+.fc .fc-steps button{background:none;border:none;color:#adc1cb;min-width:0;padding:0 2px;font-size:.88rem}
+.fc .fc-steps button[aria-pressed=true]{background:#224541;color:#86ffdd;box-shadow:inset 0 0 0 1px #40726b}
+.fc .fc-caption{color:#b7cbd5;font-size:.82rem;margin:0 0 8px}
+.fc .fc-tip{margin-bottom:6px}
+#guideScroll{padding:0 9px 6px}
+#guideScroll .fc details[open]{background:none;border:none}
+#guideScroll .fc-inside{padding:6px 1px 10px}
+.fc button:focus-visible,.fc input:focus-visible{outline:2px solid #ffd28d;outline-offset:2px}
+@media(max-height:500px) and (orientation:landscape){#guideDialog[open]{width:95vw;max-height:98dvh}#guideScroll .fc-visual{float:left;width:49%;margin-right:12px}#guideScroll .fc-inside{display:flow-root}#guideScroll .fc-controls,#guideScroll .fc-steps{min-width:210px}}
+
 #releaseState{color:#c1d1d8;font-size:.92rem;margin:6px 0}
 #releaseSettings button{min-height:44px}
 #releaseSettings{padding-block:12px}
@@ -560,7 +582,7 @@ html:has(#guideDialog[open]){overflow:hidden}
 @media(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){#appRoute,#installApp.show{display:none!important}}
 @media(max-height:490px){#guideDialog header{padding:4px 12px}#guideDialog .sectionTop{min-height:34px}#guideSelect{height:42px}}
 </style></head><body><a class="jump" href="#content">본문으로 이동</a>
-<header class="topbar"><div class="barInner"><button class="wordmark" data-go="home" aria-label="FIT5 홈"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true" fill="currentColor"><path d="M1 25 9 3h26l-2.5 6.5H14L8.5 25Zm12 0 4.7-12.5h13L28.4 19h-6.2L20 25Z"/></svg>FIT5<span class="release-tag">v2.3.4</span></button>
+<header class="topbar"><div class="barInner"><button class="wordmark" data-go="home" aria-label="FIT5 홈"><svg width="36" height="28" viewBox="0 0 36 28" aria-hidden="true" fill="currentColor"><path d="M1 25 9 3h26l-2.5 6.5H14L8.5 25Zm12 0 4.7-12.5h13L28.4 19h-6.2L20 25Z"/></svg>FIT5<span class="release-tag">v2.4.0</span></button>
 <nav class="tabBar" aria-label="주요 메뉴"><button data-nav="home" data-go="home"><svg aria-hidden="true" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg>홈</button><button data-nav="log" data-go="log"><svg aria-hidden="true" class="lucide lucide-dumbbell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg>운동</button><button data-nav="protein" data-go="protein"><svg aria-hidden="true" class="lucide lucide-utensils" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /> </svg>단백질</button><button data-nav="report" data-go="week"><svg aria-hidden="true" class="lucide lucide-chart-no-axes-column" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /> </svg>리포트</button><button id="menuToggle" data-nav="menu" aria-controls="navOverlay" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true" class="lucide lucide-layout-grid" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <rect width="7" height="7" x="3" y="3" rx="1" /> <rect width="7" height="7" x="14" y="3" rx="1" /> <rect width="7" height="7" x="14" y="14" rx="1" /> <rect width="7" height="7" x="3" y="14" rx="1" /> </svg>더보기</button></nav>
 <div class="tools"><button id="installApp" class="textAction">앱 설치</button><button class="quick" id="exportTop" aria-label="기록 백업 파일 저장" title="기록 백업"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg><span>백업</span></button><button class="quick" data-go="settings" aria-label="설정과 백업"><svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg></button></div></div></header>
 <main class="app" id="content" tabindex="-1">
@@ -847,7 +869,7 @@ html:has(#guideDialog[open]){overflow:hidden}
 <section class="panel"><h2 class="title">운동 기록과 함께 보기</h2><div id="bodyWorkoutComparison"></div><div id="bodyInsights" class="eval" style="margin-top:10px"></div><p class="hint">인바디는 수분·식사·운동 직후 상태 등에 영향을 받습니다. 비슷한 조건으로 재측정해 비교하세요. 운동 중량과 골격근량의 변화는 인과관계를 증명하지 않습니다.</p></section>
 <section class="panel"><div class="row between"><h2 class="title" style="margin:0">측정 내역</h2><span id="bodyCount" class="mini"></span></div><div id="bodyHistory"></div></section>
 </div>
-<div id="viewSettings" class="hidden"><section class="panel" id="releaseSettings"><div class="sectionTop"><h2 class="title">FIT5 v2.3.4</h2><button type="button" class="textAction" id="checkRelease">업데이트 확인</button></div><p role="status" id="releaseState">홈에서 운동 자세와 근육TV 영상을 볼 수 있습니다.</p><button class="btn primary hidden" type="button" id="settingsApply">업데이트 적용</button></section><section class="panel"><div class="row between"><h2 class="title">포인트 색상</h2><span class="mini" id="fit18ThemeName"></span></div><div id="fit18HomeThemes" class="fit18-swatches" role="group" aria-label="포인트 색상 선택"></div></section><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
+<div id="viewSettings" class="hidden"><section class="panel" id="releaseSettings"><div class="sectionTop"><h2 class="title">FIT5 v2.4.0</h2><button type="button" class="textAction" id="checkRelease">업데이트 확인</button></div><p role="status" id="releaseState">홈에서 운동 자세와 근육TV 영상을 볼 수 있습니다.</p><button class="btn primary hidden" type="button" id="settingsApply">업데이트 적용</button></section><section class="panel"><div class="row between"><h2 class="title">포인트 색상</h2><span class="mini" id="fit18ThemeName"></span></div><div id="fit18HomeThemes" class="fit18-swatches" role="group" aria-label="포인트 색상 선택"></div></section><section class="panel"><h2 class="title">내부 저장소와 앱 설치</h2><div class="hint">운동 기록은 이 스마트폰의 브라우저별 IndexedDB에 자동 저장됩니다. 서버로 업로드되지 않습니다. 앱 또는 브라우저 데이터를 지우거나 기기를 바꾸면 사라질 수 있으니 백업 파일을 정기적으로 보관하세요.</div><div class="twobtn"><button id="persistStorage" class="btn">보관 우선 요청</button><button id="storageInfo" class="btn">저장 상태 확인</button></div><p id="backupStatus" class="hint" style="margin-top:8px"></p><p id="storageHelp" class="hint">설치: HTTPS 주소를 갤럭시 크롬·삼성 인터넷에서 열고 메뉴에서 '앱 설치' 또는 '홈 화면에 추가'를 선택하세요.</p></section>
 <section class="panel"><h2 class="title">기구 검색 · 오늘 루틴에 추가</h2><input id="search" aria-label="기구 이름 검색" class="field" type="search" placeholder="기구 이름 검색: 레그프레스, 랫풀다운..." autocomplete="off"><div id="machineList" class="listitems"></div><div class="hint">제공하신 짐박스 신림3호점 목록 사진과 기존 운동 기록 기반 후보입니다. 기구 이름·중량 단위가 다르면 현장에서 확인해 주세요.</div><details><summary>원하는 종목 직접 추가</summary><input class="field" id="customName" placeholder="운동명 입력" aria-label="운동명"><div class="twobtn"><select class="field" id="customType" aria-label="운동 유형"><option value="weight">중량 + 횟수</option><option value="body">맨몸 + 횟수</option><option value="cardio">시간(분)</option></select><button class="btn primary" id="addCustom">종목 추가</button></div></details></section><section class="panel"><h2 class="title">백업과 데이터 이전</h2><div class="twobtn"><button class="btn primary" id="export">JSON 백업 다운로드</button><label class="btn" style="text-align:center;display:flex;justify-content:center;align-items:center">백업 불러오기<input id="import" type="file" accept="application/json,.json" class="sr-only"></label></div><p class="hint">같은 휴대폰 브라우저에 기록됩니다. 브라우저 데이터 삭제 또는 새 기기로 이동할 때는 JSON 백업이 필요합니다. 기존 FIT5 파일 기록이 같은 브라우저에 있다면 최초 실행 시 가져오기를 시도합니다.</p></section></div>
 </main><dialog id="guideDialog" aria-labelledby="guideTitle"><header><div class="sectionTop"><h2 id="guideTitle">운동 자세 보기</h2><button type="button" id="closeGuide">닫기</button></div><select class="field" id="guideSelect" aria-label="시범 운동 선택"></select></header><div id="guideScroll"><div id="guideHost"></div></div></dialog><div id="bottom" class="foot nonlog"><div class="footin"><button class="btn" id="prev">이전 종목</button><button id="miniRest" aria-label="휴식 타이머 시작 또는 일시정지"><svg aria-hidden="true" class="lucide lucide-timer" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /> </svg><span id="miniClock">01:30</span></button><button class="btn primary" id="next">다음 종목</button></div></div>
 <div id="navOverlay" class="nav-overlay hidden" aria-hidden="true"><button class="nav-screen" type="button" id="navBackdrop" tabindex="-1" aria-label="메뉴 닫기"></button><div class="nav-sheet" role="dialog" aria-modal="true" aria-label="FIT5 메뉴"><div class="row between"><h2 class="title" style="margin:0">FIT5 메뉴</h2><button class="btn small" id="navClose" type="button">닫기</button></div><div class="nav-menu-grid"><button data-dest="home" type="button"><svg aria-hidden="true" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg> 홈<span>하루 건강 요약</span></button><button data-dest="log" type="button"><svg aria-hidden="true" class="lucide lucide-dumbbell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg> 운동 기록<span>세트 기록</span></button><button data-dest="day" type="button"><svg aria-hidden="true" class="lucide lucide-calendar-days" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg> 일간 리포트<span>하루 운동 상세</span></button><button data-dest="week" type="button"><svg aria-hidden="true" class="lucide lucide-chart-no-axes-column" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 21v-6" /> <path d="M12 21V3" /> <path d="M19 21V9" /> </svg> 주간 리포트<span>7일 성과</span></button><button data-dest="month" type="button"><svg aria-hidden="true" class="lucide lucide-chart-spline" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" /> </svg> 월간 리포트<span>한 달 변화</span></button><button data-dest="sleep" type="button"><svg aria-hidden="true" class="lucide lucide-moon-star" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 5h4" /> <path d="M20 3v4" /> <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg> 수면·회복<span>수면 기록·추세</span></button><button data-dest="cycle" type="button"><svg aria-hidden="true" class="lucide lucide-flower-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /> </svg> 생리 캘린더<span>동의 기반 · 별도 기록</span></button><button data-dest="supplements" type="button"><svg aria-hidden="true" class="lucide lucide-pill" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7" /> <path d="m8.5 8.5 7 7" /> </svg> 영양제<span>시간표·복용 알림</span></button><button data-dest="protein" type="button"><svg aria-hidden="true" class="lucide lucide-beef" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3" /> <path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" /> <circle cx="12.5" cy="8.5" r="2.5" /> </svg> 단백질<span>섭취량·목표 관리</span></button><button data-dest="body" type="button"><svg aria-hidden="true" class="lucide lucide-scale" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /> </svg> 인바디<span>체성분 추적</span></button><button data-dest="settings" type="button"><svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg> 설정과 백업<span>테마·기구·기록 관리</span></button></div></div></div>
@@ -900,160 +922,340 @@ function get(ex,target){
  return {id,data,row,upper,band};
 }
 
-// Orthographic rig. Lengths are in design units. The two-link solver keeps hands on handles and feet planted.
-function draw(canvas,info,t){
- const {id:k,upper,band}=info, c=canvas.getContext('2d'),pi=Math.PI;
- const mint='#59f2c6',metal='#415563',steel='#7794a4',skin='#b6c8d5',shadow='#617887',suit='#708798',dark='#34495b',ink='#0d161c';
- const add=([x,y],dx,dy)=>[x+dx,y+dy],mix=(a,b,f)=>a+(b-a)*f,
- point=(a,b,f)=>a.map((n,i)=>mix(n,b[i],f)),polar=(p,r,d)=>add(p,r*Math.cos(d*pi/180),r*Math.sin(d*pi/180));
+// Local vector figure. Body segments are drawn in their own joint coordinates.
+const forms=new Map();
+function draw(canvas,info,t,backwards=false,guides=true,zoom=false){
+ const {id:k,upper,band}=info,c=canvas.getContext('2d'),pi=Math.PI;
+ const mint='#56f9ca',dark='#172737',ink='#111d29',steel='#90a6ba',gold='#ffc46e';
+ const light='#ffdbb5',skin='#edac80',mid='#c47b59',shade='#955441',hair='#192337';
+ const add=([x,y],dx,dy)=>[x+dx,y+dy],mix=(a,b,u)=>a+(b-a)*u,
+ point=(a,b,u)=>a.map((n,i)=>mix(n,b[i],u)),polar=(p,r,d)=>add(p,r*Math.cos(d*pi/180),r*Math.sin(d*pi/180));
+ const angle=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/pi,dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
  function joint(a,b,l,r,side=1){
-  let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.01,z=(d*d+l*l-r*r)/(2*d),h=side*Math.sqrt(Math.max(0,l*l-z*z));
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.01,z=(d*d+l*l-r*r)/(2*d),h=side*Math.sqrt(Math.max(0,l*l-z*z));
   return add(a,(dx*z-dy*h)/d,(dy*z+dx*h)/d)
  }
  c.setTransform(canvas.width/320,0,0,canvas.height/232,0,0);c.clearRect(0,0,320,232);c.lineCap='round';c.lineJoin='round';
- function path(ps,w,col,fill=false){c.beginPath();for(const p of ps)c.lineTo(...p);if(fill){c.closePath();c.fillStyle=col;c.fill()}else{c.strokeStyle=col;c.lineWidth=w;c.stroke()}}
- const line=(a,b,w,col)=>path([a,b],w,col),dot=(p,r,col)=>{c.beginPath();c.arc(...p,r,0,pi*2);c.fillStyle=col;c.fill()};
- const rod=(a,b,w=7)=>{line(a,b,w,metal);line(add(a,0,-1),add(b,0,-1),1.2,steel)};
- const pad=(a,b)=>{line(a,b,13,dark);line(a,b,9,'#4e6779');line(add(a,0,-4),add(b,0,-4),1.4,steel)};
- function tube(a,b,r,s,color){
-  const d=Math.atan2(b[1]-a[1],b[0]-a[0]),u=Math.sin(d),v=-Math.cos(d);
-  path([add(a,r*u,r*v),add(b,s*u,s*v),add(b,-s*u,-s*v),add(a,-r*u,-r*v)],0,color,true);dot(a,r,color);dot(b,s,color)
+ function paint(fill,edge,w=.85,p){
+  if(fill){c.fillStyle=fill;p?c.fill(p):c.fill()}
+  if(edge){c.lineWidth=w;c.strokeStyle=edge;p?c.stroke(p):c.stroke()}
  }
- function glow(a,b,w=6){line(a,b,w+5,'#55efbe35');line(a,b,w,mint)}
- function trace(a,b){c.setLineDash([3,5]);line(a,b,1.5,'#80f6d7aa');c.setLineDash([]);dot(b,3,mint)}
- function dumb(p){line(add(p,-8,0),add(p,8,0),3,skin);for(let i of [-1,1])line(add(p,i*7,-5),add(p,i*7,5),5,steel)}
- function head(s,h,front=false){
-  const mid=point(s,h,.52);line(s,mid,11,suit);dot(h,12,skin);
-  c.save();c.translate(...h);c.rotate(Math.atan2(h[1]-s[1],h[0]-s[0])+Math.PI/2);h=[0,0];
-  if(!front)path([add(h,8,-6),add(h,14,2),add(h,7,5)],0,skin,true);
-  c.beginPath();c.arc(...h,12.5,pi*.9,pi*1.94);c.fillStyle=dark;c.fill();if(!front)dot(add(h,-2,1),2.7,suit);c.restore()
+ function art(d,fill,edge,w){
+  if(!forms.has(d))forms.set(d,new Path2D(d));paint(fill,edge,w,forms.get(d))
  }
- function trunk(h,s,mode='',front=false){
-  const rot=Math.atan2(s[1]-h[1],s[0]-h[0]),x=-Math.sin(rot),y=Math.cos(rot);
-  const at=(f,z)=>add(point(h,s,f),x*z,y*z);
-  tube(h,at(.6,0),front?17:13,front?20:14,dark);
-  tube(at(.35,0),s,front?15:11,front?25:16,suit);
-  if(front)line(at(1,-21),at(1,21),15,suit);
-  if(mode==='back')for(let i of [-1,1]){path([at(.91,19*i),at(.79,4*i),at(.33,12*i),at(.73,20*i)],0,mint,true);line(at(.9,0),at(.42,0),1,dark)}
-  if(mode==='lat')glow(at(.4,-8),at(.84,-11),8);
-  if(mode==='upper')glow(at(.72,-12),at(.99,-9),9);
-  if(mode==='chest')glow(at(.72,13),at(.96,10),8);
-  if(mode==='abs')glow(at(.28,10),at(.62,12),7);
-  if(mode==='glute')dot(at(.03,-6),10,mint);
-  head(s,at(1+24/Math.hypot(s[0]-h[0],s[1]-h[1]),1),front)
+ function path(ps,w,col,fill=false){c.beginPath();for(const p of ps)c.lineTo(...p);if(fill)c.closePath();paint(fill?col:null,fill?null:col,w)}
+ function grad(x1,y1,x2,y2,...colors){const g=c.createLinearGradient(x1,y1,x2,y2);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ const line=(a,b,w,col)=>path([a,b],w,col);
+ function oval(p,x,y,col,edge,w,rot=0){c.beginPath();c.ellipse(...p,x,y,rot,0,pi*2);paint(col,edge,w)}
+ function dot(p,r,col,edge,w){oval(p,r,r,col,edge,w)}
+ function at(a,d,fn,x=1,y=1){c.save();c.translate(...a);c.rotate(d*pi/180);c.scale(x,y);fn();c.restore()}
+ const segment=(a,b,len,fn,flip=1)=>at(a,angle(a,b)-90,fn,flip,dist(a,b)/len);
+ const flesh=(r=8)=>grad(-r,0,r,0,shade,mid,skin,light),fabric=(r=10)=>grad(-r,0,r,0,'#142539','#314b66','#405d77','#6685a0');
+ const active=()=>grad(-6,-1,9,12,'#7dffdf','#32ebba','#10a88e');
+ function muscle(d,on,fill=mid){art(d,on?active():fill,on?'#c9fff1':null,.6)}
+ function rod(a,b,r=7){
+  const d=angle(a,b)-90,off=(p,n)=>polar(p,n,d);
+  line(a,b,r+2,ink);line(a,b,r,'#445a6e');line(off(a,r*.23),off(b,r*.23),r*.41,'#72899d');line(off(a,r*.39),off(b,r*.39),.7,'#c5d8dd')
  }
- function arm(s,e,w,area='',far=false){
-  tube(s,e,8.4,5.4,far?shadow:skin);tube(e,w,5.9,3.6,far?shadow:'#d6e0e8');dot(w,5,far?shadow:skin);
-  if(area==='shoulder')tube(s,point(s,e,.25),8,6,mint);
-  if(area==='bi'||area==='tri'){let d=area==='bi'||k==='overtri'?1:-1;glow(add(point(s,e,.25),d*3,0),add(point(s,e,.74),d*3,0),6)}
+ function pad(a,b,r=12){
+  at(a,angle(a,b),()=>{let l=dist(a,b);c.beginPath();c.roundRect(-3,-r/2,l+6,r,3);
+  paint(grad(0,-r/2,0,r/2,'#57768b','#30485f','#1a2c40'),ink,1.4);
+  line([0,-r*.35],[l,-r*.35],1,'#89a9b9');line([0,r*.19],[l,r*.19],.7,'#14212b')})
  }
- function leg(h,n,f,area='',far=false,shoe=0){
-  tube(h,n,11,7,far?dark:'#8d9faf');tube(n,f,7.2,4.6,far?shadow:skin);
-  line(polar(f,4,shoe+180),polar(f,15,shoe),8,far?shadow:'#edf2f6');
-  if(area==='quad'||area==='ham'){const sign=area==='quad'?1:-1,dx=n[1]-h[1],dy=h[0]-n[0],p=u=>add(point(h,n,u),dx*sign*.095,dy*sign*.095);glow(p(.19),p(.76),8)}
-  if(area==='calf')glow(point(n,f,.18),point(n,f,.68),7)
+ function hub(p,r=7){dot(p,r,'#233544','#0c1621',1.5);dot(p,r*.76,'#5a7589','#9cb3c2',.7);dot(p,r*.42,ink);dot(p,r*.22,'#bdd9e5')}
+ function plate(p,r){
+  dot(p,r,grad(...add(p,-r,-r),...add(p,r,r),'#8394a9','#334860','#101a2b'),ink,1.2);
+  dot(p,r*.82,'#233448','#829bb0',.9);dot(p,r*.54,'#111e2f','#50697c',1);
+  for(let j=0;j<3;j++){c.beginPath();c.arc(...p,r*.68,j*2*pi/3+.2,j*2*pi/3+1.05);paint(null,'#0b1723',r*.16)}
+  hub(p,r*.31)
  }
- const floor=216;
- line([35,floor],[285,floor],1.6,metal);line([88,218],[232,218],4,'#0b1014');
- function seat(h,back=false){rod(add(h,10,12),[h[0]+10,212]);rod([h[0]-24,212],[h[0]+45,212]);pad(add(h,-11,14),add(h,32,14));if(back)pad(add(h,-17,2),add(h,-20,-49))}
+ function rack(x,y,bottom=211){
+  rod([x-9,y],[x-9,bottom],3);rod([x+9,y],[x+9,bottom],3);
+  rod([x-14,y],[x+14,y],7);rod([x-24,bottom],[x+24,bottom],8);
+  for(let i=0;i<12;i++){let v=bottom-8-5*i-(i>7?t*21:0);pad([x-12,v],[x+12,v],4.5);if(i===8)dot([x,v],1.7,gold)}
+ }
+ function dumb(w,d=0){at(w,d,()=>{line([-12,0],[12,0],3,'#e4eef6');for(let i of [-1,1]){pad([9*i,-7],[9*i,7],6);pad([13*i,-5],[13*i,5],3);line([8*i,-7],[8*i,7],1,'#a8bbca')}})}
+ function head(s,view){
+  art('M-10 2L-5 -10L-5 -18L5 -16L6 -7L12 1Z',flesh(),shade);
+  if(view){
+   art('M-10 -23Q-11 -34 0 -34Q11 -34 10 -22L9 -16L5 -10Q0 -6 -5 -10L-9 -16Z',flesh(11),shade);
+   for(let i of [-1,1])oval([9.4*i,-18],1.65,3,skin,shade,.55);
+   if(view==='back'){
+    art('M-9 -15Q-12 -23 -11 -27L-13 -29L-10 -30L-11 -34L-5 -33L-3 -36L4 -35L9 -33L12 -34L11 -30L13 -29L10 -22L8 -15L6 -12Q0 -14 -6 -12Z',hair,'#0b1929');
+    art('M-10 -28Q-4 -36 9 -30L4 -30L7 -28L-3 -29L-6 -26Z','#3a5067')
+   }else{
+    art('M-10 -19L-12 -29L-9 -32L-10 -35L-4 -34L1 -37L8 -34L12 -34L10 -28L10 -21L8 -19L8 -26L3 -27L-4 -25L-8 -27L-8 -20Z',hair);
+    for(let i of [-1,1]){line([i*2,-21],[i*7,-22],1.25,hair);oval([i*4,-19.5],1.25,.65,hair)}
+    art('M0 -20L1 -16H-1 M-2 -13H2',null,shade,.8)
+   }
+  }else{
+   art('M-9 -21Q-11 -32 2 -33Q12 -33 11 -24L11 -21L14 -17L11 -16L10 -11Q10 -9 8 -9L3 -9L-3 -13Z',flesh(12),shade,.8);
+   art('M-4 -16L2 -13L6 -11L10 -12L9 -9L3 -9L-2 -12Z','#874e3e');
+   art('M-8 -13Q-8 -17 -11 -21L-12 -28L-9 -27L-11 -32L-6 -31Q-3 -37 5 -35L11 -35L10 -33L14 -34Q15 -28 10 -27L6 -28L3 -23L1 -23L1 -18L-2 -20L-4 -15Z',hair,'#0d1b2c');
+   art('M-9 -25Q-3 -34 10 -32L3 -31L6 -30L-1 -29L-6 -24L-5 -28Z','#40556e');
+   oval([-2,-19],2.4,3.4,skin,shade,.6);line([-3,-20],[-1,-19],.9,mid);
+   line([6,-22],[10,-21.6],1.15,hair);oval([8.9,-20],1,.76,hair);line([9,-14],[11,-14],.75,shade)
+  }
+ }
+ function trunk(h,s,mode='',view=''){
+  at(s,angle(s,h)-90,()=>{
+   head(s,view);
+   if(view){
+    const rear=view==='back';
+    art('M-6 -8Q-11 -4 -22 -3L-24 7Q-17 22 -15 39L-17 50L17 50L15 39Q17 22 24 7L22 -3Q11 -4 6 -8Z',grad(-23,0,23,0,shade,skin,mid,skin,light),shade);
+    for(let i of [-1,1])at([0,0],0,()=>{
+     if(mode==='oblique'&&i===1)muscle('M9 19L17 16L14 36L8 39Z',true);
+     if(rear){
+      art('M1 -7L5 -9Q6 -3 19 -1Q8 3 2 19Z','#f3bb91');
+      art('M6 7Q13 0 20 2L18 14L9 12Z','#b86d52');
+      muscle('M3 20Q8 13 21 11Q18 21 15 34L9 41Q9 33 3 26Z',mode==='back');
+      art('M6 21L16 15M8 25L16 20M9 29L15 23',null,'#103a4344',.9);
+      art('M2 29L8 41L2 44Z','#a26347')
+     }else{
+      art('M1 6Q10 -1 20 4L18 13Q10 19 1 14Z',light,mid,.65);
+      for(let j=0;j<3;j++)oval([5,19+j*7],4.5,3.2,skin,mid,.55);
+      art('M11 20L17 15L13 34L8 40Z',mid)
+     }
+    },i,1);
+    line([0,1],[0,37],1.25,'#865340');
+    art('M-16 41Q0 44 16 41L19 57L0 64L-19 57Z',fabric(18),ink);
+    art('M-16 41Q0 44 16 41',null,'#98acbe',2)
+   }else{
+    art('M-9 -3Q-19 3 -15 16L-11 31L-12 43L-15 55L10 57L10 42L12 32L12 20Q19 16 14 6L7 -3Z',flesh(16),shade);
+    muscle('M-13 3Q-19 9 -13 25L-5 20L1 6L-6 0Z',mode==='upper','#b26c4e');
+    muscle('M-14 14Q-7 9 2 8L-2 24L-10 37Z',mode==='lat','#c67b56');
+    muscle('M1 1Q14 1 16 15Q12 21 3 17L-2 9Z',mode==='chest',light);
+    art('M-7 27L5 19L1 32L-8 39Z',mid);
+    for(let j=0;j<3;j++)at([0,j*6.7],0,()=>muscle('M5 20L12 19L12 25L4 26Z',mode==='abs',skin));
+    art('M-12 40L10 42L13 59Q3 73 -12 65Q-21 60 -12 40Z',fabric(16),ink);
+    art('M-12 41L10 43',null,'#809ab1',2);
+    if(mode==='glute')muscle('M-11 45Q-19 56 -14 61Q-8 67 2 59L0 48Z',true)
+   }
+  },1,dist(h,s)/59)
+ }
+ function arm(s,e,w,area='',far=false,mirror=1){
+  segment(s,e,36,()=>{
+   art('M-7 0Q-12 7 -8 17Q-9 26 -5 36Q-1 41 4 36L6 26Q11 18 6 11Q12 -1 3 -6Q-4 -8 -7 0Z',far?mid:flesh(9),shade);
+   muscle('M1 10Q10 10 7 23Q5 30 2 31Q-4 24 1 10Z',area==='bi',far?mid:'#ffcf9f');
+   muscle('M-6 10Q-11 19 -5 30L-1 23L-2 13Z',area==='tri',far?shade:'#b97054');
+   muscle('M-8 6Q-8 -6 1 -6Q10 -4 8 7L2 15Q-4 14 -8 6Z',area==='shoulder',far?mid:skin);
+   art('M-6 1Q0 -6 6 2',null,far?skin:'#fff0cf',1.2)
+  },mirror);
+  segment(e,w,32,()=>{
+   art('M-5 -1Q-8 4 -6 13L-3 31L3 31Q4 22 7 12Q9 -2 2 -3Z',far?mid:flesh(7),shade,.7);
+   art('M-4 0Q-6 8 -1 19L1 9Z',far?shade:mid);
+   art('M-3.9 23L4.3 23L3.5 29H-3.5Z','#1d3041',ink,.6);
+   line([-2.8,25],[3.6,25],.9,'#96afbc');
+   art('M-3 29L3 29L5 33L4 38Q2 40 -4 38L-5 34Z',far?mid:skin,shade,.85);
+   art('M4 33L0 34L-1 32L3 31M0 36H4',null,shade,.75)
+  },mirror)
+ }
+ function shoeAt(p,d,far=false){
+  const left=d===174;at(p,left?0:d,()=>{
+   art('M-5 -4L0 -5L6 -3L13 0Q22 0 19 6L-6 6Z',far?'#758ca8':'#e8f0f6',ink,1);
+   art('M-6 3Q5 5 19 3L19 6L-6 7Z',far?'#3a5163':'#92aabf');
+   art('M-4 -3L1 1L9 0L3 3L-4 2Z','#243650');
+   line([4,-3],[3,-1],.9,dark);line([7,-2],[6,0],.9,dark)
+  },left?-1:1,1)
+ }
+ function leg(h,n,f,area='',far=false,shoe=0,mirror=1){
+  segment(h,n,49,()=>{
+   art('M-10 1Q-15 13 -10 29L-6 48Q-2 55 5 51L8 45Q16 14 10 4Z',far?mid:flesh(12),shade);
+   art('M-11 -3Q-1 -8 10 1L14 20L-11 24L-13 14Z',far?'#20364d':fabric(14),ink);
+   art('M-8 1L-6 20L-4 20L-6 3Z','#9eb7c8');
+   art('M-10 21L13 17',null,'#243650',1.6);
+   muscle('M-1 22L12 20Q12 35 5 43Q0 38 -1 22Z',area==='quad',far?mid:'#ffd0a6');
+   muscle('M-11 24L-3 22Q-1 33 -6 42Z',area==='ham',far?shade:'#b66e51');
+   if(area==='quad'||area==='ham')muscle(area==='quad'?'M0 5Q10 7 12 19L-1 21Z':'M-10 7L-4 5L-3 21L-11 23Z',true)
+  },mirror);
+  segment(n,f,46,()=>{
+   art('M-6 0Q-12 12 -7 24L-4 46H4L6 7Q9 -2 3 -4L-3 -4Z',far?mid:flesh(8),shade);
+   muscle('M-5 4Q-14 16 -5 31Q1 23 -1 10Z',area==='calf',far?shade:'#b86d50');
+   art('M-5 32L5 31L4 46H-4Z',far?'#687e96':'#c2d2dc');
+   line([-4,35],[4,34],1.6,'#32475d')
+  },mirror);
+  shoeAt(f,shoe,far)
+ }
 
- // Back and front views
+ // Dashed arrows show travel, amber rings mark the point to watch.
+ function arrow(ps,reverse=false){
+  if(!guides)return;
+  if(reverse!==backwards)ps=ps.slice().reverse();
+  let b=ps[ps.length-1],a=ps[ps.length-2],d=angle(a,b);
+  c.setLineDash([3,4]);path(ps,3.3,'#132331b3');path(ps,1.8,'#f4fbff');c.setLineDash([]);
+  path([polar(b,8,d+149),b,polar(b,8,d-149)],2.2,'#f4fbff')
+ }
+ function arc(p,r,a,b,reverse=false){arrow(Array.from({length:24},(_,i)=>polar(p,r,mix(a,b,i/23))),reverse)}
+ function pin(p){
+  if(!guides)return;
+  dot(p,5.7,'#2333448c','#152535',3.4);dot(p,5.7,null,gold,1.9);dot(p,1.8,gold)
+ }
+ function seat(h,back=false){
+  rod(add(h,8,13),[h[0]+8,212],11);rod([h[0]-24,212],[h[0]+42,212]);
+  rod(add(h,8,28),add(h,26,14));pad(add(h,-13,15),add(h,34,15));hub(add(h,8,23),4);
+  if(back){rod(add(h,-17,15),add(h,-25,-45));pad(add(h,-17,3),add(h,-22,-59))}
+ }
+ const mat=['bridge','plank','pushup','sideplank','deadbug','crunch','legraise'].includes(k);
+ const overhead=['rear','pec','facepull'].includes(k);
+ const ceiling=mat&&k!=='sideplank';
+ const bg=c.createRadialGradient(153,114,8,159,122,179);
+ bg.addColorStop(0,'#2e4854');bg.addColorStop(1,'#0c161f');c.fillStyle=bg;c.fillRect(0,0,320,232);
+ for(let x=0;x<=320;x+=32)line([x,0],[x,232],.6,'#b3e4ee0c');
+ for(let y=0;y<=232;y+=32)line([0,y],[320,y],.6,'#b3e4ee0c');
+ if(zoom){
+  const [x,y,mag]=({lat:[160,83,1.38],shpress:[160,75,1.44],lateral:[160,97,1.3],legpress:[156,118,1.46],extension:[166,135,1.28],legcurl:[166,135,1.28],seated:[140,band?144:93,1.83],chestrow:[137,94,1.83],bench:[127,125,1.64],incline:[125,98,1.49],calf:[154,166,1.72],rdl:[150,135,1.47],squat:[156,145,1.44],sideplank:[160,155,1.3],overtri:[147,64,1.72],bridge:[163,141,1.45],deadbug:[162,120,1.08],crunch:[158,137,1.45],legraise:[165,117,1.16],plank:[163,145,1.26],pushup:[168,140,1.18]})[k]||(overhead?[160,104,1.32]:[162,89,1.66]);
+  c.translate(160,116);c.scale(mag,mag);c.translate(-x,-y)
+ }
+ if(ceiling){c.translate(-28,-68);c.scale(1.18,1.18)}
+ if(!overhead){
+  oval([160,216],113,5,'#06131a9e');line([9,216],[311,216],1,'#5b7687');
+  if(mat){line([39,214],[280,214],5,'#40637a');line([39,212],[280,212],1,'#86b5c6')}
+ }
  if(['lat','lateral','shpress'].includes(k)){
-  let lat=k==='lat',raise=k==='lateral',h=[160,lat?147:122],s=add(h,0,-53);
-  if(lat){rod([160,4],[160,207]);rod([118,209],[202,209]);dot([160,9],8,steel);pad([135,159],[185,159])}
-  for(let side of [-1,1]){let q=add(h,side*11,0),n=add(q,side*10,lat?17:42),f=add(n,side*5,lat?43:46);leg(q,n,f,'',false,side===1?12:168)}
-
-  if(lat){let y=32+62*t;line([160,9],[160,y],2,steel);path([[86,y+8],[111,y],[209,y],[234,y+8]],5,'#a3b2c1');trace([244,38],[244,99])}
-  trunk(h,s,lat?'back':'',true);
+  let lat=k==='lat',raise=k==='lateral',press=k==='shpress',h=[160,raise?119:150],s=add(h,0,raise?-56:-57);
+  if(lat){
+   rack(160,11);rod([135,211],[185,211]);hub([160,10],8);pad([132,162],[188,162]);
+   let y=29+55*t;line([160,8],[160,y],2,steel);hub([160,y-3],3);
+   path([[78,y+10],[110,y],[210,y],[242,y+10]],5,'#a8baca');
+   for(let i of [-1,1]){line([160+i*54,y+1],[160+i*78,y+9],6,dark);arrow([[160+i*94,37],[160+i*94,91]])}
+  }
+  if(press){pad([135,161],[185,161]);rod([160,167],[160,211]);rod([131,211],[189,211])}
+  for(let side of [-1,1]){
+   let q=add(h,side*11,0),n=add(q,side*9,raise?43:17),f=add(n,side*4,raise?46:41);
+   leg(q,n,f,'',false,side===1?6:174,side);
+  }
+  trunk(h,s,lat?'back':'',lat?'back':'front');
   for(let side of [-1,1]){
    let a=add(s,side*23,0),e,w;
-   if(lat){w=[160+side*54,34+62*t];e=joint(a,w,37,34,side)}
-   else if(raise){e=polar(a,37,90-side*(14+73*t));w=polar(e,33,90-side*(16+79*t))}
-   else{w=add(a,side*(28-15*t),-26-33*t);e=joint(a,w,36,34,side)}
-   if(band)line(w,[160+side*23,209],2.4,'#f9ba79');
-   arm(a,e,w,lat?'':'shoulder');if(!lat&&!band)dumb(w)
+   if(lat){w=[160+side*53,31+55*t];e=joint(a,w,37,34,side);e[0]-=side*9*t}
+   else if(raise){e=polar(a,37,90-side*(14+73*t));w=polar(e,33,90-side*(16+79*t));arc(a,92,90-side*25,90-side*83)}
+   else{w=add(a,side*(30-13*t),-21-45*t);e=joint(a,w,36,33,side);arrow([[160+side*81,82],[160+side*81,24]])}
+   if(band)line(w,[160+side*23,209],2.4,gold);
+   arm(a,e,w,lat?'':'shoulder',false,side);
+   if(!lat&&!band)dumb(w,raise?angle(e,w)-90:0);
+   pin(press?w:e);
   }
-  return;
- }
- // Overhead view of horizontal fly and high row movements
- if(['rear','pec','facepull'].includes(k)){
-  const fly=k!=='facepull',rev=k==='rear',s=[160,135];
-  pad([133,rev?112:159],[187,rev?112:159]);line([121,135],[199,135],21,suit);
-  tube([160,133],[160,142],26,22,dark);
-  for(let i of [-1,1]){
-   let a=[160+i*27,135],angle=fly?(rev?t:1-t):t;
-   let e=polar(a,43,-90+i*(-10+96*angle)),w=polar(e,37,-90+i*(-21+91*angle));
-   if(!fly){w=[160+i*(9+27*t),59+39*t];e=joint(a,w,44,38,i);line([160,16],w,2,steel)}
-   else{rod([160+i*16,25],[160+i*16,52],5);rod([160+i*16,52],w,5);dot(w,9,metal)}
-   arm(a,e,w,rev||!fly?'shoulder':'');if(fly)dot(w,4,skin);
-   if(k==='pec')glow([160+i*6,117],[160+i*21,122],8);
-  }
-  dot([160,134],15,skin);dot([160,137],13,'#354956');path([[154,121],[160,114],[166,121]],0,skin,true);
   return
  }
+ if(overhead){
+  const fly=k!=='facepull',rev=k==='rear';
+  if(fly){rod([160,30],[160,175],13);rod([119,175],[201,175]);pad([135,rev?108:167],[185,rev?108:167])}
+  else hub([160,14],9);
+  oval([160,136],34,19,flesh(30),shade);
+  for(let i of [-1,1]){
+   let a=[160+i*28,135],open=fly?(rev?t:1-t):t;
+   let e=polar(a,43,-90+i*(-6+97*open)),w=polar(e,37,-90+i*(-21+94*open));
+   if(!fly){w=[160+i*(11+20*t),60+47*t];e=joint(a,w,43,37,i);line([160,15],w,2,steel)}
+   else{let pivot=[160+i*27,135];rod([160+i*14,28],pivot,5);rod(pivot,w,6);hub(w,7)}
+   at([160,135],0,()=>muscle('M1 -8Q9 -23 25 -12L23 -4L2 1Z',k==='pec',skin),i,1);
+   arm(a,e,w,rev||!fly?'shoulder':'',false,i);
+   if(fly)arc(a,97,-90+i*(-7),-90+i*79,!rev);else arrow([[160+i*27,40],[160+i*57,91]])
+  }
+  oval([160,131],14,17,hair,ink);oval([158,133],10,12,'#35465d');path([[155,115],[160,109],[165,115]],0,skin,true);
+  pin([160,151]);return
+ }
  if(['seated','chestrow'].includes(k)){
-  let h=[114,139],s=[111,80],machine=k==='chestrow',w=[179-53*t,85+(upper?4:31)*t];
-  if(machine)w[0]+=22*t;else if(upper)w[0]+=7*t;
-  let e=joint(s,w,37,33,1),base=[258,upper?89:121];
-  if(!band){seat(h);rod([258,56],[258,211]);rod([235,211],[279,211]);dot(base,9,steel)}
-  else{h=[102,193];s=[99,134];w=add(w,-12,54);e=joint(s,w,37,33,1);base=[192,197]}
-  let n=band?[146,181]:[159,143],f=band?[191,205]:[193,174];if(!band)pad([184,185],[209,153]);
-  line(base,w,band?3:2,band?'#f8bd7c':steel);leg(h,n,f,'',false,-55);trunk(h,s,upper?'upper':'lat');
-  if(machine)pad([132,119],[132,80]);trace(add(s,65,-9),add(w,0,-9));arm(s,e,w);glow(add(s,-11,upper?2:14),add(s,-11,upper?15:36),6);line(add(w,0,-8),add(w,0,8),4,steel);dot(w,4,skin);return
+  let h=band?[103,196]:[111,144],s=add(h,-4,-59),machine=k==='chestrow';
+  let w=add(s,68-(machine?32:upper?44:47)*t,3+(upper?7:31)*t);
+  let e=upper?add(s,33-54*t,11+10*t):joint(s,w,37,33,1),base=band?[203,199]:[254,upper?91:122];
+  if(!band){seat(h);rack(254,42);hub(base,9);pad([192,196],[215,164]);rod([207,193],[226,211])}
+  let n=band?[150,188]:[160,147],f=band?[197,203]:[193,180];
+  line(base,w,band?3:2,band?gold:steel);leg(h,n,f,'',false,-49);trunk(h,s,upper?'upper':'lat');
+  if(machine){rod([140,146],[140,90]);pad([132,118],[132,81])}
+  arm(s,e,w);line(add(w,0,-9),add(w,0,9),4,steel);dot(w,4,skin);
+  at(s,0,()=>muscle(upper?'M-12 -1Q-19 4 -14 19L-6 8Z':'M-14 11Q-8 17 0 17L-10 38Z',true));
+  arrow([add(s,79,-19),add(s,machine?43:32,upper?-16:-2)]);pin(machine?[132,101]:h);return
  }
  if(k==='legpress'){
-  let h=[112,168],s=[75,123],f=[172+24*t,128-24*t],n=joint(h,f,55,51,-1);
-  rod([127,209],[266,70],9);rod([86,209],[181,209]);rod([98,174],[106,209]);pad([108,182],[58,120]);pad([108,182],[134,176]);
-  pad(add(f,-20,-34),add(f,27,13));rod(add(f,25,11),add(f,44,30));
-  leg(add(h,-4,-3),add(n,-5,-5),add(f,-5,-5),'',true,220);
-  trunk(h,s,'glute');leg(h,n,f,'quad',false,225);arm(s,[74,154],[99,177]);glow([108,172],[114,166],8);trace([178,76],[209,45]);return
+  const h=[116,169],s=[78,124],f=[178+23*t,129-23*t],n=joint(h,f,55,51,-1);
+  rod([55,211],[279,211],9);rod([101,174],[69,210]);rod([107,178],[127,210]);rod([148,210],[291,67],12);
+  rod([274,84],[274,207],9);rod([220,210],[273,154]);rod([145,194],[275,64],4);
+  pad([110,182],[52,114],14);pad([110,182],[145,174]);
+  let carriage=add(f,26,25);
+  rod(add(f,9,-9),carriage,11);rod(add(carriage,-20,20),add(carriage,21,-21),16);
+  hub(add(carriage,-17,17),6);hub(add(carriage,17,-17),6);plate(carriage,22);
+  at(add(f,8.7,-8.7),45,()=>{pad([-43,0],[25,0],10);for(let m=-40;m<=23;m+=4)line([m,-3],[m,3],.9,steel)});
+  leg(add(h,-4,-3),add(n,-6,-4),add(f,-6,-6),'',true,225);
+  trunk(h,s,'glute');leg(h,n,f,'quad',false,225);
+  rod([90,179],[98,173],4);arm(s,[70,159],[96,172]);
+  oval([111,172],9,6,active(),'#bbfff0',.6,-.55);
+  arrow([[146,86],[187,45]]);pin([104,173]);pin(add(f,9,0));return
  }
  if(k==='extension'||k==='legcurl'){
-  let h=[125,163],n=[173,163],curl=k==='legcurl',f=polar(n,48,curl?8+t*97:87-t*82);
-  seat(h,true);rod(n,point(n,f,.88),10);trunk(h,[121,104]);leg(h,n,f,curl?'ham':'quad',false,curl?10+t*88-84:4-t*76);
-  let p=point(n,f,.84);dot(add(p,curl?-8:8,0),10,metal);dot(n,4,steel);arm([121,104],[107,140],[126,166]);return
+  let h=[117,157],n=[166,157],curl=k==='legcurl',d=curl?6+t*93:88-t*82,f=polar(n,46,d);
+  rack(59,72);rod([62,194],[163,197]);seat(h,true);rod(n,point(n,f,.9),9);
+  trunk(h,[112,98]);leg(h,n,f,curl?'ham':'quad',false,d-84);
+  let p=point(n,f,.82);hub(polar(p,10,d+(curl?90:-90)),10);hub(n,6);
+  if(curl)pad([140,141],[160,141],11);
+  arm([112,98],[92,131],[113,161]);arc(n,67,2,51,!curl);pin(n);return
  }
-
  if(k==='bench'||k==='incline'){
-  let inc=k==='incline',h=[167,148],s=polar(h,64,inc?212:180),w=add(s,inc?18-15*t:14-12*t,-23-46*t),el=joint(s,w,39,34,1);
-  for(let x of [105,175])rod([x,inc&&x===105?135:164],[x,212]);pad([151,164],[193,164]);pad([152,164],add(s,-24,inc?-1:17));
-  leg(h,[214,161],[221,210]);trunk(h,s,'chest');arm(s,el,w);
-  dot(w,inc?10:16,metal);dot(w,inc?6:11,steel);dot(w,3,ink);trace(add(s,38,-24),add(s,38,-70));return
+  const inc=k==='incline',h=[165,148],s=polar(h,64,inc?212:180);
+  const w=add(s,inc?22-18*t:18-16*t,-21-48*t),el=add(w,1.5*(1-t),33);
+  for(let x of [109,176])rod([x,inc&&x===109?138:164],[x,212]);
+  rod([97,198],[172,168]);rod([146,211],[205,211]);pad([152,164],[194,164]);pad([152,164],add(s,-27,inc?-1:17));
+  leg(h,[212,158],[221,208]);trunk(h,s,'chest');arm(s,el,w);plate(w,inc?11:18);
+  arrow([add(s,47,-20),add(s,38,-69)]);pin(el);return
  }
  if(k==='pushup'||k==='plank'||k==='sideplank'){
-  const push=k==='pushup',side=k==='sideplank',f=[72,196],s=polar(f,157,push?-19+15*t:-9),h=point(f,s,.6),n=point(f,s,.29);
-  let w=[221,211],e=push?joint(s,w,34,32,1):[s[0],209];
-  leg(h,n,f,'',false,94);trunk(h,s,'abs');arm(s,e,push?w:add(e,32,1));if(side)arm(s,add(s,-3,-35),add(s,-5,-67));
-  if(!push){c.globalAlpha=.18+.38*t;dot(add(h,19,4),14+5*t,mint);c.globalAlpha=1}return
+  const push=k==='pushup',side=k==='sideplank',f=[70,193],s=polar(f,155,push?-20+15*t:-9),h=point(f,s,.61),n=point(f,s,.30);
+  let w=[216,205],e=push?joint(s,w,35,33,1):[s[0],205];
+  leg(h,n,f,'',false,86);trunk(h,s,push?'chest':side?'oblique':'abs',side?'front':'');
+  arm(s,e,push?w:add(e,32,0),push?'tri':'');if(side)arm(s,add(s,-4,-35),add(s,-6,-67));
+  if(push){oval([219,208],10,3,skin,shade);arrow([[251,125],[263,160]])}
+  else{oval(add(h,21,3),12+5*t,12+5*t,'#45ffd528',mint,.8)}
+  pin(h);return
  }
  if(['bridge','deadbug','crunch','legraise'].includes(k)){
-  const bridge=k==='bridge',bug=k==='deadbug',cr=k==='crunch',s=[100,194],h=polar(s,60,bridge?-26*t:cr?-14*t:0);
-  if(bridge){const f=[217,209],n=joint(h,f,48,47,-1);leg(h,n,f);trunk(h,s,'glute');arm(s,[134,207],[167,210]);return}
+  const bridge=k==='bridge',bug=k==='deadbug',cr=k==='crunch',s=[104,196],h=polar(s,60,bridge?-28*t:cr?-14*t:0);
+  if(bridge){
+   const f=[216,205],n=joint(h,f,49,48,-1);
+   leg(h,n,f);trunk(h,s,'glute');arm(s,[136,206],[170,206]);
+   arrow([[148,170],[145,134]]);pin(f);return
+  }
   for(let far of [true,false]){
-   let angle=bug?(far?-88:-88+52*t):cr?-92-25*t:-80+54*t;
-   let n=polar(h,47,angle),f=polar(n,45,cr?-20*t:bug?(far?0:-27*t):angle+4);
-   leg(h,n,f,'',far,angle-85);
+   let a=bug?(far?-88:-88+60*t):cr?-92-25*t:-80+54*t;
+   let n=polar(h,47,a),f=polar(n,45,cr?-20*t:bug?(far?0:-26*t):a+4);
+   leg(h,n,f,'',far,a+82);
    if(far)trunk(h,s,'abs');
-   let a=bug?(far?-90-72*t:-90):10;
-   arm(s,polar(s,35,a),polar(s,66,a),'',far)
-  }return
+   let b=bug?(far?-90-70*t:-90):8;
+   arm(s,polar(s,35,b),polar(s,66,b),'',far)
+  }
+  if(bug){arc(s,84,-90,-153);arrow([[222,132],[257,157]])}
+  else if(cr)arrow([[206,121],[163,103]]);else arc(h,111,-78,-33);
+  pin([137,203]);return
  }
  if(k==='squat'||k==='rdl'||k==='calf'){
-  const sq=k==='squat',hinge=k==='rdl',f=[157,211-(k==='calf'?11*t:0)],n=polar(f,46,-88+(sq?30*t:hinge?6*t:0));
-  const h=polar(n,47,-97-(sq?81*t:hinge?25*t:0)),s=polar(h,60,-89+(sq?35*t:hinge?58*t:0));
-  leg(h,n,f,sq?'quad':hinge?'ham':'calf',false,k==='calf'?46*t:0);trunk(h,s,sq||hinge?'glute':'');
-  let w=hinge?[176,s[1]+Math.sqrt(Math.max(0,67**2-(176-s[0])**2))]:sq?add(s,64,3):[202,100];
-  if(!sq&&!hinge)rod([206,75],[206,211]);
-  arm(s,joint(s,w,35,33,1),w);if(hinge){dot(w,15,metal);dot(w,9,steel);dot(w,3,ink)}return
+  const sq=k==='squat',hinge=k==='rdl',calf=k==='calf';
+  const f=calf?polar([175,215],19,201+36*t):[157,208],n=polar(f,46,-88+(sq?30*t:hinge?6*t:0));
+  const h=polar(n,47,-96-(sq?80*t:hinge?24*t:0)),s=polar(h,60,-89+(sq?35*t:hinge?58*t:0));
+  leg(add(h,-6,0),add(n,-8,0),add(f,-10,0),'',true,calf?36*t:0);
+  trunk(h,s,sq||hinge?'glute':'');leg(h,n,f,sq?'quad':hinge?'ham':'calf',false,calf?36*t:0);
+  let w=hinge?[177,s[1]+Math.sqrt(Math.max(0,67**2-(177-s[0])**2))]:sq?add(s,65,3):[211,84];
+  if(calf){rod([216,60],[216,211]);rod([202,211],[232,211])}
+  arm(s,joint(s,w,35,33,1),w);if(hinge)plate(w,16);
+  if(calf)arrow([[122,202],[122,170]]);else arrow(sq?[[111,117],[84,160]]:[[124,116],[86,130]]);
+  pin(calf?[174,211]:[154,208]);return
  }
- const tri=k==='pushdown'||k==='overtri',over=k==='overtri',h=[150,over?137:121],s=add(h,over?12:0,-57);
- let f=[154,211],n=[153,165],e=polar(s,34,over?-88:84),w=polar(e,31,over?188+91*t:k==='pushdown'?-15+94*t:78-129*t);
- leg(add(h,-6,0),add(n,-12,0),add(f,-16,0),'',true);leg(h,n,f);trunk(h,s);
- if(tri){let x=over?72:220;rod([x,13],[x,211]);dot([x,22],8,steel);line([x,22],w,2.3,steel)}
- if(band)line(w,f,2,'#ffba78');arm(s,e,w,tri?'tri':'bi');
- if(!tri&&!band){if(k==='hammer')dumb(w);else{dot(w,10,dark);dot(w,7,steel);dot(w,3,ink)}}
+ const tri=k==='pushdown'||k==='overtri',over=k==='overtri',h=[145,over?139:117],s=add(h,over?12:0,-57);
+ let f=[156,208],n=[153,163],e=polar(s,34,over?-70:81),w=polar(e,32,over?190+93*t:k==='pushdown'?-15+94*t:78-129*t);
+ leg(add(h,-6,0),over?[114,168]:add(n,-12,0),over?[82,208]:add(f,-20,0),'',true);
+ if(over){n=[185,160];f=[197,208]}
+ leg(h,n,f);trunk(h,s);
+ if(tri){let x=over?63:234;rack(x,21);hub([x,over?117:29],8);line([x,over?117:29],w,2.3,steel)}
+ if(band)line(w,f,2,gold);arm(s,e,w,tri?'tri':'bi',false,over?-1:1);
+ if(!tri&&!band){if(k==='hammer')dumb(w,angle(e,w));else plate(w,11)}
+ if(over)arc(e,44,198,272);else if(tri)arc(e,50,-12,68);else arc(e,52,64,-43);
+ pin(e)
 }
 
+const landmarks={
+ lat:'팔꿈치',seated:'골반',chestrow:'가슴 패드',rear:'몸통',curl:'팔꿈치',hammer:'팔꿈치',
+ legpress:'골반과 뒤꿈치',rdl:'발바닥',extension:'무릎 축',legcurl:'무릎 축',squat:'뒤꿈치',
+ bench:'팔꿈치',incline:'팔꿈치',pec:'몸통',pushdown:'팔꿈치',overtri:'팔꿈치',
+ shpress:'손목',lateral:'팔꿈치',facepull:'몸통',pushup:'골반',bridge:'발바닥',calf:'앞꿈치',
+ deadbug:'허리',crunch:'허리',legraise:'허리',plank:'골반',sideplank:'골반'
+};
 const videoUrl=token=>{
  const [id,time]=token.split('@');
  return time?'https://www.youtube.com/watch?v='+id+'&t='+time+'s':'https://www.youtube.com/shorts/'+id;
@@ -1090,42 +1292,68 @@ function mount({ex,host,target,history,setTarget,day,pain,keep=false,preview=fal
  wrap.innerHTML=(show?'<div class="fc-low"><div><b>지난 자극감 '+score+'/5</b> '+tip+'</div><button type="button">오늘 숨김</button></div>':'')+
  '<details><summary>'+icon+'<b>자세 보기</b><span>'+muscle+'</span></summary>'+
  '<div class="fc-inside">'+(row?'<div class="fc-choice" aria-label="로우 목표 근육" role="group">'+['광배근','등 상부'].map(a=>'<button type="button" aria-pressed="'+(muscle===a)+'">'+a+'</button>').join('')+'</div>':'')+
- '<strong class="fc-tip">'+tip+'</strong><div class="fc-visual"><canvas width="800" height="580" role="img" aria-label="'+view+' · '+muscle+' 강조. '+setup+'"></canvas>'+
- '<div class="fc-key"><span>'+muscle+'</span><span>'+view+(note?' · '+note:'')+'</span></div></div>'+
- '<div class="fc-controls"><button type="button" class="fc-play"></button><input type="range" min="0" max="1000" value="0" aria-label="동작 구간"><span class="fc-phase"></span></div>'+
+ '<strong class="fc-tip">'+tip+'</strong><div class="fc-caption">'+view+(note?' · '+note:'')+' · 노란 원은 체크 포인트</div><div class="fc-visual"><canvas width="800" height="580" role="img" aria-label="'+view+' · '+muscle+' 강조. '+setup+'"></canvas>'+
+ '<div class="fc-key"><span>'+muscle+'</span><span>'+landmarks[id]+'</span></div></div>'+
+ '<div class="fc-controls"><button type="button" class="fc-play"></button><input type="range" min="0" max="1000" value="0" aria-label="동작 구간"><button type="button" class="fc-speed" aria-label="절반 속도로 재생" aria-pressed="false">1×</button><button type="button" class="fc-zoom" aria-pressed="false">확대</button></div>'+
+ '<div class="fc-steps" role="group" aria-label="구간을 누르면 해당 자세에서 멈춥니다"><button type="button"></button><button type="button"></button><button type="button"></button></div>'+
  '<p>'+setup+'</p><p class="fc-check"><b>확인</b> '+check+'</p>'+
  (links?'<div class="fc-links"><b>근육TV</b> · YouTube에서 열기'+links+'</div>':'')+
- '<div class="fc-note">동작을 단순화한 예시입니다. 통증이 생기면 멈추세요.</div><button class="fc-fold" type="button">자세 접기</button></div></details>';
+ '<div class="fc-note">기구와 체형에 따라 움직임은 달라질 수 있습니다. 통증이 생기면 멈추세요.</div><button class="fc-fold" type="button">자세 접기</button></div></details>';
  host.before(wrap);
- const q=s=>wrap.querySelector(s),box=q('details'),button=q('.fc-play'),slider=q('input'),canvas=q('canvas'),phase=q('.fc-phase');
+ const q=s=>wrap.querySelector(s),box=q('details'),button=q('.fc-play'),slider=q('input'),canvas=q('canvas');
  q('.fc-low button')?.addEventListener('click',()=>{hide(key,day);q('.fc-low').remove()});
  for(const b of wrap.querySelectorAll('.fc-choice button'))b.onclick=()=>{if(muscle!==b.textContent)setTarget(b.textContent)};
  q('.fc-fold').onclick=()=>{box.open=false;q('summary').focus()};
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- let playing=false,raf=0,pos=0,last=0,visible=true,dead=false;
+ const speed=q('.fc-speed'),zoomButton=q('.fc-zoom'),steps=Array.from(wrap.querySelectorAll('.fc-steps button'));
+ const hold=action==='호흡 유지';
+ const titles=hold?['준비','유지','호흡']:['시작',action,'복귀'];
+ const stops=[0,.5,.76];
+ let playing=false,raf=0,pos=0,last=0,visible=true,dead=false,slow=false,zoom=false,activeStep=-1;
  function paint(){
-  const amount=.5-.5*Math.cos(pos*2*Math.PI);
-  draw(canvas,info,amount);slider.value=Math.round(pos*1000);
-  const label=action==='호흡 유지'?action:pos<.025||pos>.975?'준비':pos<.51?action:'돌아오기';
-  if(phase.textContent!==label)phase.textContent=label;
-  slider.setAttribute('aria-valuetext',label+' '+Math.round(pos*100)+'%');
+  // Short pauses at each end keep the reference poses legible.
+  const returning=pos>.55;
+  const u=Math.min(1,Math.max(0,(returning?1-pos:pos)-.03)/.42);
+  const amount=.5-.5*Math.cos(u*Math.PI);
+  draw(canvas,info,amount,returning,true,zoom);
+  slider.value=Math.round(pos*1000);
+  const idx=pos<=.09||pos>=.97?0:returning?2:1;
+  if(activeStep!==idx){
+   activeStep=idx;steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+   canvas.setAttribute('aria-label',view+' · '+muscle+' 강조 · '+titles[idx]+' · '+(idx===0?setup:idx===1?tip:check))
+  }
+  slider.setAttribute('aria-valuetext',titles[idx]+' '+Math.round(pos*100)+'%');
  }
  function step(now){
   if(!wrap.isConnected){dispose();return}
-  if(!last||now-last>=30){pos=(pos+Math.min(80,last?now-last:0)/4400)%1;last=now;paint()}
+  if(!last||now-last>=30){pos=(pos+Math.min(80,last?now-last:0)/(slow?10400:5200))%1;last=now;paint()}
   raf=requestAnimationFrame(step);
  }
  function sync(){
   cancelAnimationFrame(raf);last=0;
   if(playing&&visible&&box.open&&!document.hidden&&!dead)raf=requestAnimationFrame(step);
-  button.textContent=playing?'일시정지':'재생';button.setAttribute('aria-label','시범 '+button.textContent);
+  button.innerHTML=playing?'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>';
+  button.setAttribute('aria-label',playing?'시범 일시정지':'시범 재생');
  }
+ function seek(value){pos=value;playing=false;sync();paint()}
+ steps.forEach((b,i)=>{b.textContent=titles[i];b.setAttribute('aria-label',titles[i]+' 자세에서 멈추기');b.onclick=()=>seek(stops[i])});
+ speed.onclick=()=>{
+  slow=!slow;speed.textContent=slow?'0.5×':'1×';speed.setAttribute('aria-pressed',String(slow));
+  speed.setAttribute('aria-label',slow?'기본 속도로 재생':'절반 속도로 재생');
+  playing=true;sync()
+ };
+ zoomButton.onclick=()=>{
+  zoom=!zoom;zoomButton.setAttribute('aria-pressed',String(zoom));zoomButton.textContent=zoom?'전체':'확대';paint()
+ };
  button.onclick=()=>{playing=!playing;sync()};
- slider.oninput=()=>{pos=Number(slider.value)/1000;playing=false;sync();paint()};
+ slider.oninput=()=>seek(Number(slider.value)/1000);
  box.ontoggle=()=>{if(dead)return;playing=box.open&&!reduce.matches;if(box.open){pos=reduce.matches ? .5 : 0;paint()}sync()};
+ reduce.addEventListener?.('change',motion);
+ function motion(){if(reduce.matches){playing=false;sync()}}
+
  const io=typeof IntersectionObserver==='function'?new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}):null;io?.observe(canvas);
  document.addEventListener('visibilitychange',sync);
- function dispose(){dead=true;cancelAnimationFrame(raf);io?.disconnect();document.removeEventListener('visibilitychange',sync);wrap.remove()}
+ function dispose(){dead=true;reduce.removeEventListener?.('change',motion);cancelAnimationFrame(raf);io?.disconnect();document.removeEventListener('visibilitychange',sync);wrap.remove()}
  cleanup[slot]=dispose;if(keep){box.open=true;if(!preview)q('.fc-choice [aria-pressed=true]')?.focus({preventScroll:true})}
 }
 return {get,mount};
@@ -1490,7 +1718,7 @@ $('restoreTodayRoutine').onclick=()=>{
  session().exercises=(db.templates[state.plan]||routines[state.plan].ex).map(newEx);state.idx=0;commit();renderAll();toast('오늘 목록을 다시 채웠습니다');
 };
 // Check for a newer shell without interrupting a workout or clearing device data.
-const release='2.3.4';
+const release='2.4.0';
 let checkPending=false,checkedAt=0,releaseReady=null;
 function releaseText(message){$('releaseState').textContent=message}
 function newer(a,b){
@@ -1520,7 +1748,7 @@ async function checkRelease(manual=false){
    releaseReady=null;
    $('updateBanner').classList.add('hidden');
    $('settingsApply').classList.add('hidden');
-   releaseText('최신 버전입니다. 홈에서 운동 자세를 볼 수 있습니다.');
+   releaseText('최신 버전입니다. 자세 보기에서 확대와 느린 재생을 사용할 수 있습니다.');
   }else releaseText('배포 중입니다. 잠시 후 다시 확인하세요.');
   if(manual&&navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{});
  }catch{releaseText('버전을 확인할 수 없습니다. 인터넷 연결과 로그인을 확인하세요.')}
